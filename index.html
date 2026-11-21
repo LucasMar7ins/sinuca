@@ -736,6 +736,29 @@ html.land.cue-side .status{position:absolute;top:6px;left:50%;right:auto;transfo
 html.land.cue-side .status:empty{display:none}
 html.land.cue-side .xbtn{position:fixed;top:4px;left:max(6px,env(safe-area-inset-left,0px));width:60px;height:38px;border-radius:10px}
 html.land.cue-side .narr{max-width:52%}
+/* Hora da Sinuca embaixo do Jogar online */
+.horasin{display:flex;align-items:center;gap:8px;margin:2px 0 4px;font:600 14px var(--ui);color:#5a4632;min-width:0}
+.horasin span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.horasin i{flex:none;width:9px;height:9px;border-radius:50%;background:#bba985}
+.horasin.on{color:#b0261d}
+.horasin.on i{background:#e23b2e;box-shadow:0 0 0 0 rgba(226,59,46,.6);animation:hsPulse 1.6s infinite}
+@keyframes hsPulse{70%{box-shadow:0 0 0 8px rgba(226,59,46,0)}100%{box-shadow:0 0 0 0 rgba(226,59,46,0)}}
+#menu .row.vivo small{color:#b0261d}
+.exbody .sq{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.exbody .sq div{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px;border-radius:8px;background:rgba(0,0,0,.25);border:2px solid transparent;text-align:center}
+.exbody .sq div b{font-size:12px;color:#c9c4b8;font-weight:700}
+.exbody .sq div span{font-family:var(--hand);font-size:20px;line-height:1;color:#ffd84d}
+.exbody .sq div small{font-size:10px;color:#9fd3ff;line-height:1.1}
+.exbody .sq div.ok{opacity:.5}
+.exbody .sq div.ok span::after{content:" ✓";font-family:var(--ui);font-size:13px;color:#7bd88f}
+.exbody .sq div.hoje{border-color:#ffd84d;background:rgba(255,216,77,.12)}
+.exbody .sq div.d7{grid-column:span 1}
+.exbody .cp-row{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;background:rgba(0,0,0,.25);border-radius:6px}
+.exbody .cp-row.eu{outline:2px solid #ffd84d}
+.exbody .cp-row b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.exbody .cp-row span{flex:none;color:#ffd84d;font-weight:800}
+.exbody .cp-big{font:400 30px var(--display);color:#ffd84d;text-align:center;letter-spacing:.02em}
+@media (prefers-reduced-motion:reduce){ .horasin.on i{animation:none} }
 /* um aviso de cada vez em cima da mesa */
 .app:has(#toast:not([hidden])) .status,.app:has(#over:not([hidden])) .status,.app:has(#tut:not([hidden])) .status{visibility:hidden}
 .sp-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
@@ -1607,7 +1630,7 @@ function render(){
     lob.innerHTML=`<div class="page"><aside>
       <button class="back" type="button" data-act="menu">‹ Menu</button>
       <h1>Sinuca <span>de Bar</span></h1>${asideCommon()}
-      <button class="big" type="button" data-act="agora"${busy?' disabled':''}>Jogar agora<small>Te coloca na primeira mesa com alguém esperando</small></button>
+      <button class="big" type="button" data-act="agora"${busy?' disabled':''}>Jogar agora<small>Te coloca na primeira mesa com alguém esperando</small></button>${(()=>{ const h=horaSinucaTxt(); return `<div class="horasin${h.on?' on':''}"><i></i><span>${esc(h.txt)}</span></div>`; })()}
       <button class="ghost" type="button" data-act="treino">Treinar com o Seu Zé</button>
       <button class="ghost" type="button" data-act="amigos">Amigos${friendsOnline()?` · ${friendsOnline()} online`:''}</button>
       <form class="codef" data-form="code"><input name="cod" maxlength="8" placeholder="Código" autocomplete="off" aria-label="Código da mesa particular"><button type="submit">Entrar</button></form>
@@ -2017,11 +2040,86 @@ function showPix(d){
         S().toast('Passe do Bar liberado! Os prêmios dourados já são seus.',4500); await syncTemp(); syncItems(); syncSaldo(); setTimeout(()=>{ if(S().openTemp) S().openTemp(); },1400); } }catch(e){} },4000);
 }
 
+/* ---------- Hora da Sinuca (21h às 22h, giz em dobro) ---------- */
+function horaSP(){ const f=new Intl.DateTimeFormat('en-GB',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit',weekday:'short',hour12:false}).formatToParts(new Date()); const g=t=>(f.find(x=>x.type===t)||{}).value; return {h:+g('hour')%24, m:+g('minute'), sab:g('weekday')==='Sat'}; }
+function horaSinucaTxt(){
+  const t=horaSP();
+  if(t.h===21) return {on:true, txt:'Hora da Sinuca! Giz em dobro até 22h'};
+  if(t.sab&&t.h===22) return {on:true, txt:'Copa de Sábado ao vivo até 23h'};
+  if(t.h<21){ const falta=(21-t.h)*60-t.m; return {on:false, txt: falta<=60?`Hora da Sinuca em ${falta} min: giz em dobro`:'Hora da Sinuca às 21h: giz em dobro'}; }
+  return {on:false, txt:'Hora da Sinuca amanhã às 21h'};
+}
+function tickHora(){
+  const nav=document.querySelector('#menu nav'); const btn=document.getElementById('openOnline'); if(!nav||!btn) return;
+  let el=document.getElementById('horaSin');
+  if(!el){ el=document.createElement('div'); el.id='horaSin'; el.className='horasin'; el.innerHTML='<i></i><span></span>'; btn.after(el); }
+  const h=horaSinucaTxt(); el.classList.toggle('on',h.on); el.querySelector('span').textContent=h.txt;
+  const cs=document.getElementById('copaSub'), cr=document.getElementById('openCopa'), t=horaSP(), vivo=t.sab&&(t.h===21||t.h===22);
+  if(cs){ cs.textContent=vivo?'ao vivo!':'sáb 21h'; } if(cr) cr.classList.toggle('vivo',vivo);
+}
+
+/* ---------- Prêmio do dia (sequência de 7 dias) ---------- */
+let seqData=null, seqAvisa=null;
+async function syncSeq(show){
+  try{ const d=await rpc('sequencia'); if(!d) return; seqData=d;
+    const r=$('openSeq'), sub=$('seqSub'); if(r) r.hidden=false;
+    if(d.pode&&seqAvisa===false&&!show) S().toast('Prêmio do dia liberado! Pegue no menu.',3200); seqAvisa=!!d.pode;
+    if(sub) sub.textContent=d.pode?'pegar!':d.hoje_pego?`dia ${d.dia} de 7`:'jogue 1 partida';
+    if(r) r.classList.toggle('vivo',!!d.pode);
+    if(show) renderSeq(); }catch(e){}
+}
+function renderSeq(){
+  const d=seqData; if(!d) return;
+  const feito=d.hoje_pego?d.dia:d.dia-1;
+  const caps=d.premios.map(p=>`<div class="${p.dia<=feito?'ok':''}${p.dia===d.dia&&!d.hoje_pego?' hoje':''}"><b>Dia ${p.dia}</b><span>${p.pts}</span>${p.giz?`<small>+${p.giz} giz</small>`:'<small>&nbsp;</small>'}</div>`).join('');
+  const tem=S().owns('fiel');
+  const msg=d.hoje_pego?'Prêmio de hoje já está no bolso. Volte amanhã pra continuar a sequência.'
+           :d.pode?(d.perdeu?'A sequência zerou porque passou um dia sem pegar. Começa de novo hoje:':'Prêmio liberado! Pega aí:')
+           :'Jogue 1 partida (treino ou online) pra liberar o prêmio de hoje.';
+  const b=S().sheet('Prêmio do dia',`<p>Volte todo dia, jogue uma partida e pegue o prêmio. Pulou um dia, a sequência volta pro dia 1. Os números são pontos.</p>
+    <div class="sq">${caps}</div>
+    <div class="ex-taco"><i style="background:${S().cueCss('fiel')}"></i><div><b>Taco Freguês Fiel</b><small>${tem?'Já é seu!':'Sai no dia 7 da primeira semana completa.'}</small></div></div>
+    <p>${msg}</p>
+    ${d.hoje_pego?'':`<button class="ex-btn" type="button" id="sqGo"${d.pode?'':' disabled'}>${d.pode?'Pegar prêmio do dia':'Falta jogar 1 partida'}</button>`}`);
+  const go=b.querySelector('#sqGo'); if(go) go.onclick=async()=>{
+    go.disabled=true; go.textContent='Pegando…';
+    try{ const r=await rpc('pegar_dia');
+      if(r&&r.ok){ S().toast(`Dia ${r.dia}: +${r.pts} pontos${r.giz?` e +${r.giz} de giz`:''}${r.taco?'. Ganhou o Taco Freguês Fiel!':''}`,3600); syncSaldo(); syncTemp(); if(r.taco) syncItems(); await syncSeq(true); }
+      else { S().toast(r&&r.motivo==='jogar'?'Jogue 1 partida antes de pegar.':'Prêmio de hoje já foi pego.',2600); syncSeq(true); }
+    }catch(e){ go.disabled=false; go.textContent='Pegar prêmio do dia'; S().toast('Não deu agora. Tente de novo.',2400); }
+  };
+}
+
+/* ---------- Copa de Sábado (21h às 23h) ---------- */
+function quando(iso){ const d=new Date(iso); return d.toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',weekday:'long',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}); }
+async function openCopa(){
+  let d=null; try{ d=await rpc('copa'); }catch(e){}
+  if(!d){ S().toast('Não deu pra abrir a Copa agora.',2400); return; }
+  const tem=S().owns('copa');
+  const tab=d.ao_vivo?(d.tabela.length?d.tabela.map((r,i)=>`<div class="cp-row${r.eu?' eu':''}"><b>${i+1}º ${esc(r.apelido)}</b><span>${r.vitorias} vitória${r.vitorias>1?'s':''}</span></div>`).join(''):'<p class="ex-fine">Ninguém venceu ainda. Corre pro online!</p>'):'';
+  const ult=d.ultima&&d.ultima.podio&&d.ultima.podio.length?`<p><b>Última Copa:</b> ${d.ultima.podio.map(p=>`${p.pos}º ${esc(p.apelido)} (${p.vitorias})`).join(', ')}.</p>`:'';
+  const b=S().sheet('Copa de Sábado',`${d.ao_vivo?'<div class="cp-big">Ao vivo até 23h</div>':`<p>Próxima: <b>${quando(d.ini)}</b>.</p>`}
+    <p>Todo sábado das 21h às 23h. Quem ganhar mais partidas online leva. Contra o mesmo adversário valem só 3 vitórias. Precisa de pelo menos 2 vitórias pra entrar no pódio.</p>
+    <div class="ex-taco"><i class="${''}" style="background:${S().cueCss('copa')}"></i><div><b>1º lugar: Taco da Copa + 300 pontos</b><small>2º: 150 pontos · 3º: 75 pontos${tem?' · o taco já é seu':''}</small></div></div>
+    ${d.ao_vivo?`<p>Suas vitórias: <b>${d.minhas}</b></p><div class="ex-prog">${tab}</div><button class="ex-btn" type="button" id="cpGo">Jogar online agora</button>`:''}
+    ${ult}`);
+  const go=b.querySelector('#cpGo'); if(go) go.onclick=()=>{ closeExtra(); openLobby('bares'); };
+}
+function closeExtra(){ const x=document.querySelector('#extra [data-close]'); if(x) x.click(); }
+function setupRetencao(){
+  tickHora(); setInterval(tickHora,30000);
+  const c=$('openCopa'); if(c){ c.hidden=false; c.onclick=openCopa; }
+  const q=$('openSeq'); if(q) q.onclick=()=>{ if(seqData) renderSeq(); syncSeq(true); };
+  syncSeq(false);
+  const sh=syncHist; syncHist=async function(){ await sh(); syncSeq(false); };
+  document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ tickHora(); syncSeq(false); } });
+}
+
 /* ---------- início ---------- */
 window.__onlineInit=async()=>{
   sb=window.__sb; uid=window.__uid; nick=window.__nick||'';
   if(!sb||!S()) return;
-  patchMenu(); await syncSaldo(); await syncCaixas(); syncIcons(); syncItems(); syncConta(); syncHist(); S().showMiss(true); syncMiss(); setupApp(); syncTemp(); setupConvite(); syncPasse(); syncSpon(true); useInvite().then(()=>syncConv(false));
+  patchMenu(); await syncSaldo(); await syncCaixas(); syncIcons(); syncItems(); syncConta(); syncHist(); S().showMiss(true); syncMiss(); setupApp(); syncTemp(); setupConvite(); syncPasse(); syncSpon(true); setupRetencao(); useInvite().then(()=>syncConv(false));
   rpc('cheguei').catch(()=>{});
   rpc('sou_admin').then(ok=>{ if(!ok||document.getElementById('tmPainel')) return; const pop=document.getElementById('tmPop'), sep=document.getElementById('tmSep'); if(!pop) return;
     const b=document.createElement('button'); b.type='button'; b.id='tmPainel'; b.setAttribute('role','menuitem');
@@ -2126,6 +2224,8 @@ window.__onlineInit=async()=>{
       <button class="row" type="button" id="openDaily"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M9 15l2 2 4-4"/></svg><span class="t"><b>Desafios do dia</b><small id="dailyCount">0 de 3</small></span><span class="chev">›</span></button>
       <button class="row" type="button" id="openTemp" hidden><span class="tempbadge" id="tempLvl">0</span><span class="t"><b>Temporada 1</b><small id="tempSub">Abertura do Bar</small></span><span class="chev">›</span></button>
       <button class="row" type="button" id="openMiss" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><span class="t"><b>Missões da semana</b><small id="missCount">ver</small></span><span class="chev">›</span></button>
+      <button class="row" type="button" id="openSeq" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/></svg><span class="t"><b>Prêmio do dia</b><small id="seqSub">ver</small></span><span class="chev">›</span></button>
+      <button class="row" type="button" id="openCopa" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v4M8 20h8"/></svg><span class="t"><b>Copa de Sábado</b><small id="copaSub">sáb 21h</small></span><span class="chev">›</span></button>
       <button class="row" type="button" id="openConvite" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M17 8v6M14 11h6"/></svg><span class="t"><b>Chame um amigo</b><small id="convSub">ganhe 100</small></span><span class="chev">›</span></button>
       <button class="row approw" type="button" id="openApp" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M12 7v7M9 11l3 3 3-3M10.5 18.5h3"/></svg><span class="t"><b>Instalar o app</b><small>ganhe um taco</small></span><span class="chev">›</span></button>
       <button class="row" type="button" id="openShop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3.5 8.5 12 4l8.5 4.5v8L12 21l-8.5-4.5z"/><path d="M3.5 8.5 12 13l8.5-4.5M12 13v8"/></svg><span class="t"><b>Loja do Seu Zé</b><small id="shopSub">ver</small></span><span class="chev">›</span></button>
@@ -2952,6 +3052,20 @@ const CUES=[
   {id:'jabuticaba',nome:'Jabuticaba',r:'ouro',shaft:['#3a1d33','#22101e'],ring:'#f2c14e',butt:['#2a0f24','#0f040c'],bands:[[.72,.73,'#f2c14e'],[.82,.83,'#f2c14e'],[.92,.93,'#f2c14e']],cap:'#f2c14e'},
   {id:'macico',nome:'Ouro Maciço',r:'ouro',ferrule:'#fff3c4',shaft:['#ffe58a','#d9a52b'],ring:'#fff3c4',butt:['#e8b93c','#9a6d12'],bands:[[.78,.79,'#fff3c4'],[.9,.91,'#fff3c4']],cap:'#fff3c4'},
   // exclusivo do Passe da Temporada 1
+  {id:'tm11',nome:'Taco Pisca-Pisca',r:'ouro',excl:true,tema:'Fim de Ano no Bar',shine:true,ferrule:'#fffaf0',shaft:['#123d2a','#0a2318'],ring:'#ffd75e',butt:['#c8102e','#7a0a1c'],bands:[[.66,.69,'#ffd75e'],[.72,.73,'#ffffff'],[.8,.83,'#c8102e'],[.9,.92,'#ffd75e']],cap:'#ffd75e'},
+  {id:'tm12',nome:'Taco Água de Coco',r:'ouro',excl:true,tema:'Verão na Calçada',shine:true,ferrule:'#fffaf0',shaft:['#f7e7c6','#e9cf9c'],ring:'#ff7a59',butt:['#16b5c9','#0a6f80'],bands:[[.66,.69,'#ff7a59'],[.72,.73,'#ffe066'],[.8,.83,'#ffffff'],[.9,.92,'#ff7a59']],cap:'#ff7a59'},
+  {id:'tm1',nome:'Taco Confete',r:'ouro',excl:true,tema:'Esquenta de Carnaval',shine:true,ferrule:'#fffaf0',shaft:['#3b1260','#1f0836'],ring:'#22c55e',butt:['#ffcc00','#c79400'],bands:[[.66,.69,'#22c55e'],[.72,.73,'#ff4fa3'],[.8,.83,'#ffcc00'],[.9,.92,'#22c55e']],cap:'#22c55e'},
+  {id:'tm2',nome:'Taco Serpentina',r:'ouro',excl:true,tema:'Bloco do Seu Zé',shine:true,ferrule:'#fffaf0',shaft:['#ff3d7f','#b3134d'],ring:'#ffe066',butt:['#2b1b10','#120a04'],bands:[[.66,.69,'#ffe066'],[.72,.73,'#3dd6ff'],[.8,.83,'#ffffff'],[.9,.92,'#ffe066']],cap:'#ffe066'},
+  {id:'tm3',nome:'Taco Folha Seca',r:'ouro',excl:true,tema:'Outono no Salão',shine:true,ferrule:'#fffaf0',shaft:['#8a4b1f','#5a2e10'],ring:'#f2b35a',butt:['#c46a1b','#7a3c0a'],bands:[[.66,.69,'#f2b35a'],[.72,.73,'#6b8e23'],[.8,.83,'#f2b35a'],[.9,.92,'#f2b35a']],cap:'#f2b35a'},
+  {id:'tm4',nome:'Taco Feriadão',r:'ouro',excl:true,tema:'Feriadão no Boteco',shine:true,ferrule:'#fffaf0',shaft:['#e9f1f7','#c8d9e6'],ring:'#f4c430',butt:['#1f4e79','#0f2a44'],bands:[[.66,.69,'#f4c430'],[.72,.73,'#1f4e79'],[.8,.83,'#ffffff'],[.9,.92,'#f4c430']],cap:'#f4c430'},
+  {id:'tm5',nome:'Taco Quentão',r:'ouro',excl:true,tema:'Arraiá do Seu Zé',shine:true,ferrule:'#fffaf0',shaft:['#6b2d0f','#40190a'],ring:'#ffd166',butt:['#e25822','#9a3412'],bands:[[.66,.69,'#ffd166'],[.72,.73,'#e25822'],[.8,.83,'#ffd166'],[.9,.92,'#ffd166']],cap:'#ffd166'},
+  {id:'tm6',nome:'Taco Bandeirinha',r:'ouro',excl:true,tema:'Férias de Julho',shine:true,ferrule:'#fffaf0',shaft:['#fff6e0','#f1dfb4'],ring:'#2a9d8f',butt:['#d62828','#8f1b1b'],bands:[[.66,.69,'#2a9d8f'],[.72,.73,'#f4a261'],[.8,.83,'#e9c46a'],[.9,.92,'#2a9d8f']],cap:'#2a9d8f'},
+  {id:'tm7',nome:'Taco Cobertor',r:'ouro',excl:true,tema:'Inverno no Balcão',shine:true,ferrule:'#fffaf0',shaft:['#3a4a5e','#222d3b'],ring:'#d9e2ec',butt:['#8b1e3f','#5a1028'],bands:[[.66,.69,'#d9e2ec'],[.72,.73,'#8b1e3f'],[.8,.83,'#d9e2ec'],[.9,.92,'#d9e2ec']],cap:'#d9e2ec'},
+  {id:'tm8',nome:'Taco Ventania',r:'ouro',excl:true,tema:'Agosto na Esquina',shine:true,ferrule:'#fffaf0',shaft:['#cfd8dc','#9fb0b8'],ring:'#4fc3f7',butt:['#37474f','#1c262b'],bands:[[.66,.69,'#4fc3f7'],[.72,.73,'#ffffff'],[.8,.83,'#4fc3f7'],[.9,.92,'#4fc3f7']],cap:'#4fc3f7'},
+  {id:'tm9',nome:'Taco Ipê',r:'ouro',excl:true,tema:'Primavera na Mesa',shine:true,ferrule:'#fffaf0',shaft:['#ffd6e7','#f4a8c6'],ring:'#ffe066',butt:['#d6336c','#8c1d47'],bands:[[.66,.69,'#ffe066'],[.72,.73,'#7cb342'],[.8,.83,'#ffffff'],[.9,.92,'#ffe066']],cap:'#ffe066'},
+  {id:'tm10',nome:'Taco Bolo de Aniversário',r:'ouro',excl:true,tema:'Aniversário do Bar',shine:true,ferrule:'#fffaf0',shaft:['#fff0f5','#ffd1e0'],ring:'#ff6fa5',butt:['#7b3f00','#3e2000'],bands:[[.66,.69,'#ff6fa5'],[.72,.73,'#ffffff'],[.8,.83,'#6ec6ff'],[.9,.92,'#ff6fa5']],cap:'#ff6fa5'},
+  {id:'fiel',nome:'Taco Freguês Fiel',r:'prata',excl:true,fiel:true,ferrule:'#fff6e0',shaft:['#c9a46a','#9c7a45'],ring:'#1d3a8c',butt:['#1d3a8c','#0e1d47'],bands:[[.66,.68,'#fff6e0'],[.74,.76,'#c9302a'],[.82,.84,'#fff6e0']],cap:'#c9302a'},
+  {id:'copa',nome:'Taco da Copa',r:'ouro',excl:true,copa:true,shine:true,ferrule:'#ffffff',shaft:['#1b1b1b','#0b0b0b'],ring:'#ffd75e',butt:['#ffd75e','#b8860b'],bands:[[.64,.67,'#ffffff'],[.7,.72,'#ffd75e'],[.78,.81,'#ffffff'],[.88,.9,'#ffd75e']],cap:'#ffd75e'},
   {id:'abertura',nome:'Taco Abertura',r:'ouro',excl:true,temp:1,shine:true,ferrule:'#fff3c4',shaft:['#2b1b10','#1a0f08'],ring:'#ffd75e',butt:['#ffd75e','#c9930f'],bands:[[.66,.69,'#1a8056'],[.72,.73,'#fff3c4'],[.8,.83,'#1a8056'],[.9,.92,'#fff3c4']],cap:'#1a8056'},
   // exclusivo de quem instala o app: brilha
   {id:'diamante',nome:'Taco Diamante',r:'ouro',excl:true,app:true,shine:true,ferrule:'#ffffff',shaft:['#f4fbff','#cfe9f5'],ring:'#9fe6ff',butt:['#bfe9ff','#4aa9d6'],bands:[[.64,.66,'#ffffff'],[.68,.69,'#9fe6ff'],[.72,.74,'#ffffff'],[.8,.81,'#e3f7ff'],[.87,.89,'#ffffff'],[.93,.94,'#9fe6ff']],cap:'#ffffff'},
@@ -3195,12 +3309,13 @@ function renderTemporada(d){
   const lvl=d.nivel, maxed=lvl>=30, into=maxed?d.por_nivel:d.giz-lvl*d.por_nivel;
   const cols=d.trilha.map(t=>{ const got=t.n<=lvl, nx=t.n===lvl+1;
     return `<div class="tp-col${nx?' now':''}" data-n="${t.n}"><span class="n">${t.n}</span><div class="tp-cell${got?' got':''}${nx?' next':''}">${tpReward(t.g)}</div><div class="tp-cell pay${got&&d.passe?' got':''}">${tpReward(t.p)}</div></div>`; }).join('');
-  const fin=d.trilha[29], ab=cueById('abertura');
+  const fin=d.trilha[29], ab=(fin.p&&fin.p.tipo==='taco'&&CUES.some(c=>c.id===fin.p.ref))?cueById(fin.p.ref):cueById('abertura');
   el.innerHTML=`<div class="tp-top"><span class="ends">Temporada ${d.id} · termina em ${dd} dia${dd===1?'':'s'}</span><div class="tp-lvl"><b>${lvl}</b><span>nível</span></div></div>
     <div class="tp-giz"><div class="gt"><span><i></i>${maxed?'Trilha completa!':`${into} / ${d.por_nivel} de giz`}</span><span>${maxed?`${d.giz} de giz`:`faltam ${d.por_nivel-into} pro nível ${lvl+1}`}</span></div><div class="gb"><i style="width:${(into/d.por_nivel*100).toFixed(1)}%"></i></div></div>
     <div class="tp-ganha"><div><b>+30</b><span>vitória online</span></div><div><b>+15</b><span>derrota online</span></div><div><b>+15</b><span>vitória no treino</span></div><div><b>+8</b><span>derrota no treino</span></div><div><b>+25</b><span>desafio do dia</span></div><div><b>+100</b><span>missão da semana</span></div></div>
+    <p class="hs-note">Na Hora da Sinuca, todo dia das 21h às 22h, o giz vale em dobro.</p>
     <div class="tp-rows"><div class="tp-lbl"><span>Grátis</span><span class="pp">Passe</span></div><div class="tp-track" id="tpTrack">${cols}</div></div>
-    <div class="tp-final"><span class="fs shine" style="background:${cueCSS(ab,'90deg')}"></span><div><small>Nível 30 · Passe do Bar</small><b>${ab.nome}</b><span>Exclusivo da Temporada ${d.id}. Depois que ela acabar, nunca mais volta. Na trilha grátis, o nível 30 dá o ${tpName(fin.g)}.</span></div></div>
+    <div class="tp-final"><span class="fs shine" style="background:${cueCSS(ab,'90deg')}"></span><div><small>Nível 30 · Passe do Bar</small><b>${ab.nome}</b><span>Exclusivo do Passe nesta temporada. Na trilha grátis, o nível 30 dá o ${tpName(fin.g)}.</span></div></div>
     ${passeBox(d)}`;
   const tb=document.getElementById('tpBuy'); if(tb) tb.onclick=()=>{ if(window.__comprarPasse) window.__comprarPasse(); };
   const tr=document.getElementById('tpTrack'), cur=tr&&tr.querySelector(`[data-n="${Math.max(1,lvl)}"]`); if(tr&&cur){ tr.style.scrollBehavior='auto'; tr.scrollLeft=Math.max(0,cur.offsetLeft-tr.offsetLeft-90); tr.style.scrollBehavior=''; }
@@ -4276,7 +4391,7 @@ window.SINUCA={
   rank:()=>RANKS[rankIdx(prof.xp)].nome, icon:()=>myIcon(), icHtml:(id)=>icHtml(id), setOppIcon:(id)=>{ if(NET.on&&ICONS.some(i=>i.id===id)) setAv(1-NET.me,id); }, openIcons:()=>openSheet('icons'), openPerfil:()=>openSheet('perfil'), setIcons:(l)=>setIcons(l), rankOf:(xp)=>RANKS[rankIdx(xp||0)].nome, inGame:()=>menuEl.hidden, online:()=>NET.on,
   resend:()=>{ if(NET.on&&!NET.wait&&state==='aim') netSendState(); },
   endNet:(w,why)=>{ if(NET.on&&winner==null){ NET.noStat=/cancelada/.test(why||''); charging=false; drag=null; endGame(w,why||'',false); } },
-  setXp:(x)=>setXp(x), addItems:(it)=>addItems(it), showTemp:(d)=>{ const r=document.getElementById('openTemp'); r.hidden=!d||!d.ativa; if(d&&d.ativa){ tpData=d; const lv=document.getElementById('tempLvl'); lv.textContent=d.nivel; const into=d.nivel>=30?0:d.giz-d.nivel*d.por_nivel; document.getElementById('tempSub').textContent=d.nivel>=30?'completa':`nível ${d.nivel}`; if(!document.getElementById('temporada').hidden) renderTemporada(d); } },
+  setXp:(x)=>setXp(x), addItems:(it)=>addItems(it), showTemp:(d)=>{ const r=document.getElementById('openTemp'); r.hidden=!d||!d.ativa; if(d&&d.ativa){ tpData=d; const lv=document.getElementById('tempLvl'); lv.textContent=d.nivel; { const tb=document.querySelector('#openTemp .t b'); if(tb) tb.textContent='Temporada '+d.id; } const into=d.nivel>=30?0:d.giz-d.nivel*d.por_nivel; document.getElementById('tempSub').textContent=d.nivel>=30?'completa':`nível ${d.nivel}`; if(!document.getElementById('temporada').hidden) renderTemporada(d); } },
   tpName:(x)=>tpName(x), openTemp:()=>openTemporada(), boxes:()=>({...prof.free}), clearBoxes:()=>{ prof.free={boteco:0,prata:0,ouro:0}; saveProf(); syncProgress(); },
   owns:(id)=>prof.owned.includes(id), giveCue:(id,msg)=>giveCue(id,msg), openApp:(h)=>openApp(h), showMiss:(on)=>{ document.getElementById('openMiss').hidden=!on; }, setHist:(h)=>setHist(h), myBalls:()=>myBalls, setCampeao:(on)=>setCampeao(!!on), openRanking:()=>openRanking(),
   isOver:()=>winner!=null, waiting:()=>NET.on&&NET.wait, turnNo:()=>NET.turnNo,
@@ -4288,7 +4403,7 @@ const coinOld='<svg class="coin" viewBox="0 0 20 20" aria-hidden="true"><circle 
 const ICON_OK='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
 const ICON_LOCK='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="7" width="10" height="7.5" rx="1.6"/><path d="M5.3 7V5a2.7 2.7 0 0 1 5.4 0v2"/></svg>';
 function cueHow(c){
-  if(c.app) return 'Instale o<br>app'; if(c.conv) return 'Chame 3<br>amigos'; if(c.champ) return 'Campeão do<br>ranking semanal'; if(c.temp) return 'Passe da<br>Temporada '+c.temp;
+  if(c.tema) return 'Passe da temporada<br>'+c.tema; if(c.fiel) return '7 dias seguidos<br>no Prêmio do dia'; if(c.copa) return 'Campeão da<br>Copa de Sábado'; if(c.app) return 'Instale o<br>app'; if(c.conv) return 'Chame 3<br>amigos'; if(c.champ) return 'Campeão do<br>ranking semanal'; if(c.temp) return 'Passe da<br>Temporada '+c.temp;
   const rk=RANKS.find(k=>k.prize&&k.prize.cue===c.id); if(c.excl) return `Patente<br>${rk?rk.nome:''}`;
   return `Loja · ${CUE_PRECO[c.r]}<br>pontos`; }
 function cueCard(c,owned){
