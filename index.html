@@ -44,7 +44,7 @@ header{position:sticky;top:0;z-index:40;padding-top:env(safe-area-inset-top,0px)
 .logo .b8{width:36px;height:36px;flex:none}
 .logo span{font-family:Yellowtail,cursive;font-size:34px;line-height:1;color:var(--cream);transform:translateY(2px)}
 .nav{display:flex;gap:6px;margin:0 auto}
-.nav a{display:flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;text-decoration:none;font-weight:600;color:var(--tx2)}
+.nav a{white-space:nowrap;display:flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;text-decoration:none;font-weight:600;color:var(--tx2)}
 .nav a svg{width:20px;height:20px}
 .nav a[aria-current]{background:rgba(255,255,255,.1);color:var(--tx)}
 .nav a:hover{color:var(--tx)}
@@ -66,11 +66,15 @@ header{position:sticky;top:0;z-index:40;padding-top:env(safe-area-inset-top,0px)
 .menu .sair{color:#FFB3AB}
 
 /* faixa de cima: online e filtros */
-.strip{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:22px 6px;flex-wrap:wrap}
+.strip{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-block:22px 6px}
+.online{min-width:0}
 .online{display:inline-flex;align-items:center;gap:10px;padding:6px 16px 6px 6px;border-radius:999px;border:1px solid var(--line2);background:rgba(0,0,0,.14)}
 .online .ic{position:relative;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center}
 .online .ic::after{content:"";position:absolute;right:1px;bottom:1px;width:10px;height:10px;border-radius:50%;background:#3BE27E;border:2px solid var(--felt)}
 .online b{font-weight:800;font-size:17px}
+.comof{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);text-decoration:none;font-weight:600;color:var(--tx2);background:rgba(0,0,0,.12)}
+.comof svg{width:18px;height:18px}
+.comof:hover{color:var(--tx)}
 .online span{color:var(--tx2);font-size:15px}
 .filtros{display:flex;gap:6px;padding-block:14px 18px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
 .filtros::-webkit-scrollbar{display:none}
@@ -263,6 +267,10 @@ footer ul a:hover,footer ul button:hover{color:var(--tx)}
   .wallet b{font-size:15px}
   .wallet button{padding:7px 10px;font-size:14px}
   .avatar{width:40px;height:40px}
+  .online{padding-right:12px;gap:8px}
+  .online span{font-size:14px}
+  .comof{padding:0 12px;font-size:14px;min-height:40px}
+  .comof svg{display:none}
   .fh h2{font-size:23px}
   .fh h2 svg{width:26px;height:26px}
   .setas{display:none}
@@ -294,6 +302,7 @@ footer ul a:hover,footer ul button:hover{color:var(--tx)}
       <a href="#salao" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="8" cy="12" r="1.6" fill="currentColor"/><circle cx="15" cy="11" r="1.6" fill="currentColor"/><circle cx="17" cy="14" r="1.6" fill="currentColor"/></svg>Jogar</a>
       <a href="#" data-arena><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20 18 6M15 4h5v5M20 20 6 6M4 9V4h5"/></svg>Arena</a>
       <a href="#ranking"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V12M10 20V6M16 20v-5M22 20H2"/></svg>Ranking</a>
+      <a href="como-funciona.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.6 2.6 0 0 1 5 .9c0 1.8-2.5 2.2-2.5 3.6M12 17h.01"/></svg>Como funciona</a>
     </nav>
     <div class="acts" id="actsOut">
       <button class="pill-btn entrar" type="button" data-auth="in">Entrar</button>
@@ -317,6 +326,7 @@ footer ul a:hover,footer ul button:hover{color:var(--tx)}
   <div class="wrap">
     <div class="strip">
       <div class="online" id="online"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#CFE2D6" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.4-.2 4.2 1.4 4.6 4.3"/></svg></span><b class="num" id="nOn">·</b><span>jogadores online</span></div>
+      <a class="comof" href="como-funciona.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.6 2.6 0 0 1 5 .9c0 1.8-2.5 2.2-2.5 3.6M12 17h.01"/></svg>Como funciona?</a>
     </div>
     <div class="filtros" role="group" aria-label="Filtrar mesas">
       <button type="button" data-f="todos" aria-pressed="true"><svg class="d" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Todos</button>
@@ -371,7 +381,7 @@ footer ul a:hover,footer ul button:hover{color:var(--tx)}
         <a class="logo" href="./"><svg class="b8" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="#0B0B0B"/><circle cx="18" cy="18" r="8" fill="#F3E8CF"/><text x="18" y="22.6" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="900" font-size="12.5" fill="#111">8</text></svg><span>Sinuca de Bar</span></a>
         <p style="margin:12px 0 0;color:var(--tx2);max-width:30ch">Sinuca de verdade, com o Seu Zé no balcão.</p>
       </div>
-      <div><h4>No salão</h4><ul><li><a href="#salao">Mesas abertas</a></li><li><a href="jogar.html">Regras da Bola 8</a></li><li><button type="button" data-arena>Arena</button></li><li><a href="#ranking">Ranking</a></li></ul></div>
+      <div><h4>No salão</h4><ul><li><a href="#salao">Mesas abertas</a></li><li><a href="como-funciona.html#regras">Regras da Bola 8</a></li><li><a href="como-funciona.html">Como funciona</a></li><li><button type="button" data-arena>Arena</button></li><li><a href="#ranking">Ranking</a></li></ul></div>
       <div><h4>Sua conta</h4><ul><li><button type="button" data-dep>Carteira</button></li><li><a href="jogar.html">Partidas</a></li><li><a href="jogar.html">Perfil</a></li></ul></div>
       <div><h4>Legal</h4><ul><li><a href="privacidade.html#termos">Termos de uso</a></li><li><a href="privacidade.html#privacidade">Política de privacidade</a></li></ul></div>
       <div><h4>Baixe o app <span class="breve">EM BREVE</span></h4><div class="lojas">
@@ -687,6 +697,7 @@ async function vitrine(){ try{ const r=await fetch(SUPABASE_URL+'/rest/v1/rpc/vi
 
 /* ---------- início ---------- */
 pintaMesas(); setAm('up'); vitrine(); setInterval(()=>{ if(!document.hidden) vitrine(); },20000);
+try{ const q=new URLSearchParams(location.search), ct=q.get('conta'); if(ct==='nova'||ct==='entrar'){ history.replaceState(null,'',location.pathname+location.hash); setTimeout(()=>abreAuth(ct==='nova'?'up':'in'),200); } }catch(e){}
 try{ const c=new URLSearchParams(location.search).get('c'); if(c&&/^[A-Za-z0-9]{6}$/.test(c)){ localStorage.setItem('sinuca-convite',c.toUpperCase()); history.replaceState(null,'',location.pathname); setTimeout(()=>abreAuth('up'),300); } }catch(e){}
 if(window.supabase){
   sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});

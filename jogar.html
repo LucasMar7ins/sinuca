@@ -1133,6 +1133,7 @@ const $=id=>document.getElementById(id);
 const auth=$('auth'), form=$('aForm'), msg=$('aMsg'), go=$('aGo');
 let mode='in', sb=null, user=null, nick='', saveT=null, pending=null;
 const say=(t,kind='err')=>{ msg.textContent=t; msg.className='msg '+(t?kind:''); };
+const esc2=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ERR={
   'Invalid login credentials':'E-mail ou senha errados.',
   'Email not confirmed':'Confirme seu e-mail antes de entrar. O link está na sua caixa de entrada.',
@@ -1221,10 +1222,24 @@ document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==
 window.addEventListener('pagehide',flush);
 
 let started=false;
+let entrando=false;
 async function enter(){
+  if(entrando||started) return; entrando=true;
   say('Abrindo o bar…','ok');
-  let row;
-  try{ row=await loadCloud(); }catch(e){ say(tr(e)); return; }
+  // o servidor pode demorar pra acordar: espera um pouco, tenta de novo e, se não der, oferece o botão
+  const lento=setTimeout(()=>say('Abrindo o bar… o servidor está acordando, só um instante.','ok'),5000);
+  let row=null, erro=null;
+  for(let i=0;i<3&&!row;i++){
+    try{ row=await Promise.race([loadCloud(),new Promise((_,rej)=>setTimeout(()=>rej(new Error('demora')),12000))]); }
+    catch(e){ erro=e; if(!/demora|fetch|network|Failed/i.test(String(e&&e.message||e))) break; await new Promise(r=>setTimeout(r,1500)); }
+  }
+  clearTimeout(lento); entrando=false;
+  if(!row){
+    msg.className='msg err';
+    msg.innerHTML=(erro&&/demora|fetch|network|Failed/i.test(String(erro.message||erro))?'O bar não respondeu. Confira sua internet e tente de novo.':esc2(tr(erro)))+' <button type="button" class="link" id="aRetry" style="display:inline;margin-left:6px">Tentar de novo</button>';
+    const b=document.getElementById('aRetry'); if(b) b.onclick=()=>enter();
+    return;
+  }
   nick=row.apelido; window.__nick=nick;
   try{
     const d=row.dados||{};
