@@ -5,125 +5,104 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://glocaglnqshjrcndeaom.supabase.co wss://glocaglnqshjrcndeaom.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
 <title>Privacidade e termos · Sinuca de Bar</title>
-<meta name="theme-color" content="#0f0f0f">
+<meta name="theme-color" content="#2B2924">
 <link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root{color-scheme:dark;--bg:#0f0f0f;--txt:#e9e5dc;--dim:#a39e93;--acc:#ffd84d;--line:#2a2a2a}
+  :root{color-scheme:dark;--bg:#2B2924;--bg2:#34312B;--txt:#F5F1E8;--dim:#C9C1B2;--mut:#9C9586;--ouro:#B89A62;--ouro2:#D8C08E;--line:rgba(235,218,182,.18)}
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--txt);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-  main{max-width:760px;margin:0 auto;padding:28px 16px 64px}
-  header{display:flex;align-items:center;gap:14px;margin-bottom:8px}
-  header img{width:56px;height:56px;border-radius:14px}
-  h1{font-family:Georgia,serif;font-weight:400;font-size:34px;line-height:1.1;margin:0}
-  h1 span{color:var(--acc)}
-  nav{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 8px}
-  nav a{color:var(--bg);background:var(--acc);text-decoration:none;font-weight:700;border-radius:999px;padding:6px 14px;font-size:15px}
-  nav a.sec{background:none;color:var(--txt);border:1px solid #3a3a3a}
-  h2{font-family:Georgia,serif;font-weight:400;font-size:28px;margin:40px 0 4px;color:var(--acc);scroll-margin-top:16px}
-  h3{font-size:18px;margin:26px 0 4px}
-  p,li{color:var(--txt)}
-  ul{padding-left:22px}
-  li{margin:4px 0}
-  .dim{color:var(--dim);font-size:15px}
-  .box{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#151515;margin:14px 0}
-  a{color:var(--acc)}
+  body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.65 Inter,system-ui,sans-serif}
+  main{max-width:760px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+  .topo{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+  .marca{display:flex;align-items:center;gap:12px;color:var(--txt);text-decoration:none}
+  .marca svg{width:40px;height:40px}
+  .marca b{font:600 14px Inter,sans-serif;letter-spacing:.32em;text-transform:uppercase}
+  .voltar{color:var(--ouro2);font:600 12px Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;border:1px solid rgba(235,218,182,.3);padding:10px 14px}
+  h1{font:600 clamp(32px,5vw,44px)/1.1 "Playfair Display",Georgia,serif;margin:32px 0 6px;text-wrap:balance}
+  h2{font:600 28px "Playfair Display",Georgia,serif;margin:44px 0 6px;scroll-margin-top:16px}
+  h3{font:600 16px Inter,sans-serif;margin:26px 0 4px;color:var(--ouro2)}
+  p,li{color:var(--dim)}
+  ul{padding-left:22px} li{margin:4px 0}
+  .dim{color:var(--mut);font-size:14px}
+  .box{border:1px solid var(--line);background:var(--bg2);padding:14px 18px;margin:18px 0;color:var(--txt)}
+  nav{display:flex;gap:18px;margin:14px 0}
+  nav a,a{color:var(--ouro2)}
+  .pend{color:#E0857A}
 </style>
 </head>
 <body>
 <main>
-  <header><img src="icon-192.png" alt=""><h1>Sinuca <span>de Bar</span></h1></header>
-  <p class="dim">Última atualização: 19 de outubro de 2026</p>
-  <nav><a href="#privacidade">Privacidade</a><a href="#termos">Termos de uso</a><a class="sec" href="jogar.html">Voltar pro jogo</a></nav>
-
-  <div class="box">Resumo: a gente guarda só o necessário pra você jogar (e-mail, apelido e seu progresso no jogo). Não vendemos seus dados, não mostramos anúncios e você pode apagar sua conta quando quiser. Pontos, fichas e tacos são de brincadeira: não valem dinheiro.</div>
+  <div class="topo"><a class="marca" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="none" stroke="#B89A62" stroke-width="1"/><circle cx="20" cy="20" r="15.5" fill="#1E1C18" stroke="#B89A62" stroke-width=".6"/><circle cx="20" cy="20" r="7" fill="#E9E3D6"/><text x="20" y="24.6" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="13" fill="#1E1C18">8</text></svg><b>Sinuca de Bar</b></a><a class="voltar" href="./">Voltar ao salão</a></div>
+  <h1>Privacidade e termos de uso</h1>
+  <p class="dim">Última atualização: 9 de dezembro de 2026</p>
+  <nav><a href="#privacidade">Privacidade</a><a href="#termos">Termos de uso</a></nav>
+  <div class="box">Resumo: o Sinuca de Bar é um salão de sinuca on-line para maiores de 18 anos, com partidas valendo dinheiro entre jogadores. Pedimos só o necessário para saber quem é você, pagar o que é seu e manter as mesas limpas. Não vendemos seus dados e não mostramos anúncios.</div>
 
   <h2 id="privacidade">Política de privacidade</h2>
-
   <h3>Quem cuida dos seus dados</h3>
-  <p>O Sinuca de Bar é um jogo on-line gratuito. Para qualquer assunto sobre seus dados, fale com a gente pelo e-mail <a href="mailto:sinucadebar.seuze@gmail.com">sinucadebar.seuze@gmail.com</a>.</p>
-
+  <p><span class="pend">[RAZÃO SOCIAL]</span>, CNPJ <span class="pend">[CNPJ]</span>, <span class="pend">[ENDEREÇO]</span>. Encarregado de dados: <span class="pend">[NOME]</span>, pelo e-mail <span class="pend">[E-MAIL DE PRIVACIDADE]</span>.</p>
   <h3>O que guardamos</h3>
   <ul>
-    <li><b>Cadastro:</b> seu e-mail, sua senha e seu apelido. A senha é guardada de forma criptografada pelo serviço de login; nem a gente consegue ver.</li>
-    <li><b>Seu progresso:</b> pontos, XP, patente, tacos, ícones, desafios, missões e histórico de partidas.</li>
-    <li><b>Partidas on-line:</b> com quem você jogou, em qual bar, quando e quem venceu, além da sua posição no ranking.</li>
-    <li><b>Amigos:</b> a lista de apelidos que você adicionou.</li>
-    <li><b>Uso:</b> os dias em que você entrou no jogo, pra gente saber quantas pessoas jogam e voltam.</li>
-    <li><b>Dados técnicos:</b> os serviços que hospedam o jogo registram, por segurança, informações como endereço IP e tipo de navegador.</li>
-    <li><b>No seu aparelho:</b> o jogo salva no navegador suas preferências (cor do pano, som, posição do taco) e o login, pra você não precisar entrar toda vez.</li>
+    <li><b>Conta:</b> e-mail, apelido e senha (guardada embaralhada; ninguém consegue ler).</li>
+    <li><b>Cadastro:</b> CPF, data de nascimento e celular.</li>
+    <li><b>Carteira:</b> depósitos, entradas em mesa, prêmios, taxas, saques e os limites que você escolheu.</li>
+    <li><b>Partidas:</b> com quem jogou, resultado e cada tacada (ângulo, força, tempo de mira), para conferir resultados e detectar trapaça.</li>
+    <li><b>Segurança:</b> identificador do aparelho e rede de acesso, trocas de senha, e-mail e telefone, e sinais de programas mexendo no jogo.</li>
   </ul>
-  <p>Não pedimos nome completo, CPF, telefone, localização nem acesso a câmera ou contatos.</p>
-
-  <h3>Pra que usamos</h3>
+  <h3>Para que usamos</h3>
   <ul>
-    <li>Criar e manter sua conta e salvar seu progresso.</li>
-    <li>Fazer o jogo on-line funcionar: mesas, partidas, ranking, amigos e convites.</li>
-    <li>Evitar trapaça e abuso (por exemplo, conferir resultados e limitar ganhos de pontos).</li>
-    <li>Mandar e-mails sobre a conta, como confirmação de cadastro e troca de senha.</li>
-    <li>Ver números gerais do jogo (quantas pessoas se cadastram, jogam e voltam) pra melhorar o Sinuca de Bar.</li>
+    <li>Confirmar que você é maior de 18 e que existe uma conta por pessoa.</li>
+    <li>Fazer depósitos e saques só em conta no seu CPF.</li>
+    <li>Impedir trapaça, conluio, lavagem de dinheiro e uso de conta de outra pessoa.</li>
+    <li>Cumprir obrigações legais e responder a autoridades quando a lei exigir.</li>
   </ul>
-  <p>A base legal é a execução do serviço que você pediu ao criar a conta e o nosso interesse legítimo em manter o jogo seguro e funcionando (Lei Geral de Proteção de Dados, Lei 13.709/2018).</p>
-
   <h3>O que os outros jogadores veem</h3>
-  <p>Seu apelido, seu ícone, sua patente, se você está on-line e, no ranking, sua moral e suas vitórias e derrotas da semana. Seu e-mail nunca aparece pra ninguém.</p>
-
+  <p>Só o seu apelido, se você está no salão e a sua posição no ranking. CPF, e-mail, celular e saldo nunca aparecem para ninguém.</p>
   <h3>Com quem compartilhamos</h3>
-  <p>Não vendemos nem alugamos seus dados. Eles passam só pelos serviços que fazem o jogo funcionar:</p>
   <ul>
-    <li><b>Supabase:</b> banco de dados, login e tempo real das partidas (servidores em São Paulo).</li>
-    <li><b>GitHub Pages:</b> hospedagem do site.</li>
-    <li><b>Google (Gmail):</b> envio dos e-mails da conta.</li>
-    <li><b>jsDelivr:</b> entrega de uma biblioteca técnica usada pelo site.</li>
+    <li>Provedor de banco de dados e login (Supabase), que guarda as informações com acesso restrito.</li>
+    <li>Instituição de pagamento que processa o Pix <span class="pend">[NOME DA INSTITUIÇÃO]</span>.</li>
+    <li>Serviço de verificação de identidade, quando ligado <span class="pend">[NOME DO SERVIÇO]</span>.</li>
+    <li>Autoridades, só quando a lei obrigar.</li>
   </ul>
-  <p>Também podemos informar dados se a lei ou uma ordem judicial exigir.</p>
-
   <h3>Por quanto tempo</h3>
-  <p>Enquanto sua conta existir. Quando você apaga a conta, seu perfil, progresso, histórico, partidas, lista de amigos e registros de acesso são apagados. Registros técnicos dos serviços seguem os prazos de cada um.</p>
-
+  <p>Dados da conta, enquanto ela existir. CPF e movimentações financeiras, pelo prazo exigido pela lei (no mínimo 5 anos depois do fim da conta), sem uso para mais nada. Registros de tacadas, por até 12 meses.</p>
   <h3>Seus direitos</h3>
-  <p>Pela LGPD você pode pedir a qualquer momento: confirmação de que tratamos seus dados, acesso a eles, correção, portabilidade, informação sobre com quem compartilhamos e a exclusão. Você mesmo pode apagar a conta em <b>Ajustes &gt; Excluir minha conta</b>, ou pedir pelo e-mail acima. Respondemos em até 15 dias.</p>
-
-  <h3>Idade</h3>
-  <p>O Sinuca de Bar não é feito para menores de 13 anos. Quem tem entre 13 e 17 anos deve jogar com a autorização dos pais ou responsáveis.</p>
-
+  <p>Você pode pedir acesso, correção, portabilidade e exclusão dos seus dados. A exclusão da conta é feita no salão, em Minha conta, depois de sacar o saldo. Pedidos e dúvidas: <span class="pend">[E-MAIL DE PRIVACIDADE]</span>.</p>
   <h3>Segurança</h3>
-  <p>Usamos conexão criptografada (https), senhas criptografadas e regras no banco de dados para que cada pessoa só altere a própria conta. Nenhum sistema é 100% à prova de falhas; se acontecer algum incidente que afete você, avisaremos.</p>
-
-  <h3>Mudanças</h3>
-  <p>Se esta política mudar, a data lá em cima é atualizada e, se a mudança for importante, avisamos dentro do jogo.</p>
+  <p>Conexão criptografada, senha embaralhada, segunda trava por aplicativo autenticador para sacar, bloqueio de saque depois de troca de senha ou e-mail e acesso restrito aos dados no servidor.</p>
 
   <h2 id="termos">Termos de uso</h2>
-
-  <h3>O jogo</h3>
-  <p>O Sinuca de Bar é gratuito. Ao criar uma conta você concorda com estes termos e com a política de privacidade acima.</p>
-
-  <h3>Pontos, fichas e prêmios não valem dinheiro</h3>
+  <h3>Quem pode jogar</h3>
+  <p>Maiores de 18 anos, com CPF próprio, uma conta por pessoa. Conta de menor de idade ou com dados de outra pessoa é encerrada e o saldo fica retido até a verificação.</p>
+  <h3>Como funcionam as mesas</h3>
   <ul>
-    <li>Pontos, fichas, tacos, ícones, caixas, moral e prêmios do ranking são virtuais, só para diversão.</li>
-    <li>Eles não podem ser comprados, vendidos, trocados ou resgatados por dinheiro ou qualquer bem, dentro ou fora do jogo.</li>
-    <li>As "fichas" das mesas são só pontos do próprio jogo. O Sinuca de Bar não é jogo de azar nem aposta em dinheiro.</li>
+    <li>Os dois jogadores pagam a mesma entrada. Quem vence leva o pote, menos 10% de taxa da casa.</li>
+    <li>A entrada só é cobrada quando a partida começa. Quem levanta antes não paga nada.</li>
+    <li>Quem sai, cai e não volta em 60 segundos, ou perde a vez 3 vezes seguidas, perde a partida.</li>
+    <li>Partida cancelada pelo sistema devolve as duas entradas.</li>
   </ul>
-
-  <h3>Sua conta</h3>
+  <h3>Depósito e saque</h3>
   <ul>
-    <li>Uma conta por pessoa. Cuide da sua senha; o que acontece na sua conta é sua responsabilidade.</li>
-    <li>O apelido não pode ser ofensivo, discriminatório, se passar por outra pessoa ou divulgar contato. Podemos trocar apelidos assim.</li>
+    <li>Depósito por Pix, só de conta no seu CPF. Pix de outra pessoa é devolvido.</li>
+    <li>Saque por Pix para a chave CPF do cadastro, a partir de R$ 20. Prazo: <span class="pend">[PRAZO DO SAQUE]</span>.</li>
+    <li>O valor de um depósito só pode ser sacado 24 horas depois que entra. Prêmios podem ser sacados na hora.</li>
+    <li>Depois de trocar senha, e-mail ou telefone, saques ficam travados por 48 horas.</li>
+    <li>Saques podem ficar segurados enquanto uma partida estiver em revisão.</li>
   </ul>
-
   <h3>Jogo limpo</h3>
-  <p>Não é permitido: trapacear, usar programas ou bots, explorar falhas, mexer no código do jogo, criar contas extras pra subir no ranking ou combinar resultados. Quem fizer isso pode ter pontos, ranking ou prêmios zerados, ou a conta suspensa.</p>
-
+  <p>É proibido usar programas, extensões ou qualquer ajuda que preveja tacadas, combinar resultado com outro jogador, entregar partida de propósito, usar mais de uma conta ou conta de outra pessoa. A partida suspeita vai para revisão com o registro das tacadas. Trapaça confirmada anula a partida, encerra a conta e o saldo ganho com ela não é pago.</p>
+  <h3>Jogo responsável</h3>
+  <p>Na carteira você define limite de depósito por dia e por mês, valor máximo de mesa, pausa de 24 horas, 7 ou 30 dias e autoexclusão. Se o jogo deixou de ser diversão, procure ajuda.</p>
   <h3>O serviço</h3>
-  <p>Fazemos o possível pra manter o jogo no ar e seu progresso salvo, mas o Sinuca de Bar é oferecido como está: pode ficar fora do ar, mudar regras, valores, prêmios e itens, ou ser encerrado. Se encontrar um problema, avise no e-mail acima.</p>
-
-  <h3>Conteúdo</h3>
-  <p>O nome Sinuca de Bar, o personagem Seu Zé, as imagens, os textos e o código do jogo pertencem aos seus criadores e não podem ser copiados sem autorização.</p>
-
+  <p>Fazemos o possível para o salão ficar no ar. Se a queda for do nosso lado durante uma partida, ela é cancelada e as entradas voltam.</p>
   <h3>Lei aplicável</h3>
   <p>Estes termos seguem as leis do Brasil. Fica eleito o foro do domicílio do usuário.</p>
-
-  <p class="dim" style="margin-top:40px">Dúvidas: <a href="mailto:sinucadebar.seuze@gmail.com">sinucadebar.seuze@gmail.com</a></p>
+  <p class="dim" style="margin-top:40px">Dúvidas: <span class="pend">[E-MAIL DE SUPORTE]</span></p>
 </main>
 </body>
 </html>

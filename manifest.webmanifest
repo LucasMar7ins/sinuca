@@ -1,14 +1,14 @@
 {
   "name": "Sinuca de Bar",
   "short_name": "Sinuca",
-  "description": "Bola 8 do jeito do bar, com o Seu Zé.",
+  "description": "Salão de sinuca bola 8 on-line, mesas valendo dinheiro.",
   "lang": "pt-BR",
-  "start_url": "./jogar.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#0f0f0f",
-  "theme_color": "#0f0f0f",
+  "background_color": "#2B2924",
+  "theme_color": "#2B2924",
   "icons": [
     {
       "src": "icon-192.png",
@@ -28,10 +28,6 @@
       "type": "image/png",
       "purpose": "maskable"
     }
-  ],
-  "display_override": [
-    "fullscreen",
-    "standalone"
   ],
   "categories": [
     "games"

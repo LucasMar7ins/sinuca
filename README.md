@@ -1,5 +1,10 @@
 # Sinuca de Bar
 
-Bola 8 do jeito do bar, com o Seu Zé.
+Salão de sinuca bola 8 on-line. Mesas valendo dinheiro, de R$ 1 a R$ 100.
 
-Jogue em: https://lucasmar7ins.github.io/sinuca/
+- `index.html`: o salão (mesas, carteira, minha conta, ranking)
+- `jogar.html`: a mesa (procurar adversário, partida)
+- `como-funciona.html`, `privacidade.html`, `senha.html`, `painel.html` (só o dono)
+- `sql/`: banco no Supabase, rodar em ordem
+
+Site: https://lucasmar7ins.github.io/sinuca/

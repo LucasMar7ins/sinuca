@@ -439,6 +439,11 @@ language sql stable security definer set search_path = public as $$
        and criado > now() - make_interval(hours => (_cfg('espera_deposito_h'))::int)), 0))::bigint;
 $$;
 
+-- dinheiro escrito do jeito brasileiro: R$ 1.234,56
+create or replace function public._reais(c bigint) returns text language sql immutable set search_path = public as $$
+  select 'R$ ' || replace(replace(replace(to_char(c / 100.0, 'FM999G999G990D00'), ',', '#'), '.', ','), '#', '.');
+$$;
+
 create or replace function public.pedir_saque(valor bigint) returns jsonb
 language plpgsql security definer set search_path = public as $$
 declare me uuid := auth.uid(); c cadastros%rowtype; conta_criada timestamptz; hoje bigint; lim bigint; s saques%rowtype; ult timestamptz;
@@ -464,7 +469,7 @@ begin
   select created_at into conta_criada from auth.users where id = me;
   lim := case when conta_criada > now() - make_interval(days => (_cfg('dias_novo'))::int) then (_cfg('saque_max_dia_novo'))::bigint else (_cfg('saque_max_dia'))::bigint end;
   select coalesce(sum(saques.valor), 0) into hoje from saques where jogador = me and status <> 'recusado' and criado > now() - interval '24 hours';
-  if hoje + valor > lim then raise exception 'Passa do limite de saque de 24 h (R$ %).', to_char(lim / 100.0, 'FM999G990D00'); end if;
+  if hoje + valor > lim then raise exception 'Passa do limite de saque de 24 h (%).', _reais(lim); end if;
   insert into saques (jogador, valor, cpf, teste) values (me, valor, c.cpf, coalesce((_cfg('teste'))::boolean, true)) returning * into s;
   perform _mover('jogador', me, 'saque', me, valor, 'saque_pedido', 'saque:' || s.id);
   insert into seg_eventos (jogador, tipo, dados) values (me, 'saque_pedido', jsonb_build_object('id', s.id, 'valor', valor));

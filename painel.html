@@ -5,11 +5,15 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://glocaglnqshjrcndeaom.supabase.co wss://glocaglnqshjrcndeaom.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Painel · Sinuca de Bar</title>
-<meta name="theme-color" content="#0f0f0f">
-<meta name="robots" content="noindex">
+<title>Painel do dono · Sinuca de Bar</title>
+<meta name="theme-color" content="#2B2924">
+<meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+
   :root{color-scheme:dark;--bg:#0f0f0f;--card:#171717;--line:#2a2a2a;--txt:#f1ede4;--dim:#a39e93;--mute:#6f6a62;--acc:#ffd84d;--ok:#57d68d;--bar:#e8b93c;--grid:#262626}
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -21,7 +25,6 @@
   .meta{color:var(--dim);font-size:14px;margin-left:auto;display:flex;gap:10px;align-items:center}
   button{background:var(--acc);color:#1c1a10;border:0;border-radius:10px;font:700 14px system-ui,sans-serif;letter-spacing:.04em;padding:8px 14px;cursor:pointer}
   a.back{color:var(--dim)}
-  .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
   .tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0}
   .tile .lbl{color:var(--dim);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
   .tile .big{font-size:36px;font-weight:800;line-height:1.1;margin-top:4px;font-variant-numeric:tabular-nums}
@@ -29,52 +32,16 @@
   .tile .sub b{color:var(--txt)}
   .tile.hero .big{color:var(--acc)}
   h2{font:700 13px system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:28px 0 10px}
-  .charts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-  .chart{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 8px;position:relative;min-width:0}
-  .chart h3{margin:0;font-size:16px}
-  .chart .tot{color:var(--dim);font-size:13px;margin:2px 0 6px}
-  .chart svg{width:100%;height:150px;display:block;overflow:visible}
-  .chart .ax{fill:var(--mute);font-size:10px}
-  .tip{position:absolute;pointer-events:none;background:#0b0b0b;border:1px solid #3a3a3a;border-radius:8px;padding:5px 8px;font-size:13px;white-space:nowrap;transform:translate(-50%,-110%);z-index:3}
-  .tip[hidden]{display:none}
   .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  .funnel .row{display:grid;grid-template-columns:200px 1fr 64px;align-items:center;gap:10px;margin:8px 0}
-  .funnel .lbl{font-size:15px}
-  .funnel .track{height:18px;background:#222;border-radius:4px;overflow:hidden}
-  .funnel .track i{display:block;height:100%;background:var(--bar);border-radius:0 4px 4px 0}
-  .funnel .n{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
   table{width:100%;border-collapse:collapse;font-size:15px}
   th{color:var(--dim);font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-align:left;font-weight:700;padding:6px 6px}
   td{padding:7px 6px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
   td.r,th.r{text-align:right}
   .troca{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-  .troca input{flex:1;min-width:120px;background:#0f0f0f;border:1px solid #3a3a3a;color:var(--txt);border-radius:10px;padding:9px 10px;font:15px system-ui,sans-serif}
-  .rv{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line)}
-  .rv button{padding:4px 10px;font-size:13px}
   .note{color:var(--mute);font-size:13px;margin-top:22px}
-  .mrow{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:flex-end}
-  .mrow .k{min-width:120px} .mrow .k b{display:block;font-size:26px;font-variant-numeric:tabular-nums} .mrow .k span{color:var(--dim);font-size:13px}
-  .pform{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
-  .pform label{display:flex;flex-direction:column;gap:4px;color:var(--dim);font-size:13px;min-width:0}
-  .pform input,.pform select{background:#0f0f0f;border:1px solid #3a3a3a;color:var(--txt);border-radius:10px;padding:9px 10px;font:15px system-ui,sans-serif;min-height:42px;width:100%}
-  .pform input[type=color]{padding:3px;height:42px}
-  .pform .wide{grid-column:span 2}
-  .pform .acts{grid-column:1/-1;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-  .pform .prev{width:42px;height:42px;border-radius:50%;object-fit:cover;background:#fff}
   button.sec{background:none;border:1px solid #444;color:var(--txt)}
   button.dang{background:none;border:1px solid #6b2a24;color:#ff8f80}
-  .plist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
-  .pc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
-  .pc .hd{display:flex;gap:10px;align-items:center}
-  .pc .hd img,.pc .hd i{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#fff;flex:none}
-  .pc .hd div{min-width:0;flex:1} .pc .hd b{display:block;font-size:17px} .pc .hd small{color:var(--dim)}
-  .pc .on{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ok)}
-  .pc .nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-  .pc .nums b{display:block;font-size:22px;font-variant-numeric:tabular-nums} .pc .nums span{color:var(--dim);font-size:12px}
-  .pc .bt{display:flex;gap:8px;flex-wrap:wrap}
-  .pc .bt button{padding:7px 12px;font-size:13px}
   .okmsg{color:var(--ok);font-size:14px} .ermsg{color:#ff8f80;font-size:14px}
-  @media (max-width:900px){ .pform{grid-template-columns:1fr 1fr} .plist{grid-template-columns:1fr} .pc .nums{grid-template-columns:repeat(2,minmax(0,1fr))} }
   .cx4{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
   .st-ok{color:var(--ok);font-weight:700} .st-bad{color:#ff8f80;font-weight:700}
   .cxl{display:flex;flex-direction:column;gap:0}
@@ -87,94 +54,36 @@
   .scroll{overflow-x:auto}
   pre.rp{white-space:pre-wrap;word-break:break-word;background:#0b0b0b;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:12px;max-height:320px;overflow:auto}
   @media (max-width:900px){ .cx4{grid-template-columns:repeat(2,minmax(0,1fr))} .cxl .it{grid-template-columns:1fr} .cxl .bt{justify-content:flex-start} }
-  #biz{margin-bottom:24px}
   .msg{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px;text-align:center;font-size:18px}
-  @media (max-width:900px){ .grid{grid-template-columns:repeat(2,minmax(0,1fr))} .charts,.two{grid-template-columns:1fr} .funnel .row{grid-template-columns:130px 1fr 52px} }
+
+  :root{color-scheme:dark;--bg:#2B2924;--card:#34312B;--line:rgba(235,218,182,.18);--txt:#F5F1E8;--dim:#C9C1B2;--mute:#9C9586;--acc:#D8C08E;--ok:#8DB89A;--bar:#B89A62;--grid:rgba(235,218,182,.12)}
+  body{font-family:Inter,system-ui,sans-serif}
+  h1{font:600 30px/1.1 "Playfair Display",Georgia,serif}
+  h1 span{color:var(--acc)}
+  .tile,.msg{border-radius:2px}
+  button{border-radius:2px;background:linear-gradient(180deg,#CDB27A,#A88B54);color:#15110A;font:600 12px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+  button.sec{background:none;border:1px solid rgba(235,218,182,.3);color:var(--txt)}
+  button.dang{background:none;border:1px solid rgba(224,133,122,.5);color:#F0B3AA}
+  .troca{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .troca input{flex:1;min-width:120px;background:#25231E;border:1px solid rgba(235,218,182,.3);color:var(--txt);border-radius:2px;padding:9px 10px;font:15px Inter,sans-serif}
+  .cxl .bt input{background:#25231E;border-color:rgba(235,218,182,.3);border-radius:2px}
+  .marca{width:44px;height:44px}
 </style>
 </head>
 <body>
 <main>
-  <header><img src="icon-192.png" alt=""><h1>Painel do <span>dono do bar</span></h1>
-    <div class="meta"><span id="upd">Carregando…</span><button type="button" id="refresh">Atualizar</button><a class="back" href="jogar.html">Voltar pro jogo</a></div></header>
-  <div id="biz" hidden><h2 style="margin-top:4px">Caixa e segurança</h2><div id="caixa">Carregando…</div><h2>Dinheiro</h2><div id="money" class="tile">Carregando…</div><h2>Patrocínios</h2><div id="patro">Carregando…</div></div>
-  <div id="out"></div>
-  <p class="note">Contas: só a conta do dono vê este painel. "Ativo" = entrou no jogo naquele dia (registro começou em 19/10/2026; antes disso conta o dia do cadastro e as partidas online). "Voltou no dia seguinte" = entre quem se cadastrou até ontem, quantos entraram de novo no dia seguinte ao cadastro.</p>
+  <header><svg class="marca" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="none" stroke="#B89A62" stroke-width="1"/><circle cx="20" cy="20" r="15.5" fill="#1E1C18" stroke="#B89A62" stroke-width=".6"/><circle cx="20" cy="20" r="7" fill="#E9E3D6"/><text x="20" y="24.6" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="13" fill="#1E1C18">8</text></svg><h1>Painel do <span>dono</span></h1>
+    <div class="meta"><span id="upd">Carregando…</span><button type="button" id="refresh">Atualizar</button><a class="back" href="./">Voltar ao salão</a></div></header>
+  <h2 style="margin-top:4px">Caixa e segurança</h2>
+  <div id="caixa"><div class="msg">Carregando…</div></div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
 (()=>{
-const sb=window.supabase.createClient('https://glocaglnqshjrcndeaom.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imdsb2NhZ2xucXNoanJjbmRlYW9tIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIzNDY3NzMsImV4cCI6MjEwNzkyMjc3M30.9Lbp6MIKnsw20LYMPWrsll1aJT75xrO-Hr3Q-5A8aWU',{auth:{persistSession:true,autoRefreshToken:true,lock:(n,t,fn)=>fn()}});
-const out=document.getElementById('out'), upd=document.getElementById('upd');
+const sb=window.supabase.createClient('https://glocaglnqshjrcndeaom.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imdsb2NhZ2xucXNoanJjbmRlYW9tIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIzNDY3NzMsImV4cCI6MjEwNzkyMjc3M30.9Lbp6MIKnsw20LYMPWrsll1aJT75xrO-Hr3Q-5A8aWU',{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,lock:(n,t,fn)=>fn()}});
+const upd=document.getElementById('upd');
 const fmt=n=>Number(n||0).toLocaleString('pt-BR');
-const pct=(a,b)=>b?Math.round(a/b*100)+'%':'–';
 const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const dm=s=>{ const [y,m,d]=String(s).slice(0,10).split('-'); return `${d}/${m}`; };
-const BAR_NOMES={calcada:'Mesa da Calçada',boteco:'Boteco do Seu Zé',esquina:'Bar da Esquina',centro:'Bar do Centro'};
-
-function chart(title,key,rows){
-  const vals=rows.map(r=>r[key]||0), max=Math.max(1,...vals), tot=vals.reduce((a,b)=>a+b,0);
-  const W=300,H=130,pad=2,bw=W/rows.length;
-  const nice=max<=4?max:Math.ceil(max/4)*4;
-  let g='';
-  for(let k=0;k<=2;k++){ const y=H-(H*k/2); g+=`<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="var(--grid)" stroke-width="1"/><text class="ax" x="${W+4}" y="${y+3}">${Math.round(nice*k/2)}</text>`; }
-  const bars=rows.map((r,i)=>{ const v=r[key]||0, h=v?Math.max(2,H*v/nice):0, x=i*bw+pad/2, w=Math.max(1,bw-pad);
-    return `<g data-i="${i}"><rect x="${i*bw}" y="0" width="${bw}" height="${H}" fill="transparent"/>${h?`<path d="M${x},${H} V${H-h+Math.min(3,h/2)} q0,-${Math.min(3,h/2)} ${Math.min(3,w/2)},-${Math.min(3,h/2)} H${x+w-Math.min(3,w/2)} q${Math.min(3,w/2)},0 ${Math.min(3,w/2)},${Math.min(3,h/2)} V${H} Z" fill="var(--bar)"/>`:''}</g>`; }).join('');
-  const lab=`<text class="ax" x="0" y="${H+14}">${dm(rows[0].dia)}</text><text class="ax" x="${W}" y="${H+14}" text-anchor="end">hoje</text>`;
-  return `<div class="chart" data-key="${key}"><h3>${title}</h3><div class="tot">${key==='ativos'?`pico de ${fmt(max)} num dia`:`${fmt(tot)} nos últimos 30 dias`}</div><svg viewBox="0 0 ${W+18} ${H+18}" preserveAspectRatio="none" role="img" aria-label="${title} por dia">${g}${bars}${lab}</svg><div class="tip" hidden></div></div>`;
-}
-function tile(lbl,big,sub,hero){ return `<div class="tile${hero?' hero':''}"><div class="lbl">${lbl}</div><div class="big">${big}</div>${sub?`<div class="sub">${sub}</div>`:''}</div>`; }
-
-function render(d){
-  const r=d.retorno||{}, rows=d.por_dia||[];
-  const funil=[['Cadastros',d.cadastros],['Jogaram (treino ou online)',d.jogaram],['Jogaram online',d.jogaram_online],['Voltaram no dia seguinte',r.volta1]];
-  const fmax=Math.max(1,d.cadastros);
-  out.innerHTML=`
-  <div class="grid">
-    ${tile('Cadastros',fmt(d.cadastros),`<b>+${fmt(d.cadastros_hoje)}</b> hoje · <b>+${fmt(d.cadastros_7d)}</b> em 7 dias`,true)}
-    ${tile('Jogaram',fmt(d.jogaram),`${pct(d.jogaram,d.cadastros)} de quem se cadastrou`)}
-    ${tile('Voltaram no dia seguinte',pct(r.volta1,r.base1),`${fmt(r.volta1)} de ${fmt(r.base1)} cadastrados até ontem`)}
-    ${tile('Voltaram na 1ª semana',pct(r.volta_semana,r.base7),r.base7?`${fmt(r.volta_semana)} de ${fmt(r.base7)} com mais de 7 dias de conta`:'Ainda não tem conta com 7 dias')}
-    ${tile('Ativos hoje',fmt(d.ativos_hoje),`<b>${fmt(d.ativos_7d)}</b> em 7 dias · <b>${fmt(d.ativos_30d)}</b> em 30`)}
-    ${tile('Partidas online',fmt(d.partidas_online),`<b>${fmt(d.partidas_online_7d)}</b> nos últimos 7 dias`)}
-    ${tile('Treinos com o Seu Zé',fmt(d.treinos),'somando todas as contas')}
-    ${tile('Agora nas mesas',fmt(d.jogando_agora),`partidas rolando · <b>${fmt(d.esperando_agora)}</b> mesa${d.esperando_agora==1?'':'s'} esperando`)}
-  </div>
-  <h2>Últimos 30 dias</h2>
-  <div class="charts">${chart('Cadastros por dia','cadastros',rows)}${chart('Jogadores ativos por dia','ativos',rows)}${chart('Partidas online por dia','partidas',rows)}</div>
-  <h2>Funil</h2>
-  <div class="tile funnel">${funil.map(([l,n])=>`<div class="row"><span class="lbl">${l}</span><span class="track"><i style="width:${(100*(n||0)/fmax).toFixed(1)}%"></i></span><span class="n">${fmt(n)}</span></div>`).join('')}</div>
-  <div class="two">
-    <div><h2>Quem mais joga</h2><div class="tile"><table><tr><th>Apelido</th><th class="r">Treinos</th><th class="r">Online</th><th class="r">XP</th></tr>
-      ${(d.top||[]).map(x=>`<tr><td>${esc(x.apelido)}</td><td class="r">${fmt(x.treinos)}</td><td class="r">${fmt(x.online)}</td><td class="r">${fmt(x.xp)}</td></tr>`).join('')||'<tr><td colspan="4">Ninguém ainda</td></tr>'}</table></div></div>
-    <div><h2>Últimos cadastros</h2><div class="tile"><table><tr><th>Apelido</th><th>Quando</th><th class="r">Partidas</th></tr>
-      ${(d.ultimos||[]).map(x=>`<tr><td>${esc(x.apelido)}</td><td>${new Date(x.criado_em).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</td><td class="r">${fmt(x.jogos)}</td></tr>`).join('')||'<tr><td colspan="3">Ninguém ainda</td></tr>'}</table></div></div>
-  </div>
-  <h2>Apelidos</h2>
-  <div class="two">
-    <div class="tile"><b>Pra revisar</b><div class="sub" style="color:var(--dim);font-size:14px;margin:2px 0 8px">Apelidos antigos que caem no filtro de palavras proibidas.</div><div id="revisar">Carregando…</div></div>
-    <div class="tile"><b>Trocar o apelido de alguém</b>
-      <form id="troca" class="troca"><input name="atual" placeholder="Apelido atual" required maxlength="16"><input name="novo" placeholder="Novo apelido" required maxlength="16"><button type="submit">Trocar</button></form>
-      <div id="trocaMsg" class="sub" style="font-size:14px;margin-top:6px"></div></div>
-  </div>
-  <h2>Partidas por bar</h2>
-  <div class="tile"><table><tr><th>Bar</th><th class="r">Partidas</th></tr>${Object.keys(BAR_NOMES).map(k=>`<tr><td>${BAR_NOMES[k]}</td><td class="r">${fmt((d.bares||{})[k])}</td></tr>`).join('')}</table></div>`;
-  // tooltip das barras
-  out.querySelectorAll('.chart').forEach(ch=>{ const tip=ch.querySelector('.tip'), key=ch.dataset.key, svg=ch.querySelector('svg');
-    svg.addEventListener('pointermove',e=>{ const g=e.target.closest('g[data-i]'); if(!g){ tip.hidden=true; return; } const row=rows[+g.dataset.i];
-      const bx=ch.getBoundingClientRect(); tip.style.left=(e.clientX-bx.left)+'px'; tip.style.top=(e.clientY-bx.top)+'px';
-      tip.innerHTML=`<b>${fmt(row[key])}</b> · ${dm(row.dia)}`; tip.hidden=false; });
-    svg.addEventListener('pointerleave',()=>tip.hidden=true); });
-  sb.rpc('apelidos_revisar').then(({data})=>{ const el=document.getElementById('revisar'); if(!el) return;
-    el.innerHTML=(data&&data.length)?data.map(x=>`<div class="rv"><span>${esc(x.apelido)}</span><button type="button" data-fix="${esc(x.apelido)}">Trocar</button></div>`).join(''):'<span style="color:var(--dim)">Nenhum. Tudo limpo.</span>';
-    el.querySelectorAll('[data-fix]').forEach(b=>b.onclick=()=>{ const f=document.getElementById('troca'); f.atual.value=b.dataset.fix; f.novo.focus(); }); });
-  const f=document.getElementById('troca');
-  f.onsubmit=async e=>{ e.preventDefault(); const m=document.getElementById('trocaMsg'); m.textContent='Trocando…';
-    const {data,error}=await sb.rpc('trocar_apelido',{atual:f.atual.value,novo:f.novo.value});
-    if(error){ m.style.color='#ff8f80'; m.textContent=error.message; } else { await load(); const m2=document.getElementById('trocaMsg'); m2.style.color='var(--ok)'; m2.textContent=`Pronto: agora é ${data}.`; } };
-  document.getElementById('biz').hidden=false; loadCaixa(); loadMoney(); if(!window.__pl){ window.__pl=1; loadPatro(); }
-  upd.textContent='Atualizado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
-}
-
 const brl=v=>Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 /* ---------- caixa e segurança (sql/17 e sql/18) ---------- */
 const cent=v=>brl(Number(v||0)/100);
@@ -227,83 +136,17 @@ async function loadCaixa(forca){
     const {error}=await sb.rpc('admin_bloquear',{apelido:f.ap.value,motivo:f.mot.value}); if(error) return ok('blMsg',error.message,1); await loadCaixa(1); ok('blMsg','Saques segurados. Aparece em Revisões abertas.'); };
 }
 
-async function loadMoney(){
-  const el=document.getElementById('money'); if(!el) return;
-  const {data:d,error}=await sb.rpc('vendas_resumo'); if(error){ el.textContent='Rode o sql/11 no Supabase pra ver isto.'; return; }
-  const c=d.config||{};
-  el.innerHTML=`<div class="mrow">
-    <div class="k"><b>${brl(d.patrocinio)}</b><span>em patrocínios</span></div>
-    <div class="k"><b>${brl(d.bruto)}</b><span>${fmt(d.pagas)} Passe${d.pagas==1?'':'s'} vendido${d.pagas==1?'':'s'}</span></div>
-    <div class="k"><b>${fmt(d.pix_gerados)}</b><span>Pix gerados${d.estornos?` · ${fmt(d.estornos)} estornado${d.estornos==1?'':'s'}`:''}</span></div>
-    <div class="k"><b>${fmt(d.convites.entraram)}</b><span>vieram por convite · ${fmt(d.convites.jogaram)} jogaram 3+</span></div>
-  </div>
-  <form class="pform" id="pxForm" style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px">
-    <label style="flex-direction:row;align-items:center;gap:8px;color:var(--txt)"><input type="checkbox" name="venda" style="width:22px;min-height:22px"${c.venda?' checked':''}> Venda do Passe ligada</label>
-    <label>Preço (R$)<input name="preco" type="number" step="0.01" min="1" max="200" value="${Number(c.preco||9.9).toFixed(2)}" style="width:110px"></label>
-    <div class="acts" style="width:auto"><button type="submit" style="min-height:42px">Salvar</button><span id="pxMsg" class="sub"></span></div>
-  </form>
-  <div class="sub" style="color:var(--mute);font-size:13px;margin-top:6px">Só ligue depois de configurar o Mercado Pago (passo a passo nas anotações do projeto). Desligado, o jogo mostra "Em breve".</div>`;
-  const f=document.getElementById('pxForm');
-  f.onsubmit=async e=>{ e.preventDefault(); const m=document.getElementById('pxMsg');
-    const {error}=await sb.rpc('passe_config',{venda:f.venda.checked,preco:Number(f.preco.value)});
-    m.className=error?'ermsg':'okmsg'; m.textContent=error?error.message:(f.venda.checked?'Venda ligada.':'Venda desligada.'); };
-}
-const MESAS={calcada:'Mesa da Calçada',boteco:'Boteco do Seu Zé',esquina:'Bar da Esquina',centro:'Bar do Centro'};
-let patroList=[], editId=null, logoData='';
-function hoje(){ const d=new Date(Date.now()-3*36e5); return d.toISOString().slice(0,10); }
-function maisDias(n){ const d=new Date(Date.now()-3*36e5+n*864e5); return d.toISOString().slice(0,10); }
-function relatorio(p){ return `Relatório Sinuca de Bar: ${p.nome}\nPeríodo: ${dm(p.ini)} a ${dm(p.fim)}\nMesa: ${MESAS[p.bar]}\n${fmt(p.pessoas)} pessoas viram a marca\n${fmt(p.cliques)} cliques no link\n${fmt(p.partidas)} partidas jogadas na mesa, com ${fmt(p.jogadores)} jogadores`; }
-async function loadPatro(){
-  const el=document.getElementById('patro'); if(!el) return;
-  const {data,error}=await sb.rpc('patro_relatorio'); if(error){ el.innerHTML='<div class="tile">Rode o sql/11 no Supabase pra ver isto.</div>'; return; }
-  patroList=data||[]; renderPatro();
-}
-function renderPatro(){
-  const el=document.getElementById('patro'); if(!el) return;
-  const p=editId?patroList.find(x=>x.id===editId)||{}:{};
-  el.innerHTML=`<div class="tile"><b>${editId?'Editar patrocínio':'Novo patrocínio'}</b>
-    <div class="sub" style="color:var(--dim);font-size:14px">O bar aparece com logo e link na mesa escolhida, no pano durante as partidas e na tela de espera. Sem marca de bebida alcoólica: tem gente nova jogando.</div>
-    <form class="pform" id="pForm">
-      <label>Mesa<select name="bar">${Object.keys(MESAS).map(k=>`<option value="${k}"${p.bar===k?' selected':''}>${MESAS[k]}</option>`).join('')}</select></label>
-      <label>Nome do bar<input name="nome" required maxlength="40" value="${esc(p.nome||'')}"></label>
-      <label class="wide">Frase curta (opcional)<input name="frase" maxlength="70" placeholder="Ex.: Porção de mandioca em dobro às quintas" value="${esc(p.frase||'')}"></label>
-      <label class="wide">Link (Instagram ou site)<input name="link" type="url" placeholder="https://instagram.com/..." value="${esc(p.link||'')}"></label>
-      <label>Cor<input name="cor" type="color" value="${esc(p.cor||'#7a1f1f')}"></label>
-      <label>Logo<input name="logo" type="file" accept="image/*"></label>
-      <label>Início<input name="ini" type="date" required value="${p.ini||hoje()}"></label>
-      <label>Fim<input name="fim" type="date" required value="${p.fim||maisDias(29)}"></label>
-      <label>Valor pago (R$)<input name="valor" type="number" step="0.01" min="0" value="${p.valor!=null?p.valor:''}"></label>
-      <div class="acts"><img class="prev" id="pPrev" alt=""${(logoData||p.logo)?` src="${esc(logoData||p.logo)}"`:' hidden'}><button type="submit">${editId?'Salvar':'Criar'}</button>${editId?'<button type="button" class="sec" id="pCancel">Cancelar</button>':''}<span id="pMsg"></span></div>
-    </form></div>
-    <div class="plist">${patroList.map(x=>`<div class="pc"><div class="hd">${x.logo?`<img src="${esc(x.logo)}" alt="">`:'<i></i>'}<div><b>${esc(x.nome)}</b><small>${MESAS[x.bar]} · ${dm(x.ini)} a ${dm(x.fim)}${x.valor!=null?' · '+brl(x.valor):''}</small></div>${x.ativo?'<span class="on">No ar</span>':''}</div>
-      <div class="nums"><div><b>${fmt(x.pessoas)}</b><span>pessoas viram</span></div><div><b>${fmt(x.cliques)}</b><span>cliques</span></div><div><b>${fmt(x.partidas)}</b><span>partidas na mesa</span></div><div><b>${fmt(x.jogadores)}</b><span>jogadores</span></div></div>
-      <div class="bt"><button type="button" data-rel="${x.id}">Copiar relatório</button><button type="button" class="sec" data-ed="${x.id}">Editar</button><button type="button" class="dang" data-del="${x.id}">Apagar</button></div></div>`).join('')}</div>`;
-  const f=document.getElementById('pForm');
-  f.logo.onchange=()=>{ const file=f.logo.files[0]; if(!file) return; const im=new Image(); im.onload=()=>{ const S=256, c=document.createElement('canvas'); c.width=c.height=S; const g=c.getContext('2d');
-      g.fillStyle='#ffffff'; g.fillRect(0,0,S,S); const k=Math.min(S/im.width,S/im.height); const w=im.width*k, h=im.height*k; g.drawImage(im,(S-w)/2,(S-h)/2,w,h);
-      logoData=c.toDataURL('image/webp',.85); if(!/^data:image\/webp/.test(logoData)) logoData=c.toDataURL('image/png');
-      const pv=document.getElementById('pPrev'); pv.src=logoData; pv.hidden=false; URL.revokeObjectURL(im.src); }; im.src=URL.createObjectURL(file); };
-  f.onsubmit=async e=>{ e.preventDefault(); const m=document.getElementById('pMsg'); m.className=''; m.textContent='Salvando…';
-    const dados={id:editId?String(editId):'',bar:f.bar.value,nome:f.nome.value,frase:f.frase.value,link:f.link.value,cor:f.cor.value,logo:logoData,ini:f.ini.value,fim:f.fim.value,valor:f.valor.value};
-    if(dados.link&&!/^https:\/\//.test(dados.link)){ m.className='ermsg'; m.textContent='O link precisa começar com https://'; return; }
-    const {error}=await sb.rpc('patro_salvar',{dados});
-    if(error){ m.className='ermsg'; m.textContent=/check|constraint/.test(error.message)?'Confira os campos (nome de 2 a 40 letras, link com https://, fim depois do início).':error.message; return; }
-    editId=null; logoData=''; await loadPatro(); const m2=document.getElementById('pMsg'); m2.className='okmsg'; m2.textContent='Salvo.'; loadMoney(); };
-  const cc=document.getElementById('pCancel'); if(cc) cc.onclick=()=>{ editId=null; logoData=''; renderPatro(); };
-  el.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>{ editId=+b.dataset.ed; logoData=''; renderPatro(); document.getElementById('pForm').scrollIntoView({behavior:'smooth',block:'center'}); });
-  el.querySelectorAll('[data-rel]').forEach(b=>b.onclick=async()=>{ const x=patroList.find(p=>p.id===+b.dataset.rel); try{ await navigator.clipboard.writeText(relatorio(x)); b.textContent='Copiado!'; }catch(e){ b.textContent='Não deu pra copiar'; } setTimeout(()=>b.textContent='Copiar relatório',1800); });
-  el.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{ if(b.dataset.sure!=='1'){ b.dataset.sure='1'; b.textContent='Toque de novo pra apagar'; return; }
-    await sb.rpc('patro_apagar',{patro:+b.dataset.del}); loadPatro(); loadMoney(); });
-}
 async function load(){
   const {data:{session}}=await sb.auth.getSession();
-  if(!session){ out.innerHTML='<div class="msg">Entre no jogo com a sua conta primeiro e depois volte aqui.<br><br><a href="jogar.html" style="color:var(--acc)">Ir pro jogo</a></div>'; upd.textContent=''; return; }
-  const {data,error}=await sb.rpc('painel');
-  if(error){ out.innerHTML=`<div class="msg">${/dono/.test(error.message)?'Este painel é só do dono do bar.':'Não deu pra carregar: '+esc(error.message)}</div>`; upd.textContent=''; return; }
-  render(data);
+  const el=document.getElementById('caixa');
+  if(!session){ el.innerHTML='<div class="msg">Entre no salão com a conta do dono e volte aqui.<br><br><a href="./?conta=entrar" style="color:var(--acc)">Entrar</a></div>'; upd.textContent=''; return; }
+  const t=await sb.rpc('admin_conferencia');
+  if(t.error){ el.innerHTML=`<div class="msg">${/dono/.test(t.error.message)?'Este painel é só do dono do salão.':'Não deu para carregar: '+esc(t.error.message)}</div>`; upd.textContent=''; return; }
+  await loadCaixa(1);
+  upd.textContent='Atualizado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
 }
 document.getElementById('refresh').onclick=load;
-load(); setInterval(()=>{ const a=document.activeElement; if(document.visibilityState==='visible'&&!(a&&a.closest&&a.closest('#troca,#pForm,#pxForm'))) load(); },60000);
+load(); setInterval(()=>{ if(document.visibilityState==='visible') loadCaixa(); },60000);
 })();
 </script>
 </body>
