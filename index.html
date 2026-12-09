@@ -317,7 +317,7 @@ footer ul a:hover,footer ul button:hover{color:var(--tx)}
     <div class="who"><b id="mNick">…</b><small id="mMail"></small></div>
     <a role="menuitem" href="jogar.html">Mesas de pontos e treino</a>
     <button role="menuitem" type="button" data-dep>Carteira</button>
-    <a role="menuitem" href="jogar.html">Perfil</a>
+    <a role="menuitem" href="jogar.html#perfil">Perfil</a>
     <button role="menuitem" type="button" class="sair" id="sair">Sair</button>
   </div></div>
 </header>
@@ -700,7 +700,7 @@ pintaMesas(); setAm('up'); vitrine(); setInterval(()=>{ if(!document.hidden) vit
 try{ const q=new URLSearchParams(location.search), ct=q.get('conta'); if(ct==='nova'||ct==='entrar'){ history.replaceState(null,'',location.pathname+location.hash); setTimeout(()=>abreAuth(ct==='nova'?'up':'in'),200); } }catch(e){}
 try{ const c=new URLSearchParams(location.search).get('c'); if(c&&/^[A-Za-z0-9]{6}$/.test(c)){ localStorage.setItem('sinuca-convite',c.toUpperCase()); history.replaceState(null,'',location.pathname); setTimeout(()=>abreAuth('up'),300); } }catch(e){}
 if(window.supabase){
-  sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+  sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,lock:(n,t,fn)=>fn()}});
   sb.auth.getSession().then(async({data})=>{ if(data.session){ user=data.session.user; await entrou(); } });
   /* quantas pessoas estão no salão agora (mesma sala do jogo) */
   try{ const ch=sb.channel('lobby'); ch.on('presence',{event:'sync'},()=>{ onlineN=Object.keys(ch.presenceState()).length; $('nOn').textContent=onlineN.toLocaleString('pt-BR'); }).subscribe(st=>{ if(st==='SUBSCRIBED') $('nOn').textContent=onlineN.toLocaleString('pt-BR'); }); }catch(e){}

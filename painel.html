@@ -89,7 +89,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
 (()=>{
-const sb=window.supabase.createClient('https://glocaglnqshjrcndeaom.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imdsb2NhZ2xucXNoanJjbmRlYW9tIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIzNDY3NzMsImV4cCI6MjEwNzkyMjc3M30.9Lbp6MIKnsw20LYMPWrsll1aJT75xrO-Hr3Q-5A8aWU',{auth:{persistSession:true,autoRefreshToken:true}});
+const sb=window.supabase.createClient('https://glocaglnqshjrcndeaom.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imdsb2NhZ2xucXNoanJjbmRlYW9tIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIzNDY3NzMsImV4cCI6MjEwNzkyMjc3M30.9Lbp6MIKnsw20LYMPWrsll1aJT75xrO-Hr3Q-5A8aWU',{auth:{persistSession:true,autoRefreshToken:true,lock:(n,t,fn)=>fn()}});
 const out=document.getElementById('out'), upd=document.getElementById('upd');
 const fmt=n=>Number(n||0).toLocaleString('pt-BR');
 const pct=(a,b)=>b?Math.round(a/b*100)+'%':'–';

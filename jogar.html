@@ -1348,7 +1348,7 @@ if(!window.supabase||SUPABASE_URL.startsWith('__')){
   say(window.supabase?'Falta configurar o Supabase (URL e chave).':'Não consegui carregar o sistema de login. Confira sua internet.');
   go.disabled=true; return;
 }
-sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,lock:(n,t,fn)=>fn()}});
 sb.auth.onAuthStateChange((evt,session)=>{
   if(evt==='PASSWORD_RECOVERY'){ auth.hidden=false; setMode('newpass'); }
 });
@@ -2354,7 +2354,7 @@ function abaPontos(){
 window.__onlineInit=async()=>{
   sb=window.__sb; uid=window.__uid; nick=window.__nick||'';
   if(!sb||!S()) return;
-  patchMenu(); await syncSaldo(); await syncCaixas(); syncIcons(); syncItems(); syncConta(); syncHist(); S().showMiss(true); syncMiss(); setupApp(); syncTemp(); setupConvite(); syncPasse(); syncSpon(true); setupRetencao(); setupAbas(); try{ let ap=localStorage.getItem('sinuca-ap'); if(!ap){ ap=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now()); localStorage.setItem('sinuca-ap',ap); } rpc('minha_origem',{aparelho:ap}).catch(()=>{}); }catch(e){} useInvite().then(()=>syncConv(false));
+  patchMenu(); await syncSaldo(); await syncCaixas(); syncIcons(); syncItems(); syncConta(); syncHist(); S().showMiss(true); syncMiss(); setupApp(); syncTemp(); setupConvite(); syncPasse(); syncSpon(true); setupRetencao(); setupAbas(); try{ const hs=(location.hash||'').slice(1); if(['perfil','loja','premios','arena','jogar'].includes(hs)){ abaIr(hs); history.replaceState(null,'',location.pathname+location.search); } }catch(e){} try{ let ap=localStorage.getItem('sinuca-ap'); if(!ap){ ap=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now()); localStorage.setItem('sinuca-ap',ap); } rpc('minha_origem',{aparelho:ap}).catch(()=>{}); }catch(e){} useInvite().then(()=>syncConv(false));
   rpc('cheguei').catch(()=>{});
   setTimeout(()=>{ // veio da página inicial clicando numa mesa: abre direto nela
     let em=null; try{ em=JSON.parse(localStorage.getItem('sinuca-mesa-escolhida')||'null'); localStorage.removeItem('sinuca-mesa-escolhida'); }catch(e){}
