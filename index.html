@@ -355,9 +355,7 @@ footer ul a:hover,footer ul button:hover{color:var(--tx)}
   </div>
   <div class="wrap" style="position:relative"><div class="menu" id="menu" role="menu" hidden>
     <div class="who"><b id="mNick">…</b><small id="mMail"></small></div>
-    <a role="menuitem" href="jogar.html">Mesas de pontos e treino</a>
     <button role="menuitem" type="button" data-cart>Carteira</button>
-    <a role="menuitem" href="jogar.html#perfil">Perfil</a>
     <a role="menuitem" href="como-funciona.html">Como funciona</a>
     <button role="menuitem" type="button" class="sair" id="sair">Sair</button>
   </div></div>
@@ -369,11 +367,6 @@ footer ul a:hover,footer ul button:hover{color:var(--tx)}
       <div class="online"><i></i><span id="nOn">Salão aberto</span></div>
       <a class="comof" href="como-funciona.html">Como funciona</a>
     </div>
-    <div class="filtros" role="group" aria-label="Filtrar mesas">
-      <button type="button" data-f="todos" aria-pressed="true">Todas</button>
-      <button type="button" data-f="bola8" aria-pressed="false">Bola 8 a dinheiro</button>
-      <button type="button" data-f="pontos" aria-pressed="false">Mesas de pontos</button>
-    </div>
   </div>
 
   <section class="wrap sec" data-sec="bola8" aria-labelledby="t8">
@@ -382,11 +375,6 @@ footer ul a:hover,footer ul button:hover{color:var(--tx)}
       <div class="modo" role="group" aria-label="Modo de jogo"><button type="button" data-modo="solo" aria-pressed="true">Solo</button><button type="button" data-modo="arena" aria-pressed="false">Arena</button></div>
     </div>
     <div class="grid" id="tr8"></div>
-  </section>
-
-  <section class="wrap sec" data-sec="pontos" aria-labelledby="tp">
-    <div class="sh"><div><span class="k">Grátis</span><h2 id="tp">Mesas de pontos</h2><p>Valendo pontos do jogo, sem dinheiro. Pra pegar a mão antes de jogar valendo.</p></div></div>
-    <div class="grid" id="trP"></div>
   </section>
 
   <section id="ranking" class="wrap rank" aria-labelledby="tr">
@@ -410,7 +398,7 @@ footer ul a:hover,footer ul button:hover{color:var(--tx)}
         <p style="margin:16px 0 0;color:var(--tx2);max-width:30ch;font-size:14px">Sinuca bola 8 contra gente de verdade. Quem joga melhor leva.</p>
       </div>
       <div><h4>No salão</h4><ul><li><a href="#salao">Mesas abertas</a></li><li><button type="button" data-arena>Arena</button></li><li><a href="#ranking">Ranking</a></li><li><a href="como-funciona.html#regras">Regras da Bola 8</a></li></ul></div>
-      <div><h4>Sua conta</h4><ul><li><button type="button" data-cart>Carteira</button></li><li><a href="jogar.html">Partidas</a></li><li><a href="jogar.html#perfil">Perfil</a></li></ul></div>
+      <div><h4>Sua conta</h4><ul><li><button type="button" data-cart>Carteira</button></li></ul></div>
       <div><h4>Legal</h4><ul><li><a href="como-funciona.html">Como funciona</a></li><li><a href="privacidade.html#termos">Termos de uso</a></li><li><a href="privacidade.html#privacidade">Política de privacidade</a></li></ul></div>
       <div><h4>Aplicativo <span class="breve">EM BREVE</span></h4><div class="lojas">
         <div class="loja"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg><div><small>Baixar na</small><b>App Store</b></div></div>
@@ -645,13 +633,6 @@ function pintaMesas(){
     return casca(svg,`data-arena-mesa="${v}" aria-label="Arena de ${brl(v)}. Prêmio ${brl(premio)}."`)+`<span class="info" style="display:grid"><span class="v"><small>Entrada</small><b>R$ ${v}<i>,00</i></b></span><span class="d"><small>Prêmio</small><b>${brl(premio)}</b></span><span class="st"><span class="lugares">${'<i></i>'.repeat(ARENA_LUGARES)}<span>0 de ${ARENA_LUGARES}</span></span><span class="sentar">Entrar</span></span></span></button>`;
   }).join('');
   $('sub8').textContent=modo==='solo'?'Um contra um. Os dois pagam a entrada, quem mata a oito leva o pote.':'Torneio de oito no mata-mata. Quem vence a final leva o prêmio.';
-}
-function pintaPontos(){
-  const b=vit.bares||{};
-  $('trP').innerHTML=PONTOS.map(p=>{ const x=b[p.id]||{esperando:0,jogando:0};
-    const st=x.esperando?`<em>${x.esperando} ${x.esperando>1?'jogadores esperando':'jogador esperando'}</em>`:x.jogando?`${x.jogando} ${x.jogando>1?'partidas rolando':'partida rolando'}`:'Mesa livre';
-    const leva=p.f?(p.f*2-Math.floor(p.f*2/10))+' pts':'5 pts';
-    return casca(mesaSVG('grafite'),`data-pts="${p.id}" aria-label="${esc(p.nome)}"`)+`<span class="info" style="display:grid"><span class="v"><small>${esc(p.nome)}</small><b>${p.f?p.f+'<i> pts</i>':'Grátis'}</b></span><span class="d"><small>Quem vence leva</small><b>${leva}</b></span><span class="st"><span>${st}</span><span class="sentar">Sentar</span></span></span></button>`; }).join('');
 }
 document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{ document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
   document.querySelectorAll('[data-sec]').forEach(s=>s.hidden=b.dataset.f!=='todos'&&s.dataset.sec!==b.dataset.f); });
@@ -891,7 +872,6 @@ document.addEventListener('click',e=>{ if(e.target.closest('[data-dep]')){ $('me
 $('tr8').addEventListener('click',e=>{ const t=e.target.closest('button.mesa'); if(!t) return;
   if(t.dataset.arenaMesa){ const v=+t.dataset.arenaMesa; $('arLead').textContent=`Torneio de 8 jogadores no mata-mata. Entrada de ${brl(v)}, prêmio de ${brl(ARENA_LUGARES*v*(1-TAXA))}.`; return abre('ovArena'); }
   const v=+t.dataset.mesa; if(!user){ pend={tipo:'mesa',v}; return abreAuth('up'); } sentar(v); });
-$('trP').addEventListener('click',e=>{ const t=e.target.closest('button.mesa'); if(!t) return; if(!user){ pend={tipo:'pts',id:t.dataset.pts}; return abreAuth('up'); } location.href='jogar.html?mesa='+encodeURIComponent(t.dataset.pts)+'&v='+Date.now().toString(36); });
 document.querySelectorAll('[data-arena]').forEach(a=>a.addEventListener('click',e=>{ e.preventDefault(); $('arLead').textContent='Torneio de 8 jogadores, mata-mata.'; abre('ovArena'); }));
 
 /* menu da conta */
@@ -907,13 +887,13 @@ function relogio(){ const s=Math.max(0,Math.floor(proxSegunda()/1000)); const v=
 relogio(); setInterval(relogio,1000);
 function pintaLousa(){ const t=vit.top||[], el=$('lousa');
   el.innerHTML=t.length?t.map((r,i)=>`<div class="l"><span class="p">${i+1}º</span><span class="n">${esc(r.apelido)}</span><span class="m num">${esc(r.moral)}</span></div>`).join(''):'<div class="vz">A semana acabou de começar. O primeiro nome da lousa pode ser o seu.</div>'; }
-async function vitrine(){ try{ const r=await fetch(SUPABASE_URL+'/rest/v1/rpc/vitrine',{method:'POST',headers:{apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+SUPABASE_ANON_KEY,'Content-Type':'application/json'},body:'{}'}); if(!r.ok) throw 0; vit=await r.json(); pintaPontos(); pintaLousa(); const k=JSON.stringify(MESAS.map(v=>(vit.bares||{})['r'+v]||0)); if(k!==ultMesas){ ultMesas=k; pintaMesas(); } }
+async function vitrine(){ try{ const r=await fetch(SUPABASE_URL+'/rest/v1/rpc/vitrine',{method:'POST',headers:{apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+SUPABASE_ANON_KEY,'Content-Type':'application/json'},body:'{}'}); if(!r.ok) throw 0; vit=await r.json(); pintaLousa(); const k=JSON.stringify(MESAS.map(v=>(vit.bares||{})['r'+v]||0)); if(k!==ultMesas){ ultMesas=k; pintaMesas(); } }
   catch(e){ if(/Carregando/.test($('lousa').textContent)) $('lousa').innerHTML='<div class="vz">Entre no salão para ver a lousa da semana.</div>'; } }
 
 function pintaOn(){ $('nOn').innerHTML=onlineN>0?`<b class="num">${onlineN.toLocaleString('pt-BR')}</b> ${onlineN>1?'jogadores':'jogador'} no salão agora`:'Salão aberto'; }
 /* ---------- início ---------- */
 $('lumAuth').innerHTML=LUM; $('mesaAuth').innerHTML=mesaSVG('verde');
-pintaMesas(); pintaPontos(); setAm('up'); vitrine(); setInterval(()=>{ if(!document.hidden) vitrine(); },20000);
+pintaMesas(); setAm('up'); vitrine(); setInterval(()=>{ if(!document.hidden) vitrine(); },20000);
 try{ const q=new URLSearchParams(location.search), ct=q.get('conta'); if(ct==='nova'||ct==='entrar'){ history.replaceState(null,'',location.pathname+location.hash); setTimeout(()=>abreAuth(ct==='nova'?'up':'in'),200); } }catch(e){}
 try{ const c=new URLSearchParams(location.search).get('c'); if(c&&/^[A-Za-z0-9]{6}$/.test(c)){ localStorage.setItem('sinuca-convite',c.toUpperCase()); history.replaceState(null,'',location.pathname); setTimeout(()=>abreAuth('up'),300); } }catch(e){}
 if(window.supabase){

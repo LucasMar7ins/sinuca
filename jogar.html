@@ -1004,7 +1004,7 @@ button,a,.row,.seg button,.sheet2 [data-close]{-webkit-tap-highlight-color:trans
 @media (max-width:560px){ .s2head h2{font-size:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1} .s2head .ptspill span{display:none} .s2head .ptspill{flex:none} }
 </style>
 
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
 <style>
@@ -1229,9 +1229,9 @@ let started=false;
 let entrando=false;
 async function enter(){
   if(entrando||started) return; entrando=true;
-  say('Abrindo o bar…','ok');
+  say('Abrindo a mesa…','ok');
   // o servidor pode demorar pra acordar: espera um pouco, tenta de novo e, se não der, oferece o botão
-  const lento=setTimeout(()=>say('Abrindo o bar… o servidor está acordando, só um instante.','ok'),5000);
+  const lento=setTimeout(()=>say('Abrindo a mesa… o servidor está acordando, só um instante.','ok'),5000);
   let row=null, erro=null;
   for(let i=0;i<3&&!row;i++){
     try{ row=await Promise.race([loadCloud(),new Promise((_,rej)=>setTimeout(()=>rej(new Error('demora')),12000))]); }
@@ -1340,9 +1340,9 @@ setMode('in');
 try{ const c=new URLSearchParams(location.search).get('c');
   if(c&&/^[A-Za-z0-9]{6}$/.test(c)){ localStorage.setItem('sinuca-convite',c.toUpperCase()); history.replaceState(null,'',location.pathname+location.hash); $('aConv').hidden=false; setMode('up'); } }catch(e){}
 try{ const q=new URLSearchParams(location.search), cta=q.get('conta'), ms=q.get('mesa');
-  if(ms&&/^[a-z0-9]{2,16}$/.test(ms)) localStorage.setItem('sinuca-mesa-escolhida',JSON.stringify({bar:ms,t:Date.now()}));
+  if(ms&&/^r\d{1,3}$/.test(ms)){ window.__MESA=ms; document.documentElement.classList.add('modo-mesa'); }
   if(cta==='nova') setMode('up'); else if(cta==='entrar') setMode('in');
-  if(cta||ms||q.has('v')){ q.delete('conta'); q.delete('mesa'); q.delete('v'); const qs=q.toString(); history.replaceState(null,'',location.pathname+(qs?'?'+qs:'')+location.hash); }
+  if(cta||q.has('v')){ q.delete('conta'); q.delete('v'); const qs=q.toString(); history.replaceState(null,'',location.pathname+(qs?'?'+qs:'')+location.hash); }
   const em=JSON.parse(localStorage.getItem('sinuca-mesa-escolhida')||'null');
   const NOMES={calcada:['Mesa da Calçada',0],boteco:['Boteco do Seu Zé',10],esquina:['Bar da Esquina',25],centro:['Bar do Centro',50]};
   if(em&&NOMES[em.bar]&&Date.now()-em.t<864e5){ const [n,f]=NOMES[em.bar]; $('aMesa').innerHTML='Mesa escolhida: <b>'+n+'</b> · '+(f?'ficha '+f:'grátis')+'. Entre ou crie a conta e você já cai nela.'; $('aMesa').hidden=false; }
@@ -1360,8 +1360,9 @@ sb.auth.onAuthStateChange((evt,session)=>{
 });
 sb.auth.getSession().then(({data})=>{
   setTimeout(()=>{ if(recuperando) return;
+    if(!window.__MESA){ location.replace('./'); return; } // o jogo só abre uma mesa; a entrada é o salão
     if(data.session){ user=data.session.user; enter(); }
-    else { try{ if(/^#mesa=/.test(location.hash)) localStorage.setItem('sinuca-volta-jogo',location.hash); }catch(e){} location.replace('./?conta=entrar'); } // um lugar só para entrar: o salão
+    else { try{ localStorage.setItem('sinuca-volta-jogo','?mesa='+window.__MESA); }catch(e){} location.replace('./?conta=entrar'); } // um lugar só para entrar: o salão
   },60);
 });
 })();
@@ -1684,7 +1685,7 @@ const euData=()=>({ico:S().icon(),cue:S().cue?S().cue():null,pano:S().pano?S().p
 async function rpc(fn,args){ const {data,error}=await sb.rpc(fn,args||{}); if(error) throw error; return data; }
 const msgErr=e=>{ const m=(e&&e.message)||String(e);
   if(/saldo insuficiente/.test(m)) return (typeof curBar!=='undefined'&&barOf(curBar).cent)?'Seu saldo em reais não cobre essa mesa. Deposite pela carteira no salão.':'Pontos insuficientes pra essa ficha.';
-  if(/mesmo aparelho ou rede/.test(m)) return 'Vocês estão no mesmo aparelho ou rede. Valendo ficha não pode: joguem na Mesa da Calçada.';
+  if(/mesmo aparelho ou rede/.test(m)) return 'Você e o adversário estão no mesmo aparelho ou na mesma rede. Em mesa valendo dinheiro isso não é permitido.';
   if(/não está mais livre/.test(m)) return 'Essa mesa acabou de ser ocupada.';
   if(/já está numa mesa/.test(m)) return 'Você já está numa mesa.';
   if(/fiado já usado/.test(m)) return 'O fiado de hoje já foi. Volta amanhã, freguês!';
@@ -1787,6 +1788,7 @@ function asideCommon(){
 function render(){
   if(lob.hidden) return;
   lob.classList.toggle('waitv',view==='wait');
+  if(view==='busca') return renderBusca();
   if(view==='wait') return renderWait();
   if(view==='amigos') return renderFriends();
   const total=Math.max(onlineCount(),1);
@@ -1867,8 +1869,37 @@ function renderFriends(){
     <div style="margin-top:18px"><button class="ghost" type="button" data-act="particular">Abrir mesa particular sem chamar ninguém</button></div>
   </main></div>`;
 }
+
+/* ---------- modo mesa: o jogo só abre a mesa escolhida no salão ---------- */
+const MARCA='<a class="mm-marca" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="none" stroke="#B89A62" stroke-width="1"/><circle cx="20" cy="20" r="15.5" fill="#1E1C18" stroke="#B89A62" stroke-width=".6"/><circle cx="20" cy="20" r="7" fill="#E9E3D6"/><text x="20" y="24.6" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-weight="700" font-size="13" fill="#1E1C18">8</text></svg><span><b>Sinuca de Bar</b><small>Salão de sinuca</small></span></a>';
+function modoMesa(){
+  document.documentElement.classList.add('modo-mesa');
+  const sm=S(); if(sm&&!sm.__mm){ sm.__mm=1; const m0=sm.menu; sm.menu=()=>{ try{ m0(); }catch(e){} lob.hidden=false; lob.innerHTML=`<div class="mm">${mesaTopo()}<main class="mm-centro"><div class="mm-busca"><i></i><span>Voltando ao salão…</span></div></main></div>`; setTimeout(()=>location.href='./',900); }; }
+}
+function mesaTopo(){ return `<div class="mm-top">${MARCA}<a class="mm-voltar" href="./">Voltar ao salão</a></div>`; }
+function mesaInfo(b){ return `<div class="mm-nums"><div><small>Entrada</small><b>${reais(b.cent)}</b></div><div><small>Quem vence leva</small><b class="ouro">${reais(levaCent(b.cent))}</b></div><div><small>Seu saldo</small><b>${SALDO_REAL==null?'…':reais(SALDO_REAL)}</b></div></div>`; }
+function renderBusca(){
+  const b=barOf(curBar);
+  lob.innerHTML=`<div class="mm">${mesaTopo()}<main class="mm-centro">
+    <span class="mm-k">Bola 8 a dinheiro</span><h1>${esc(b.nome)}</h1>${mesaInfo(b)}
+    ${errMsg?`<div class="mm-erro" role="alert">${esc(errMsg)}</div><div class="mm-bts"><a class="mm-go" href="./">Voltar ao salão</a><button class="mm-sec" type="button" data-act="tentar">Tentar de novo</button></div>`
+      :`<div class="mm-busca"><i></i><span>Procurando sua mesa…</span></div>`}
+  </main></div>`;
+}
 function renderWait(){
   const r=M.row, b=barOf(r.bar);
+  if(b.cent){
+    lob.innerHTML=`<div class="mm">${mesaTopo()}<main class="mm-centro">
+      <span class="mm-k">Bola 8 a dinheiro</span><h1>${esc(b.nome)}</h1>
+      <div class="mm-seats"><div class="mm-seat"><div class="mm-av">${esc((nick||'?')[0])}</div><b>${esc(nick)}</b><small>Sentado</small></div><div class="mm-vs">x</div>
+        <div class="mm-seat vazio"><div class="mm-av"><i class="mm-pulse"></i></div><b>Procurando adversário</b><small>A partida começa quando alguém sentar</small></div></div>
+      ${mesaInfo(b)}
+      <p class="mm-nota">Sua entrada só é cobrada quando a partida começar. Se levantar antes, nada sai do seu saldo.</p>
+      <div class="mm-bts"><button class="mm-sec" type="button" data-act="levantar">Levantar da mesa</button></div>
+      <div class="mm-erro" ${errMsg?'':'hidden'}>${esc(errMsg)}</div>
+    </main></div>`;
+    return;
+  }
   const link=r.codigo?location.origin+location.pathname+'#mesa='+r.codigo:'';
   const codeBox=r.privada&&r.codigo?`<div class="codebox"><small>Código da mesa particular</small><b>${esc(r.codigo)}</b>
       <div class="row2"><button class="ghost" type="button" data-copy="${esc(link)}">Copiar link</button><button class="ghost wa" type="button" data-wa="${esc(link)}">Mandar no WhatsApp</button></div></div>`:'';
@@ -1929,6 +1960,7 @@ lob.addEventListener('click',async e=>{
     return sentar(()=>rpc('sentar',{bar,patente:S().rank(),nova:false}));
   }
   if(act==='levantar'){ await levantar(); return; }
+  if(act==='tentar'){ errMsg=''; render(); return sentar(()=>rpc('sentar',{bar:curBar,patente:S().rank(),nova:false})); }
   if(act==='treinoW'){ closeLobby(); S().startCpu(); setPill(true,'Esperando adversário · '+barOf(M.row.bar).nome); return; }
 });
 lob.addEventListener('submit',e=>{
@@ -1993,7 +2025,7 @@ function onRow(row,fromMe){
     const me=row.j1===uid?0:1;
     if(me===1&&fromMe){ M.onSub=()=>{ send('join',{nick}); }; }
     play(fresh&&me===0);
-  }else{ endMatch(); openLobby('bar',row.bar); }
+  }else{ endMatch(); if(barOf(row.bar).cent){ location.href='./'; return; } openLobby('bar',row.bar); }
 }
 function arrived(){
   // alguém sentou na minha mesa
@@ -2104,7 +2136,7 @@ async function levantar(){
   if(!M) return openLobby('bares');
   const bar=M.row.bar;
   try{ await rpc('levantar',{pid:M.row.id}); }catch(e){}
-  endMatch(); syncSaldo(); openLobby('bar',bar);
+  endMatch(); if(barOf(bar).cent){ location.href='./'; return; } syncSaldo(); openLobby('bar',bar);
 }
 function stopChannel(){ if(M&&M.ch){ try{ sb.removeChannel(M.ch); }catch(e){} M.ch=null; } }
 function endMatch(){
@@ -2371,33 +2403,17 @@ function abaPontos(){
 window.__onlineInit=async()=>{
   sb=window.__sb; uid=window.__uid; nick=window.__nick||'';
   if(!sb||!S()) return;
-  patchMenu(); await syncSaldo(); await syncCaixas(); syncIcons(); syncItems(); syncConta(); syncHist(); S().showMiss(true); syncMiss(); setupApp(); syncTemp(); setupConvite(); syncPasse(); syncSpon(true); setupRetencao(); setupAbas(); try{ const hs=(location.hash||'').slice(1); if(['perfil','loja','premios','arena','jogar'].includes(hs)){ abaIr(hs); history.replaceState(null,'',location.pathname+location.search); } }catch(e){} try{ let ap=localStorage.getItem('sinuca-ap'); if(!ap){ ap=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now()); localStorage.setItem('sinuca-ap',ap); } rpc('minha_origem',{aparelho:ap}).catch(()=>{}); }catch(e){} useInvite().then(()=>syncConv(false));
-  rpc('cheguei').catch(()=>{});
-  setTimeout(()=>{ // veio da página inicial clicando numa mesa: abre direto nela
-    let em=null; try{ em=JSON.parse(localStorage.getItem('sinuca-mesa-escolhida')||'null'); localStorage.removeItem('sinuca-mesa-escolhida'); }catch(e){}
-    if(!em||Date.now()-em.t>864e5) return; const b=BARS.find(x=>x.id===em.bar); if(!b) return;
-    if(b.ficha>saldo()){ openLobby('bares'); try{ S().toast(`Pra sentar no ${b.nome} precisa de ${b.ficha} pontos. Pegue o fiado do Seu Zé ou comece na Mesa da Calçada, que é grátis.`,6000); }catch(e){} }
-    else openLobby('bar',b.id);
-  },700);
-  rpc('sou_admin').then(ok=>{ if(!ok||document.getElementById('tmPainel')) return; const pop=document.getElementById('tmPop'), sep=document.getElementById('tmSep'); if(!pop) return;
-    const b=document.createElement('button'); b.type='button'; b.id='tmPainel'; b.setAttribute('role','menuitem');
-    b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Painel do dono';
-    b.onclick=()=>{ window.open('painel.html','_blank'); }; pop.insertBefore(b,sep||null); }).catch(()=>{});
-  const w=document.getElementById('wrap'); if(w) w.append($('frBtn'),$('frPop'),$('frSay'));
-  const rt=document.getElementById('root'); if(rt) rt.append($('arrive'),$('waitPill'));
+  const alvo=window.__MESA; if(!alvo||!barOf(alvo).cent){ location.replace('./'); return; }
+  modoMesa();
+  curBar=alvo; view='busca'; errMsg=''; lob.hidden=false; render();
+  try{ let ap=localStorage.getItem('sinuca-ap'); if(!ap){ ap=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now()); localStorage.setItem('sinuca-ap',ap); } rpc('minha_origem',{aparelho:ap}).catch(()=>{}); }catch(e){}
+  syncSaldo().catch(()=>{}); syncReal().then(()=>{ if(!lob.hidden) render(); });
   lobCh=sb.channel('lobby',{config:{presence:{key:uid}}});
-  lobCh.on('presence',{event:'sync'},()=>{ presence=lobCh.presenceState(); updCount(); if(!lob.hidden&&view!=='wait') render(); });
-  meCh=sb.channel('user:'+uid,{config:{broadcast:{self:false}}});
-  meCh.on('broadcast',{event:'g'},({payload})=>onDirect(payload)); meCh.subscribe();
-  const row2=document.querySelector('#over .row2');
-  if(row2&&!$('revBtn')){ const rb=document.createElement('button'); rb.className='btn revbtn'; rb.id='revBtn'; rb.type='button'; rb.hidden=true; rb.onclick=askRev; row2.prepend(rb); }
-  loadFriends();
+  lobCh.on('presence',{event:'sync'},()=>{ presence=lobCh.presenceState(); });
   lobCh.subscribe(st=>{ if(st==='SUBSCRIBED') track(); });
-  sb.channel('mesas-db').on('postgres_changes',{event:'*',schema:'public',table:'partidas'},()=>{ if(!lob.hidden&&view!=='wait') refreshSoon(); }).subscribe();
-  try{ const r=await rpc('minha_partida'); if(r&&r.id){ onRow(r,false); return; } }catch(e){}
-  // depois do login a pessoa cai no menu principal; o lobby só abre sozinho pelo link de mesa particular
-  const mm=location.hash.match(/mesa=([A-Za-z0-9]{4,8})/);
-  if(mm){ openLobby('bares'); try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){} sentar(()=>rpc('entrar_codigo',{cod:mm[1],patente:S().rank()})); }
+  try{ const r=await rpc('minha_partida'); if(r&&r.id){ if(r.bar===alvo||r.status==='jogando'){ onRow(r,false); return; } try{ await rpc('levantar',{pid:r.id}); }catch(e){} } }catch(e){}
+  sentar(()=>rpc('sentar',{bar:alvo,patente:S().rank(),nova:false}));
+
 };
 })();
 </script>
@@ -3179,7 +3195,7 @@ function endGame(w,why,early){
     wx.hidden=false;
   } else { wp.hidden=true; wx.hidden=true; }
   document.getElementById('again').hidden=NET.on;
-  document.getElementById('tomenu').textContent=NET.on?'Voltar ao bar':'Menu';
+  document.getElementById('tomenu').textContent=NET.on?'Voltar ao salão':'Menu';
   document.getElementById('over').hidden=false;
   setStatus(`Fim de jogo. <b>${names[w]}</b> venceu.`);
   if(NET.on&&(NET.shooter===NET.me||NET.applying)&&window.__netEnd) window.__netEnd(w,why);
@@ -4915,6 +4931,61 @@ layoutMode(); makeFelt(); resize(); newGame(); requestAnimationFrame(frame);
 })();
 </script>
 
+<style id="modo-mesa">
+/* o jogo virou só a mesa: nada do menu antigo aparece */
+html.modo-mesa #menu,html.modo-mesa .tm-btn,html.modo-mesa #tmPop,html.modo-mesa #frBtn,html.modo-mesa #frPop,html.modo-mesa #frSay,html.modo-mesa #waitPill,html.modo-mesa #invite,
+html.modo-mesa #narr,html.modo-mesa .winze,html.modo-mesa #winXp,html.modo-mesa #winPts,html.modo-mesa #revBtn,html.modo-mesa #again,html.modo-mesa .abas-bar,html.modo-mesa #abasBar{display:none!important}
+html.modo-mesa,html.modo-mesa body{background:#2B2924}
+.lob .mm{min-height:100%;display:flex;flex-direction:column;background:radial-gradient(ellipse 70% 55% at 50% 30%,rgba(255,222,170,.07),transparent 70%),#2B2924;color:#F5F1E8;font:400 16px/1.5 Inter,system-ui,sans-serif;letter-spacing:0}
+.mm-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px max(16px,env(safe-area-inset-right,0px)) 18px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid rgba(235,218,182,.16);max-width:1180px;width:100%;margin:0 auto}
+.mm-marca{display:flex;align-items:center;gap:12px;color:#F5F1E8;text-decoration:none}
+.mm-marca svg{width:40px;height:40px}
+.mm-marca b{display:block;font:600 15px/1 Inter,sans-serif;letter-spacing:.34em;text-transform:uppercase}
+.mm-marca small{display:block;font:500 10px Inter,sans-serif;letter-spacing:.42em;color:#B89A62;margin-top:5px;text-transform:uppercase}
+.mm-voltar{color:#D8C08E;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;border:1px solid rgba(235,218,182,.30);padding:11px 16px;border-radius:2px}
+.mm-voltar:hover{border-color:#B89A62}
+.mm-centro{flex:1;width:min(640px,100%);margin:0 auto;padding:clamp(32px,7vh,80px) 20px 48px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px}
+.mm-k{font-size:11px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:#B89A62}
+.mm-centro h1{margin:-10px 0 0;font:600 clamp(38px,6vw,58px)/1 "Playfair Display",Georgia,serif;color:#F5F1E8;text-wrap:balance}
+.mm-nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;border:1px solid rgba(235,218,182,.16)}
+.mm-nums div{padding:16px 12px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.mm-nums div+div{border-left:1px solid rgba(235,218,182,.16)}
+.mm-nums small{font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#9C9586}
+.mm-nums b{font:600 22px/1 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#F5F1E8}
+.mm-nums b.ouro{color:#D8C08E}
+.mm-seats{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:14px;width:100%}
+.mm-seat{border:1px solid rgba(235,218,182,.16);background:#34312B;padding:22px 14px;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.mm-seat.vazio{border-style:dashed;background:transparent}
+.mm-seat b{font:600 20px/1.15 "Playfair Display",Georgia,serif;color:#F5F1E8}
+.mm-seat small{font-size:13px;color:#9C9586}
+.mm-av{width:56px;height:56px;border-radius:50%;border:1px solid #B89A62;display:grid;place-items:center;font:600 24px "Playfair Display",Georgia,serif;color:#D8C08E;text-transform:uppercase;margin-bottom:4px;position:relative}
+.mm-seat.vazio .mm-av{border-style:dashed;border-color:rgba(235,218,182,.30)}
+.mm-pulse{width:10px;height:10px;border-radius:50%;background:#D8C08E;animation:mmp 1.4s ease-in-out infinite}
+@keyframes mmp{50%{opacity:.25;transform:scale(.7)}}
+.mm-vs{font:italic 500 22px "Playfair Display",Georgia,serif;color:#B89A62}
+.mm-nota{margin:0;color:#C9C1B2;font-size:14px;max-width:46ch}
+.mm-bts{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;width:100%}
+.mm-go,.mm-sec{min-height:52px;padding:0 26px;display:inline-grid;place-items:center;border-radius:2px;font:600 13px Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;cursor:pointer}
+.mm-go{border:1px solid #CDB27A;background:linear-gradient(180deg,#CDB27A,#A88B54);color:#15110A}
+.mm-sec{border:1px solid rgba(235,218,182,.30);background:transparent;color:#F5F1E8}
+.mm-sec:hover{border-color:#B89A62}
+.mm-erro{border:1px solid rgba(224,133,122,.45);background:rgba(224,133,122,.08);color:#F0B3AA;padding:14px 16px;font-size:15px;width:100%}
+.mm-busca{display:flex;align-items:center;gap:12px;color:#C9C1B2;font-size:15px}
+.mm-busca i{width:18px;height:18px;border-radius:50%;border:2px solid rgba(235,218,182,.25);border-top-color:#D8C08E;animation:mmg 1s linear infinite}
+@keyframes mmg{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.mm-pulse,.mm-busca i{animation:none}}
+/* espera ocupa a tela toda */
+html.modo-mesa .lob:not([hidden]){background:#2B2924;padding:0!important;display:block!important}
+html.modo-mesa .lob .mm{width:100%}
+/* cartão de abertura da partida */
+html.modo-mesa #vsCard{background:rgba(20,18,15,.78)}
+html.modo-mesa #vsCard .vs-s{background:#34312B;color:#F5F1E8;border:1px solid rgba(235,218,182,.22);border-radius:2px;box-shadow:0 20px 50px rgba(0,0,0,.5);padding:20px 12px}
+html.modo-mesa #vsCard .vs-s.me{outline:1px solid #B89A62}
+html.modo-mesa #vsCard .vs-s b{font:600 20px "Playfair Display",Georgia,serif}
+html.modo-mesa #vsCard .vs-s small,html.modo-mesa #vsCard .vs-cue,html.modo-mesa #vsCard .vs-cn,html.modo-mesa #vsCard .vs-pano{display:none!important}
+html.modo-mesa #vsCard .vs-x{font:italic 500 26px "Playfair Display",Georgia,serif;color:#B89A62;text-shadow:none}
+@media (max-width:560px){ .mm-marca span{display:none} .mm-nums{grid-template-columns:1fr 1fr} .mm-nums div:last-child{grid-column:1/-1;border-left:0;border-top:1px solid rgba(235,218,182,.16)} .mm-seats{grid-template-columns:1fr;gap:8px} .mm-vs{font-size:18px} }
+</style>
 <style id="padrao-adulto">
 html .lob,html #auth,html #menu.abas{font-variant-numeric:lining-nums}
 /* ===== padrão do salão (escuro, dourado fosco, serifa) ===== */
