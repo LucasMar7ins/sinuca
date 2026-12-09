@@ -761,8 +761,8 @@ function seguePend(){ const p=pend; pend=null; if(!p) return;
 function sentar(v){
   if(cad&&!cad.feito){ pend={tipo:'mesa',v}; return abreAuth('dados'); }
   const l=cart&&cart.limites||{};
-  if(l.autoexcluido) return avisaCart('Sua conta está autoexcluída das mesas a dinheiro. As mesas de pontos continuam abertas.');
-  if(l.pausa_ate&&new Date(l.pausa_ate)>new Date()) return avisaCart('Você está em pausa até '+quando(l.pausa_ate)+'. As mesas de pontos continuam abertas.');
+  if(l.autoexcluido) return avisaCart('Sua conta está autoexcluída das mesas. Seu saldo continua disponível para saque.');
+  if(l.pausa_ate&&new Date(l.pausa_ate)>new Date()) return avisaCart('Você está em pausa até '+quando(l.pausa_ate)+'. Seu saldo continua disponível para saque.');
   if(l.mesa_max&&v*100>l.mesa_max) return avisaCart(`Seu limite é mesa de até ${brl(l.mesa_max/100)}. Dá para mudar em Limites.`,'limites');
   if(saldo<v) return abreDep(v);
   location.href='jogar.html?mesa=r'+v+'&v='+Date.now().toString(36);
