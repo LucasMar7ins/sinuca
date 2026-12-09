@@ -13,7 +13,67 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Sinuca">
-<style>[hidden]{display:none!important}html,body{margin:0;background:#0f0f0f}</style>
+<style>[hidden]{display:none!important}html,body{margin:0;background:#0f0f0f}
+/* =================== menu em abas, visual salão escuro (só no site) =================== */
+#menu.abas{--g0:#0E1A16;--g1:#15261F;--g2:#1F3A30;--ln:#22382F;--ln2:#2A3F36;--tx0:#EEF3EF;--tx1:#C9D8D1;--tx2:#9DB3A9;--az:#4DA3FF;--ou:#F2C14E;background:var(--g0)!important;color:var(--tx0)}
+#menu.abas .mpage{background:var(--g0)!important;display:block!important;min-height:100%}
+#menu.abas .wallside{display:none!important}
+#menu.abas .side{background:transparent!important;max-width:640px;margin:0 auto;width:100%;box-sizing:border-box;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(96px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))!important;gap:16px!important;border:0!important}
+#menu.abas .side::after{display:none!important}
+#menu.abas .logo{padding-right:64px}
+#menu.abas .logo h1,#menu.abas .logo h1 span{color:var(--tx0)!important;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:30px!important}
+#menu.abas .logo p{color:var(--tx2)!important}
+#menu.abas .rankcard .rk-badge{background:var(--az)!important;color:#06182B!important}
+#menu.abas .rankcard,#menu.abas .rankcard .rk-xp{color:var(--tx1)!important}
+#menu.abas .rankcard .rk-bar{background:var(--g2)!important}
+#menu.abas .rankcard .rk-bar i{background:var(--az)!important}
+#menu.abas .ptspill{color:var(--ou)!important;font-family:'Barlow Condensed',sans-serif!important}
+#menu.abas .ptspill span{color:var(--tx2)!important}
+#menu.abas nav:not(.abasbar){background:none!important;padding:0!important;gap:0!important;box-shadow:none!important;border:0!important;transform:none!important}
+#menu.abas nav:not(.abasbar)::before,#menu.abas nav:not(.abasbar)::after{display:none!important}
+#menu.abas .abapane{display:flex;flex-direction:column;gap:10px}
+#menu.abas .abapane[hidden]{display:none}
+#menu.abas .abatit{margin:4px 0 2px;font:800 26px 'Barlow Condensed',sans-serif;color:var(--tx0)}
+#menu.abas .row{height:auto!important;min-height:58px;padding:10px 14px!important;background:var(--g1)!important;border:1px solid var(--ln)!important;border-radius:14px!important;color:var(--tx0)!important;gap:12px!important;display:flex;align-items:center;transform:none!important}
+#menu.abas .row::after,#menu.abas .row .t::after{display:none!important}
+#menu.abas .row svg{display:block!important;width:22px;height:22px;flex:none;color:var(--tx2)}
+#menu.abas .row .chev{display:block!important;color:var(--tx2);font-size:22px}
+#menu.abas .row .t{flex:1;min-width:0;display:flex;flex-direction:row!important;justify-content:space-between;align-items:center!important;gap:10px!important}
+#menu.abas .row b{font:600 16px var(--ui),sans-serif!important;color:var(--tx0)!important}
+#menu.abas .row small{font:600 14px var(--ui),sans-serif!important;color:var(--tx2)!important;order:0!important}
+#menu.abas .row.vivo{border-color:#5A4520!important;background:#211C0F!important}
+#menu.abas .row.vivo small,#menu.abas #missCount.hot{color:var(--ou)!important}
+#menu.abas .row.regras-cel{display:flex!important}
+@media (hover:hover){ #menu.abas .row:hover{border-color:var(--ln2)!important;background:#1A2D25!important} }
+#menu.abas .primary.onl{background:var(--az)!important;color:#06182B!important;border:0!important;border-radius:16px!important;box-shadow:none!important;text-shadow:none!important;font:800 30px 'Barlow Condensed',sans-serif!important;padding:16px 14px!important;animation:none!important}
+#menu.abas .primary.onl small{color:#0B2A4A!important;font:600 15px var(--ui),sans-serif!important}
+#menu.abas .horasin{color:var(--ou)!important;margin:0!important}
+#menu.abas .horasin.on{color:#FFB4A8!important}
+#menu.abas .onlline{margin:0!important}
+#menu.abas .onlcount{color:var(--tx2)!important}
+#menu.abas .rkbtn{color:#7DBBFF!important}
+#menu.abas .abacard{background:var(--g1);border:1px solid var(--ln);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px}
+#menu.abas .abalbl{font-weight:700;color:var(--tx0);font-size:16px}
+#menu.abas .seg{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px!important;padding:0!important}
+#menu.abas .seg button{width:auto!important;height:46px!important;border-radius:10px!important;background:var(--g0)!important;border:1px solid var(--ln2)!important;color:var(--tx0)!important;font:700 15px var(--ui),sans-serif!important;box-shadow:none!important;transform:none!important;text-shadow:none!important}
+#menu.abas .seg button[aria-pressed="true"]{background:var(--g2)!important;border-color:var(--az)!important;color:#fff!important}
+#menu.abas #playCpu{margin:0!important;height:48px!important;border:1px solid var(--ln2)!important;border-radius:12px!important;color:var(--tx0)!important;background:transparent!important;font:800 17px var(--ui),sans-serif!important}
+#menu.abas .abanota{background:var(--g1);border:1px solid var(--ln);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:4px;color:var(--tx1);font-size:15px}
+#menu.abas .abanota b{color:var(--ou)}
+#menu.abas .drawer{background:var(--g1)!important;border:1px solid var(--ln)!important;border-radius:14px!important;color:var(--tx1)!important}
+#menu.abas .tm-btn{background:var(--g1)!important;border-color:var(--ln2)!important;color:var(--tx0)!important}
+#menu.abas .tm-bars i{background:var(--tx0)!important}
+#menu .abasbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#0B1512;border-top:1px solid #22382F;padding:6px max(6px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px))}
+@media (min-width:700px){ #menu .abasbar{left:50%;right:auto;width:640px;transform:translateX(-50%);border:1px solid #22382F;border-bottom:0;border-radius:16px 16px 0 0} }
+#menu .abasbar::before,#menu .abasbar::after{display:none!important;content:none!important}
+#menu nav.abasbar{background:#0B1512!important;background-image:none!important;box-shadow:none!important;margin:0!important;clip-path:none!important;transform:none}
+@media (min-width:700px){ #menu nav.abasbar{transform:translateX(-50%)} }
+#menu .abasbar button{position:relative;background:none;border:0;color:#9DB3A9;display:flex;flex-direction:column;align-items:center;gap:3px;font:600 12px var(--ui),sans-serif;min-height:52px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#menu .abasbar button svg{width:24px;height:24px}
+#menu .abasbar button.on{color:#4DA3FF;font-weight:800}
+#menu .abasbar .abadot{position:absolute;top:4px;left:calc(50% + 8px);width:9px;height:9px;border-radius:50%;background:#F2C14E;box-shadow:0 0 0 2px #0B1512}
+#menu .abasbar .abadot[hidden]{display:none}
+</style>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow+Condensed:wght@500;600;700&family=Cabin+Sketch:wght@400;700&family=Caveat:wght@500;700&display=swap">
@@ -1512,6 +1572,7 @@ const euData=()=>({ico:S().icon(),cue:S().cue?S().cue():null,pano:S().pano?S().p
 async function rpc(fn,args){ const {data,error}=await sb.rpc(fn,args||{}); if(error) throw error; return data; }
 const msgErr=e=>{ const m=(e&&e.message)||String(e);
   if(/saldo insuficiente/.test(m)) return 'Pontos insuficientes pra essa ficha.';
+  if(/mesmo aparelho ou rede/.test(m)) return 'Vocês estão no mesmo aparelho ou rede. Valendo ficha não pode: joguem na Mesa da Calçada.';
   if(/não está mais livre/.test(m)) return 'Essa mesa acabou de ser ocupada.';
   if(/já está numa mesa/.test(m)) return 'Você já está numa mesa.';
   if(/fiado já usado/.test(m)) return 'O fiado de hoje já foi. Volta amanhã, freguês!';
@@ -2115,11 +2176,87 @@ function setupRetencao(){
   document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ tickHora(); syncSeq(false); } });
 }
 
+/* ---------- menu em abas (Jogar · Prêmios · Arena · Loja · Perfil) ---------- */
+const ABAS=[
+  {id:'jogar',nome:'Jogar',ic:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/>'},
+  {id:'premios',nome:'Prêmios',ic:'<rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M3 9h18M12 9v11M12 9c-2-3-6-4-6-1.5S10 9 12 9zm0 0c2-3 6-4 6-1.5S14 9 12 9z"/>'},
+  {id:'arena',nome:'Arena',ic:'<path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v4M8 20h8"/>'},
+  {id:'loja',nome:'Loja',ic:'<path d="M4 8h16l-1.5 11h-13z"/><path d="M9 8a3 3 0 0 1 6 0"/>'},
+  {id:'perfil',nome:'Perfil',ic:'<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/>'}
+];
+function linhaAba(id,titulo,sub,ic,acao){
+  const b=document.createElement('button'); b.type='button'; b.className='row'; b.id=id;
+  b.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ic}</svg><span class="t"><b>${titulo}</b><small>${sub}</small></span><span class="chev">›</span>`;
+  b.onclick=acao; return b;
+}
+function setupAbas(){
+  const menu=$('menu'), nav=document.querySelector('#menu nav'); if(!menu||!nav||menu.classList.contains('abas')) return;
+  menu.classList.add('abas');
+  const pane={}; ABAS.forEach(a=>{ const d=document.createElement('div'); d.className='abapane'; d.dataset.aba=a.id; d.hidden=true; pane[a.id]=d; });
+  const mv=(aba,...ids)=>ids.forEach(i=>{ const el=typeof i==='string'?document.getElementById(i):i; if(el) pane[aba].appendChild(el); });
+  const tit=(aba,t)=>{ const h=document.createElement('h2'); h.className='abatit'; h.textContent=t; pane[aba].appendChild(h); };
+  const tmClick=k=>()=>{ const b=document.querySelector(`#tmPop [data-tm="${k}"]`); if(b) b.click(); };
+  // Jogar
+  tit('jogar','Jogar');
+  const onlLine=document.querySelector('#menu .onlline');
+  mv('jogar','openOnline','horaSin',onlLine);
+  const treino=document.createElement('div'); treino.className='abacard';
+  const lbl=document.createElement('div'); lbl.className='abalbl'; lbl.textContent='Treino grátis com o Seu Zé';
+  treino.append(lbl); ['#menu .seg','#playCpu'].forEach(q=>{ const el=document.querySelector(q); if(el) treino.appendChild(el); });
+  pane.jogar.appendChild(treino);
+  mv('jogar','playTwo','openRegras');
+  // Prêmios
+  tit('premios','Prêmios pra pegar');
+  mv('premios','openSeq','openDaily','openMiss','openTemp','openConvite');
+  // Arena
+  tit('arena','Arena');
+  mv('arena','openCopa');
+  pane.arena.appendChild(linhaAba('abaRank','Ranking da semana','zera segunda','<path d="M5 20V11M12 20V5M19 20v-6"/>',()=>{ const r=$('openRankMenu'); if(r) r.click(); }));
+  const hs=document.createElement('div'); hs.className='abanota'; hs.innerHTML='<b>Hora da Sinuca</b><span>Todo dia das 21h às 22h, giz em dobro. Sábado tem Copa das 21h às 23h.</span>'; pane.arena.appendChild(hs);
+  // Loja
+  tit('loja','Loja e visual');
+  mv('loja','openShop','openInv','openIcons','openApp');
+  // Perfil
+  tit('perfil','Sua conta');
+  pane.perfil.appendChild(linhaAba('abaPerfil','Perfil e patente','ver','<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/>',tmClick('perfil')));
+  pane.perfil.appendChild(linhaAba('abaHist','Histórico','partidas','<path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4M12 8v4l3 2"/>',tmClick('hist')));
+  pane.perfil.appendChild(linhaAba('abaAjustes','Ajustes','som, tela, conta','<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',tmClick('ajustes')));
+  mv('perfil','cfgBtn','cfgDrawer');
+  pane.perfil.appendChild(linhaAba('abaSair','Sair da conta','','<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/>',tmClick('sair')));
+  // o que sobrou no nav (títulos antigos) sai de cena
+  [...nav.children].forEach(c=>{ if(!c.classList.contains('abapane')) c.remove(); });
+  ABAS.forEach(a=>nav.appendChild(pane[a.id]));
+  // barra
+  const bar=document.createElement('nav'); bar.className='abasbar'; bar.setAttribute('aria-label','Seções');
+  ABAS.forEach(a=>{ const b=document.createElement('button'); b.type='button'; b.dataset.aba=a.id;
+    b.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${a.ic}</svg><span>${a.nome}</span><i class="abadot" hidden></i>`;
+    b.onclick=()=>abaIr(a.id); bar.appendChild(b); });
+  menu.appendChild(bar);
+  let ini='jogar'; try{ ini=localStorage.getItem('sinuca-aba')||'jogar'; }catch(e){}
+  if(!pane[ini]) ini='jogar';
+  abaIr(ini,true);
+  setInterval(abaPontos,3000); abaPontos();
+}
+function abaIr(id,silencio){
+  document.querySelectorAll('#menu .abapane').forEach(p=>{ p.hidden=p.dataset.aba!==id; });
+  document.querySelectorAll('#menu .abasbar button').forEach(b=>{ const on=b.dataset.aba===id; b.classList.toggle('on',on); b.setAttribute('aria-current',on?'page':'false'); });
+  try{ localStorage.setItem('sinuca-aba',id); }catch(e){}
+  if(!silencio){ const s=document.querySelector('#menu .mpage'); if(s) s.scrollTop=0; const m=$('menu'); if(m) m.scrollTop=0; }
+}
+function abaPontos(){
+  // bolinha na aba quando tem prêmio pra pegar
+  const pr=[...document.querySelectorAll('#menu .abapane[data-aba="premios"] .row.vivo, #menu .abapane[data-aba="premios"] #missCount.hot')].some(e=>e.offsetParent!==null||!e.closest('[hidden]'));
+  if($('tmPainel')&&!$('abaPainel')){ const sair=$('abaSair'); const r=linhaAba('abaPainel','Painel do dono','números','<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',()=>$('tmPainel').click()); if(sair) sair.before(r); }
+  const ar=!!document.querySelector('#openCopa.vivo');
+  const set=(id,v)=>{ const d=document.querySelector(`#menu .abasbar [data-aba="${id}"] .abadot`); if(d) d.hidden=!v; };
+  set('premios',pr); set('arena',ar);
+}
+
 /* ---------- início ---------- */
 window.__onlineInit=async()=>{
   sb=window.__sb; uid=window.__uid; nick=window.__nick||'';
   if(!sb||!S()) return;
-  patchMenu(); await syncSaldo(); await syncCaixas(); syncIcons(); syncItems(); syncConta(); syncHist(); S().showMiss(true); syncMiss(); setupApp(); syncTemp(); setupConvite(); syncPasse(); syncSpon(true); setupRetencao(); useInvite().then(()=>syncConv(false));
+  patchMenu(); await syncSaldo(); await syncCaixas(); syncIcons(); syncItems(); syncConta(); syncHist(); S().showMiss(true); syncMiss(); setupApp(); syncTemp(); setupConvite(); syncPasse(); syncSpon(true); setupRetencao(); setupAbas(); try{ let ap=localStorage.getItem('sinuca-ap'); if(!ap){ ap=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now()); localStorage.setItem('sinuca-ap',ap); } rpc('minha_origem',{aparelho:ap}).catch(()=>{}); }catch(e){} useInvite().then(()=>syncConv(false));
   rpc('cheguei').catch(()=>{});
   rpc('sou_admin').then(ok=>{ if(!ok||document.getElementById('tmPainel')) return; const pop=document.getElementById('tmPop'), sep=document.getElementById('tmSep'); if(!pop) return;
     const b=document.createElement('button'); b.type='button'; b.id='tmPainel'; b.setAttribute('role','menuitem');
