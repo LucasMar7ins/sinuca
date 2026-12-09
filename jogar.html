@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
+<script>(function(){ try{ var h=location.hash||''; if(/type=recovery/.test(h)||/error_code=|error_description=/.test(h)) location.replace('senha.html'+location.search+h); }catch(e){} })();</script>
 <meta charset="utf-8">
 <title>Sinuca de Bar</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1316,7 +1317,7 @@ form.addEventListener('submit',async ev=>{
       if(data.session){ user=data.user; await enter(); }
       else { setMode('in'); $('aMail').value=mail; say('Conta criada! Mandamos um link para '+mail+'. Clique nele para confirmar e depois entre aqui.','ok'); }
     }else if(mode==='reset'){
-      const {error}=await sb.auth.resetPasswordForEmail(mail,{redirectTo:location.origin+location.pathname}); if(error) throw error;
+      const {error}=await sb.auth.resetPasswordForEmail(mail,{redirectTo:new URL('senha.html',location.href).href}); if(error) throw error;
       say('Se esse e-mail tiver conta, o link para trocar a senha já está a caminho.','ok');
     }else if(mode==='newpass'){
       const {error}=await sb.auth.updateUser({password:pass}); if(error) throw error;

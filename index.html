@@ -11,8 +11,8 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>
-/* link de trocar senha continua indo pro jogo */
-(function(){ try{ var h=location.hash||''; if(/type=recovery/.test(h)) location.replace('jogar.html'+location.search+h); }catch(e){} })();
+/* link de trocar senha (ou link vencido) vai para a página de senha nova */
+(function(){ try{ var h=location.hash||''; if(/type=recovery/.test(h)||/error_code=|error_description=/.test(h)) location.replace('senha.html'+location.search+h); }catch(e){} })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -492,6 +492,7 @@ const $=id=>document.getElementById(id);
 const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let sb=null, user=null, nick='', saldo=0, cad=null, modo='solo', pend=null, vit={bares:{}}, onlineN=0;
+const VEIO_CONFIRMAR=/type=(signup|email|invite)/.test(location.hash||'');
 
 /* ---------- desenho da mesa ---------- */
 const PANOS={verde:['#2C5E45','#1C4231','#0E2419'],petroleo:['#2A4E5E','#1B3540','#0D1C23'],vinho:['#5E2830','#421B21','#230C10'],grafite:['#4A524D','#333A36','#1A1F1C']};
@@ -651,7 +652,7 @@ $('fAuth').addEventListener('submit',async ev=>{
       cad={feito:true}; $('dCpf').value=''; fecha(); seguePend();
     }else if(am==='reset'){
       const mail=$('rMail').value.trim(); if(!/^\S+@\S+\.\S+$/.test(mail)){ go.disabled=false; return invalida('rMail','Digite um e-mail válido.'); }
-      const {error}=await sb.auth.resetPasswordForEmail(mail,{redirectTo:new URL('jogar.html',location.href).href}); if(error) throw error;
+      const {error}=await sb.auth.resetPasswordForEmail(mail,{redirectTo:new URL('senha.html',location.href).href}); if(error) throw error;
       say('Se esse e-mail tiver conta, o link já está a caminho.','ok');
     }
   }catch(e){ say(tr(e)); }
@@ -718,7 +719,8 @@ try{ const q=new URLSearchParams(location.search), ct=q.get('conta'); if(ct==='n
 try{ const c=new URLSearchParams(location.search).get('c'); if(c&&/^[A-Za-z0-9]{6}$/.test(c)){ localStorage.setItem('sinuca-convite',c.toUpperCase()); history.replaceState(null,'',location.pathname); setTimeout(()=>abreAuth('up'),300); } }catch(e){}
 if(window.supabase){
   sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,lock:(n,t,fn)=>fn()}});
-  sb.auth.getSession().then(async({data})=>{ if(data.session){ user=data.session.user; await entrou(); } });
+  sb.auth.getSession().then(async({data})=>{ if(data.session){ user=data.session.user; await entrou();
+    if(VEIO_CONFIRMAR&&cad&&!cad.feito){ abreAuth('dados'); say('E-mail confirmado. Agora é só completar seus dados.','ok'); } } });
   try{ const ch=sb.channel('lobby'); ch.on('presence',{event:'sync'},()=>{ onlineN=Object.keys(ch.presenceState()).length; pintaOn(); }).subscribe(st=>{ if(st==='SUBSCRIBED') pintaOn(); }); }catch(e){}
 }
 if('serviceWorker' in navigator&&location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
