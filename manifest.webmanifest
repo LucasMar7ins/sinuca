@@ -3,7 +3,7 @@
   "short_name": "Sinuca",
   "description": "Bola 8 do jeito do bar, com o Seu Zé.",
   "lang": "pt-BR",
-  "start_url": "./",
+  "start_url": "./jogar.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",

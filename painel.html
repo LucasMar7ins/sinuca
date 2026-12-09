@@ -81,7 +81,7 @@
 <body>
 <main>
   <header><img src="icon-192.png" alt=""><h1>Painel do <span>dono do bar</span></h1>
-    <div class="meta"><span id="upd">Carregando…</span><button type="button" id="refresh">Atualizar</button><a class="back" href="./">Voltar pro jogo</a></div></header>
+    <div class="meta"><span id="upd">Carregando…</span><button type="button" id="refresh">Atualizar</button><a class="back" href="jogar.html">Voltar pro jogo</a></div></header>
   <div id="biz" hidden><h2 style="margin-top:4px">Dinheiro</h2><div id="money" class="tile">Carregando…</div><h2>Patrocínios</h2><div id="patro">Carregando…</div></div>
   <div id="out"></div>
   <p class="note">Contas: só a conta do dono vê este painel. "Ativo" = entrou no jogo naquele dia (registro começou em 19/10/2026; antes disso conta o dia do cadastro e as partidas online). "Voltou no dia seguinte" = entre quem se cadastrou até ontem, quantos entraram de novo no dia seguinte ao cadastro.</p>
@@ -232,7 +232,7 @@ function renderPatro(){
 }
 async function load(){
   const {data:{session}}=await sb.auth.getSession();
-  if(!session){ out.innerHTML='<div class="msg">Entre no jogo com a sua conta primeiro e depois volte aqui.<br><br><a href="./" style="color:var(--acc)">Ir pro jogo</a></div>'; upd.textContent=''; return; }
+  if(!session){ out.innerHTML='<div class="msg">Entre no jogo com a sua conta primeiro e depois volte aqui.<br><br><a href="jogar.html" style="color:var(--acc)">Ir pro jogo</a></div>'; upd.textContent=''; return; }
   const {data,error}=await sb.rpc('painel');
   if(error){ out.innerHTML=`<div class="msg">${/dono/.test(error.message)?'Este painel é só do dono do bar.':'Não deu pra carregar: '+esc(error.message)}</div>`; upd.textContent=''; return; }
   render(data);
