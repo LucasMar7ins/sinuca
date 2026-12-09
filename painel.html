@@ -91,9 +91,9 @@ const quando=t=>t?new Date(t).toLocaleString('pt-BR',{day:'2-digit',month:'2-dig
 async function loadCaixa(forca){
   const el=document.getElementById('caixa'); if(!el) return;
   const a=document.activeElement; if(!forca&&a&&a.closest&&a.closest('#caixa')&&a.tagName==='INPUT') return;
-  const [cf,sq,rv,su]=await Promise.all(['admin_conferencia','admin_saques','admin_revisoes','admin_suspeitos'].map(f=>sb.rpc(f).then(r=>r,e=>({error:e}))));
+  const [cf,sq,rv,su,dp]=await Promise.all(['admin_conferencia','admin_saques','admin_revisoes','admin_suspeitos','admin_disputas'].map(f=>sb.rpc(f).then(r=>r,e=>({error:e}))));
   if(cf.error){ el.innerHTML='<div class="tile">Rode o sql/17 (e o 18) no Supabase pra ver isto.</div>'; return; }
-  const c=cf.data, saques=sq.data||[], revs=rv.data||[], susp=su.error?null:(su.data||[]);
+  const c=cf.data, saques=sq.data||[], revs=rv.data||[], susp=su.error?null:(su.data||[]), disp=dp.error?null:(dp.data||[]);
   el.innerHTML=`<div class="cx4">
       <div class="tile"><div class="lbl">Conferência</div><div class="big ${c.ok?'st-ok':'st-bad'}" style="font-size:26px">${c.ok?'Bate':'Não bate'}</div><div class="sub">${c.ok?'Todo centavo tem origem e destino.':`${c.grupos_desbalanceados} lançamentos tortos · ${c.mesas_com_dinheiro_preso} mesas com dinheiro preso${c.saque_nao_bate?' · saques não batem':''}`}</div></div>
       <div class="tile"><div class="lbl">Saldo dos jogadores</div><div class="big" style="font-size:26px">${cent(c.jogadores)}</div></div>
@@ -106,6 +106,10 @@ async function loadCaixa(forca){
           <div class="bt">${x.teste?`<button type="button" data-pagar="${x.id}">Marcar pago</button>`:''}<input placeholder="Motivo da recusa" data-mot="${x.id}"><button type="button" class="dang" data-recusar="${x.id}">Recusar</button></div></div>`).join(''):'<div class="vz2">Nenhum saque esperando.</div>'}</div><div id="sqMsg" class="sub"></div></div>
       <div class="tile"><b>Revisões abertas</b><div class="sub" style="color:var(--dim);font-size:13px">Enquanto tiver revisão aberta, o jogador não saca.</div><div class="cxl" style="margin-top:8px">${revs.length?revs.map(x=>`<div class="it"><div><b>${esc(x.apelido)}</b><small>${esc(x.motivo)} · ${quando(x.criada)}${x.partida?` · <a href="#" data-replay="${x.partida}" style="color:var(--acc)">ver replay</a>`:''}</small></div>
           <div class="bt"><input placeholder="Decisão" data-dec="${x.id}"><button type="button" data-fechar="${x.id}">Fechar</button></div></div>`).join(''):'<div class="vz2">Nenhuma revisão aberta.</div>'}</div></div>
+    </div>
+    <div class="tile" style="margin-top:12px"><b>Disputas</b> <span class="sub" style="color:var(--dim);font-size:13px">Os dois jogos disseram que ganharam, ou um não confirmou. O pote está guardado na mesa. Veja o replay e decida.</span>
+      ${disp===null?'<div class="vz2">Rode o sql/20 no Supabase pra ver isto.</div>':disp.length?`<div class="cxl" style="margin-top:8px">${disp.map(x=>`<div class="it"><div><b>${esc(x.apelido1)} x ${esc(x.apelido2)}</b> · mesa de ${cent(x.centavos)}<small>${quando(x.quando)} · ${x.tacadas} tacadas registradas${x.pedido!=null?` · ${esc(x.pedido===0?x.apelido1:x.apelido2)} pediu a vitória primeiro`:''} · <a href="#" data-replay="${x.id}" style="color:var(--acc)">ver replay</a></small></div>
+        <div class="bt"><button type="button" data-disp="${x.id}" data-v="0">Vitória de ${esc(x.apelido1)}</button><button type="button" data-disp="${x.id}" data-v="1">Vitória de ${esc(x.apelido2)}</button><button type="button" class="sec" data-disp="${x.id}" data-v="">Anular e devolver</button></div></div>`).join('')}</div><div id="dpMsg" class="sub"></div>`:'<div class="vz2">Nenhuma disputa aberta.</div>'}
     </div>
     <div class="tile" style="margin-top:12px"><b>Jogadores com padrão estranho</b> <span class="sub" style="color:var(--dim);font-size:13px">Últimos 14 dias, 30+ tacadas. Pontos sobem com acerto fora da curva, mira rápida demais sem ajuste e sinais de programa mexendo no jogo.</span>
       ${susp===null?'<div class="vz2">Rode o sql/18 no Supabase pra ver isto.</div>':susp.length?`<div class="scroll"><table style="margin-top:8px"><tr><th>Apelido</th><th class="r">Pontos</th><th class="r">Tacadas</th><th class="r">Acerto</th><th class="r">Desvio</th><th class="r">Mira média</th><th class="r">Diretas</th><th class="r">Sinais</th><th></th></tr>
@@ -123,6 +127,8 @@ async function loadCaixa(forca){
     const {error}=await sb.rpc('admin_decidir_saque',{id:+b.dataset.pagar,pagar:true,motivo:null}); if(error) return ok('sqMsg',error.message,1); loadCaixa(1); });
   el.querySelectorAll('[data-recusar]').forEach(b=>b.onclick=async()=>{ const mot=el.querySelector(`[data-mot="${b.dataset.recusar}"]`).value.trim(); if(!mot) return ok('sqMsg','Escreva o motivo da recusa. O jogador vê.',1);
     const {error}=await sb.rpc('admin_decidir_saque',{id:+b.dataset.recusar,pagar:false,motivo:mot}); if(error) return ok('sqMsg',error.message,1); loadCaixa(1); });
+  el.querySelectorAll('[data-disp]').forEach(b=>b.onclick=async()=>{ if(b.dataset.sure!=='1'){ el.querySelectorAll(`[data-disp="${b.dataset.disp}"]`).forEach(x=>{ x.dataset.sure=''; }); b.dataset.sure='1'; b.textContent='Toque de novo para confirmar'; return; }
+    const {error}=await sb.rpc('admin_resolver_disputa',{pid:b.dataset.disp,vencedor:b.dataset.v===''?null:+b.dataset.v}); if(error) return ok('dpMsg',error.message,1); loadCaixa(1); });
   el.querySelectorAll('[data-fechar]').forEach(b=>b.onclick=async()=>{ const d=el.querySelector(`[data-dec="${b.dataset.fechar}"]`).value.trim()||'liberado';
     const {error}=await sb.rpc('admin_fechar_revisao',{id:+b.dataset.fechar,decisao:d}); if(!error) loadCaixa(1); });
   el.querySelectorAll('[data-bloq]').forEach(b=>b.onclick=async()=>{ if(b.dataset.sure!=='1'){ b.dataset.sure='1'; b.textContent='Toque de novo'; return; }

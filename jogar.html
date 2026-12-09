@@ -1794,7 +1794,7 @@ function startHb(){
       const r=await rpc('sinal',{pid:M.row.id});
       if(!r||!M||r.id!==M.row.id) return;
       if(M.phase==='wait'&&r.status==='jogando'){ M.row=r; play(true); return; }
-      if(r.status==='fim'||r.status==='cancelada'){ finished(r); return; }
+      if(r.status==='fim'||r.status==='cancelada'||r.status==='disputa'){ finished(r); return; }
       M.row=r;
       if(M.phase==='play'&&M.opGone&&Date.now()-M.opGone>60000&&!S().isOver()){
         const x=await rpc('resultado',{pid:r.id,vencedor:M.me}); if(x.status==='fim') finished(x);
@@ -1804,8 +1804,15 @@ function startHb(){
   beat(); M.hb=setInterval(beat,10000);
 }
 async function checkEnd(){ if(!M) return; try{ const r=await rpc('minha_partida'); if(!r||!r.id){ const x=await sb.from('partidas').select('*').eq('id',M.row.id).maybeSingle(); if(x.data) finished(x.data); } }catch(e){} }
+function mostrarDisputa(){
+  const t=$('winTitle'), w=$('winWhy'), p=$('winPts'); if(!t) return;
+  t.textContent='Resultado em revisão';
+  w.textContent='Os dois jogos não concordaram sobre quem venceu. O pote fica guardado e a gente confere o registro das tacadas. O valor cai na carteira de quem venceu de verdade.';
+  p.hidden=true; $('over').hidden=false;
+}
 function finished(r){
   if(!M) return; M.row=r;
+  if(r.status==='disputa'){ if(M.phase==='wait'){ endMatch(); location.href='./'; return; } if(!S().isOver()) S().endNet(M.me,''); M.phase='over'; M.reported=true; mostrarDisputa(); return; }
   if(M.phase==='wait'){ endMatch(); telaSaindo(); location.href='./'; return; }
   if(!S().isOver()){
     if(r.status==='cancelada') S().endNet(M.me,'A partida foi cancelada e as entradas voltaram para a carteira.');
@@ -1817,7 +1824,8 @@ window.__netEnd=(w)=>{
   if(!M||M.reported) return; M.reported=true; M.phase='over';
   let tries=0;
   const go=async()=>{ try{ const r=await rpc('resultado',{pid:M.row.id,vencedor:w}); if(M) M.row=r;
-      if(r.status==='jogando'&&tries++<40) return setTimeout(go,2000);
+      if(r.status==='disputa'){ mostrarDisputa(); return; }
+      if(r.status==='jogando'&&tries++<60) return setTimeout(go,2000);
       M&&(M.salvo=true); syncSaldo();
     }catch(e){ if(tries++<6) setTimeout(go,4000); } };
   M.rep=go(); 
