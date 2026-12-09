@@ -3,400 +3,698 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Sinuca de Bar · sinuca online contra gente de verdade</title>
-<meta name="description" content="Sinuca online de bola 8 contra gente de verdade. Escolha a mesa pela ficha, mate a 8 antes do outro e leve o pote. Grátis, no celular ou no computador.">
-<meta name="theme-color" content="#0E1A16">
-<meta property="og:title" content="Sinuca de Bar">
-<meta property="og:description" content="Sinuca online contra gente de verdade. Escolha a mesa, mate a 8 e leve o pote.">
-<meta property="og:image" content="icon-512.png">
+<meta name="robots" content="noindex,nofollow">
+<title>Sinuca de Bar · sinuca a dinheiro contra gente de verdade</title>
+<meta name="description" content="Mesas de sinuca bola 8 contra gente de verdade. Escolha a mesa pelo valor, mate a 8 antes do outro e leve o pote.">
+<meta name="theme-color" content="#0C5A38">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>
-/* quem já tem conta vai direto pro salão; links de e-mail (confirmar, trocar senha) e convites seguem pro jogo */
-(function(){
-  try{
-    var h=location.hash||'', q=location.search||'';
-    if(/access_token|refresh_token|type=recovery|error_description/.test(h) || /[?&](code|c|error)=/.test(q)){ location.replace('jogar.html'+q+h); return; }
-    for(var i=0;i<localStorage.length;i++){ var k=localStorage.key(i); if(/^sb-.*-auth-token$/.test(k)&&localStorage.getItem(k)){ location.replace('jogar.html'+h); return; } }
-  }catch(e){}
-})();
+/* link de trocar senha continua indo pro jogo */
+(function(){ try{ var h=location.hash||''; if(/type=recovery/.test(h)) location.replace('jogar.html'+location.search+h); }catch(e){} })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&family=Yellowtail&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0E1A16;--bg2:#122019;--card:#15261F;--line:#22382F;--line2:#2E4A3E;--tx:#EEF3EF;--tx2:#C9D8D1;--mut:#9DB3A9;--az:#4DA3FF;--az2:#06182B;--ou:#F2C14E;--ok:#4FC27A;color-scheme:dark}
+:root{
+  --felt:#0C5A38;--felt2:#0A4C2F;--felt3:#08402A;--line:rgba(255,255,255,.12);--line2:rgba(255,255,255,.2);
+  --cream:#F3E8CF;--cream2:#E8D9B5;--ink:#123326;--ink2:#3E5A4D;
+  --tx:#F6F1E4;--tx2:#CFE2D6;--mut:#9CC2AE;
+  --gold:#F0C04A;--wood:#6E3519;--wood2:#8A4622;--go:#1FAF5A;--go2:#178C48;--red:#E0574C;
+  --r:16px;color-scheme:dark
+}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--tx);font:400 17px/1.5 Barlow,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:var(--felt) radial-gradient(ellipse 90% 60% at 50% 0%,#11704A 0%,rgba(12,90,56,0) 70%) no-repeat;color:var(--tx);font:400 16px/1.45 Rubik,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
 a{color:inherit}
-img,svg{max-width:100%}
-.wrap{max-width:1180px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
-.dsp{font-family:"Barlow Condensed",Barlow,system-ui,sans-serif;font-weight:800;letter-spacing:-.005em;line-height:1;text-wrap:balance}
-h2.dsp{font-size:clamp(34px,5vw,46px);margin:0}
-.lead{color:var(--tx2);margin:8px 0 0;max-width:62ch}
-section{padding-block:64px;border-top:1px solid var(--line);scroll-margin-top:66px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:12px;font:700 17px Barlow,system-ui,sans-serif;text-decoration:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.btn.pri{background:var(--az);color:var(--az2)}
-.btn.pri:hover{background:#6DB4FF}
-.btn.sec{border:2px solid var(--line2);color:var(--tx);background:none;padding:10px 20px}
-.btn.sec:hover{border-color:#4A6B5D}
-.btn:focus-visible,a:focus-visible{outline:3px solid var(--ou);outline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+img{max-width:100%}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.num{font-variant-numeric:tabular-nums}
 
 /* topo */
-header{position:sticky;top:0;z-index:20;background:rgba(14,26,22,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
-.top{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
-.logo b{font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;font-weight:800;font-size:26px}
-.nav{display:flex;gap:26px;font-weight:600}
-.nav a{text-decoration:none;color:var(--tx2)}
+header{position:sticky;top:0;z-index:40;padding-top:env(safe-area-inset-top,0px);background:rgba(10,76,47,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:16px;min-height:72px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;flex:none}
+.logo .b8{width:36px;height:36px;flex:none}
+.logo span{font-family:Yellowtail,cursive;font-size:34px;line-height:1;color:var(--cream);transform:translateY(2px)}
+.nav{display:flex;gap:6px;margin:0 auto}
+.nav a{display:flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;text-decoration:none;font-weight:600;color:var(--tx2)}
+.nav a svg{width:20px;height:20px}
+.nav a[aria-current]{background:rgba(255,255,255,.1);color:var(--tx)}
 .nav a:hover{color:var(--tx)}
-.acts{display:flex;gap:6px;align-items:center}
-.acts .ent{text-decoration:none;font-weight:600;padding:10px 12px}
-.acts .btn{min-height:42px;padding:9px 16px;font-size:16px}
+.acts{display:flex;align-items:center;gap:8px;margin-left:auto}
+.pill-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line2);background:rgba(0,0,0,.12);font-weight:700;text-decoration:none}
+.pill-btn.cream{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.pill-btn.cream:hover{background:#fff7e4}
+.wallet{display:flex;align-items:center;gap:10px;padding:5px 5px 5px 12px;border-radius:999px;border:1px solid var(--line2);background:rgba(0,0,0,.18)}
+.wallet .coin{width:26px;height:26px;flex:none}
+.wallet b{font-weight:800;font-size:18px}
+.wallet button{border:0;border-radius:999px;background:var(--cream);color:var(--ink);font-weight:700;padding:8px 14px}
+.avatar{width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:rgba(0,0,0,.18);font-weight:800;font-size:17px;text-transform:uppercase;display:grid;place-items:center}
+.menu{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:calc(100% + 8px);min-width:240px;background:#0B3F28;border:1px solid var(--line2);border-radius:14px;padding:8px;box-shadow:0 20px 40px rgba(0,0,0,.4);display:flex;flex-direction:column}
+.menu .who{padding:10px 12px 12px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.menu .who b{display:block;font-size:17px}
+.menu .who small{color:var(--mut)}
+.menu a,.menu button{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:10px;border:0;background:none;text-decoration:none;text-align:left;font-weight:500}
+.menu a:hover,.menu button:hover{background:rgba(255,255,255,.07)}
+.menu .sair{color:#FFB3AB}
 
-/* hero */
-.hero{border-top:0;padding-block:64px 72px}
-.hgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:center}
-.hero h1{font-size:clamp(46px,7.4vw,78px);margin:0}
-.hero .lead{font-size:20px;margin-top:20px}
-.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.live{display:inline-flex;align-items:center;gap:8px;margin-top:22px;color:var(--tx2);font-size:15px}
-.live i{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(79,194,122,.6);animation:pulse 2s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(79,194,122,0)}100%{box-shadow:0 0 0 0 rgba(79,194,122,0)}}
-@media (prefers-reduced-motion:reduce){.live i{animation:none}html{scroll-behavior:auto}}
-.mesaart{position:relative}
-.mesaart svg{display:block;width:100%;height:auto;filter:drop-shadow(0 24px 40px rgba(0,0,0,.45))}
-.pote{position:absolute;right:-4px;bottom:-24px;background:var(--card);border:1px solid var(--line2);border-radius:14px;padding:12px 16px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
-.pote small{display:block;font-size:13px;color:var(--mut)}
-.pote b{font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;font-weight:800;font-size:32px;color:var(--ou);line-height:1.05}
+/* faixa de cima: online e filtros */
+.strip{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:22px 6px;flex-wrap:wrap}
+.online{display:inline-flex;align-items:center;gap:10px;padding:6px 16px 6px 6px;border-radius:999px;border:1px solid var(--line2);background:rgba(0,0,0,.14)}
+.online .ic{position:relative;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center}
+.online .ic::after{content:"";position:absolute;right:1px;bottom:1px;width:10px;height:10px;border-radius:50%;background:#3BE27E;border:2px solid var(--felt)}
+.online b{font-weight:800;font-size:17px}
+.online span{color:var(--tx2);font-size:15px}
+.filtros{display:flex;gap:6px;padding-block:14px 18px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.filtros::-webkit-scrollbar{display:none}
+.filtros button{flex:none;display:flex;align-items:center;gap:8px;border:0;border-radius:12px;background:none;padding:10px 14px;font-weight:600;color:var(--tx2)}
+.filtros button[aria-pressed="true"]{background:var(--cream);color:var(--ink)}
+.filtros button .d{width:18px;height:18px}
 
-/* mesas */
-.mh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
-.mesas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.mesa{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;transition:border-color .15s,transform .15s}
-.mesa:hover{border-color:#3F6555;transform:translateY(-2px)}
-.mesa .felt{position:relative;height:92px;background:radial-gradient(ellipse 80% 90% at 50% 40%,#23855F,#0F4A34);border-bottom:6px solid #4A2A14}
-.mesa .felt::before{content:"";position:absolute;inset:10px;border:1px solid rgba(255,255,255,.08);border-radius:6px}
-.mesa .felt .nm{position:absolute;left:16px;bottom:12px;right:16px;font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;font-weight:800;font-size:26px;line-height:1;text-shadow:0 2px 8px rgba(0,0,0,.4)}
-.mesa .felt .tag{position:absolute;top:12px;right:12px;background:rgba(6,18,13,.55);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700}
-.mesa.free .felt{background:radial-gradient(ellipse 80% 90% at 50% 40%,#3B6B4A,#1E3A28)}
-.mesa.alta .felt{background:radial-gradient(ellipse 80% 90% at 50% 40%,#1F5E8A,#0E2C44)}
-.mesa.alta .felt .tag{background:var(--ou);color:#1B1405}
-.mesa .bd{padding:16px;display:flex;flex-direction:column;gap:12px;flex:1}
-.vals{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.vals div{display:flex;flex-direction:column}
-.vals small{font-size:13px;color:var(--mut)}
-.vals b{font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;font-weight:800;font-size:30px;line-height:1.05}
-.vals .pr b{color:var(--ou)}
-.st{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:14px;color:var(--mut);min-height:21px}
-.st .w{color:var(--ok);font-weight:700}
-.st .w::before{content:"● "}
-.mesa .sent{margin-top:auto;background:var(--az);color:var(--az2);border-radius:10px;text-align:center;font-weight:700;padding:11px}
-.mesa:hover .sent{background:#6DB4FF}
-.nota{margin:18px 0 0;font-size:15px;color:var(--mut)}
+/* fileiras de mesas */
+.fila{padding-block:26px 30px;border-bottom:1px solid var(--line)}
+.fh{display:flex;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.fh h2{margin:0;font-size:28px;font-weight:900;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+.fh h2 svg{width:30px;height:30px;flex:none}
+.fh .sub{flex-basis:100%;margin:-8px 0 0;color:var(--mut);font-size:15px}
+.modo{display:flex;gap:6px}
+.modo button{display:flex;align-items:center;gap:6px;border:1px solid var(--line2);border-radius:999px;background:rgba(0,0,0,.15);padding:6px 14px;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.modo button[aria-pressed="true"]{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.modo button svg{width:15px;height:15px}
+.setas{margin-left:auto;display:flex;gap:8px}
+.setas button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line2);background:rgba(0,0,0,.15);display:grid;place-items:center;font-size:22px;line-height:1}
+.setas button:disabled{opacity:.35;cursor:default}
+.trilho{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(16px,calc((100vw - 1240px)/2 + 16px));padding:6px max(16px,calc((100vw - 1240px)/2 + 16px)) 18px;margin-inline:calc(-1 * max(16px,calc((100vw - 1240px)/2 + 16px)));scrollbar-width:none}
+.trilho::-webkit-scrollbar{display:none}
 
-/* passos e cartões */
-.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:8px}
-.card .n{font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;font-weight:800;font-size:40px;line-height:1;color:var(--az)}
-.card h3{margin:0;font-size:21px}
-.card p{margin:0;color:var(--tx2)}
-.limpo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:start}
-.lista{display:flex;flex-direction:column;gap:12px}
-.lista div{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.lista svg{flex:none;margin-top:3px;color:var(--ok)}
-.lista b{display:block;font-size:18px}
-.lista span{color:var(--tx2)}
-
-/* arena */
-.arena{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}
-.arena .card{padding:26px}
-.arena .k{font-size:14px;font-weight:700;color:var(--ou)}
-.arena h3{font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;font-weight:800;font-size:32px;line-height:1.05}
+/* o ingresso (comanda) */
+.tk{--bg:var(--cream);--fg:var(--ink);--sub:var(--ink2);--hole:var(--felt);position:relative;flex:none;width:186px;scroll-snap-align:start;border:0;padding:20px 12px 16px;background:var(--bg);color:var(--fg);text-align:center;border-radius:4px;
+  -webkit-mask:radial-gradient(circle 11px at 0 58%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 58%,#0000 98%,#000) right/51% 100% no-repeat;
+  mask:radial-gradient(circle 11px at 0 58%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 58%,#0000 98%,#000) right/51% 100% no-repeat;
+  transition:transform .15s}
+.tk::before,.tk::after{content:"";position:absolute;left:0;right:0;height:7px;background:radial-gradient(circle 4px at 4px 0,var(--hole) 98%,transparent) 0 0/10px 7px repeat-x}
+.tk::before{top:0}
+.tk::after{bottom:0;transform:scaleY(-1)}
+.tk:hover{transform:translateY(-3px) rotate(-.6deg)}
+.tk:active{transform:translateY(0) scale(.98)}
+.tk .val{display:flex;align-items:flex-start;justify-content:center;gap:3px;line-height:1}
+.tk .val small{font-size:14px;font-weight:700;margin-top:30px}
+.tk .val b{font-size:58px;font-weight:900;letter-spacing:-.04em}
+.tk .val i{font-style:normal;font-size:24px;font-weight:900;margin-top:28px}
+.tk .lab{display:block;font-size:11px;font-weight:700;letter-spacing:.22em;color:var(--sub);margin-top:2px}
+.tk .corte{display:flex;align-items:center;gap:6px;margin:12px -4px 10px;font-size:13px;color:var(--sub)}
+.tk .corte::before,.tk .corte::after{content:"";flex:1;border-top:2px dashed currentColor;opacity:.35}
+.tk .corte b{color:var(--fg);font-weight:700}
+.tk .leva{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color:#2A1E04;border-radius:999px;padding:5px 12px;font-weight:800;font-size:14px;margin-bottom:8px}
+.tk .leva svg{width:15px;height:15px}
+.tk .gente{display:inline-flex;align-items:center;gap:6px;background:var(--fg);color:var(--bg);border-radius:999px;padding:5px 12px;font-weight:800;font-size:14px}
+.tk .gente svg{width:14px;height:14px}
+.tk .vagas{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:10px;font-size:12px;font-weight:700;color:var(--sub)}
+.tk .vagas i{width:7px;height:7px;border-radius:50%;border:1.5px solid currentColor}
+.tk .vagas span{margin-left:4px}
+.tk.top{--bg:var(--wood);--fg:var(--cream);--sub:#E9C9A6}
+.tk.top .leva{background:var(--cream)}
+.tk.pts{--bg:#DCEBDF;--fg:#103425;--sub:#46695A}
+.tk.pts .val b{font-size:52px}
+.tk.pts .nome{display:block;font-weight:800;font-size:15px;margin-bottom:6px;color:var(--fg)}
+.tk.pts.free .val b{font-size:40px;margin-top:8px}
 
 /* ranking */
-.rk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
-.tab{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px 18px}
-.tab table{width:100%;border-collapse:collapse}
-.tab th{font-size:13px;font-weight:600;color:var(--mut);text-align:left;padding:10px 0}
-.tab th:last-child,.tab td:last-child{text-align:right}
-.tab td{padding:12px 0;border-top:1px solid var(--line);font-weight:600}
-.tab td .p{display:inline-block;width:28px;color:var(--mut)}
-.tab tr:nth-child(2) td .p{color:var(--ou)}
-.tab .vz{color:var(--mut);font-weight:500;text-align:left!important}
+.rank{padding-block:40px 48px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:start}
+.rank .k{font-size:12px;font-weight:700;letter-spacing:.2em;color:var(--mut)}
+.rank h2{margin:8px 0 12px;font-size:clamp(40px,6vw,64px);font-weight:900;line-height:.95;letter-spacing:-.02em;color:var(--cream);text-wrap:balance}
+.rank p{margin:0;color:var(--tx2);max-width:44ch}
+.relogio{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--felt3);border:1px solid var(--line2);border-radius:var(--r);padding:14px 18px;margin-bottom:14px}
+.relogio small{display:block;color:var(--mut);font-size:13px}
+.relogio .cx{display:flex;gap:6px;align-items:flex-start}
+.relogio .cx div{display:flex;flex-direction:column;align-items:center;gap:3px}
+.relogio .cx b{background:var(--cream);color:var(--ink);border-radius:6px;font-weight:900;font-size:22px;padding:4px 7px;min-width:40px;text-align:center}
+.relogio .cx span{font-size:10px;letter-spacing:.14em;color:var(--mut)}
+.lousa{background:var(--felt3);border:1px solid var(--line2);border-radius:var(--r);overflow:hidden}
+.lousa .l{display:flex;align-items:center;gap:14px;padding:14px 18px;border-top:1px solid var(--line)}
+.lousa .l:first-child{border-top:0;background:rgba(240,192,74,.1)}
+.lousa .p{width:28px;font-weight:900;color:var(--mut)}
+.lousa .l:first-child .p{color:var(--gold)}
+.lousa .n{font-weight:700;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lousa .m{font-weight:800}
+.lousa .vz{padding:18px;color:var(--tx2)}
 
-/* perguntas */
-.faq{max-width:780px}
-.faq details{border-bottom:1px solid var(--line)}
-.faq summary{list-style:none;cursor:pointer;padding:18px 36px 18px 0;font-weight:700;font-size:19px;position:relative}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";position:absolute;right:4px;top:12px;font-size:28px;color:var(--mut);font-weight:400}
-.faq details[open] summary::after{content:"–"}
-.faq p{margin:0 0 18px;color:var(--tx2);max-width:68ch}
+/* rodapé */
+footer{border-top:1px solid var(--line);padding-block:40px max(28px,env(safe-area-inset-bottom,0px));background:rgba(0,0,0,.12)}
+.fg{display:grid;grid-template-columns:1.3fr repeat(3,1fr) 1.2fr;gap:28px}
+footer h4{margin:0 0 12px;font-size:16px;display:flex;align-items:center;gap:8px}
+footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+footer ul a,footer ul button{color:var(--tx2);text-decoration:none;border:0;background:none;padding:0;text-align:left;font-size:15px}
+footer ul a:hover,footer ul button:hover{color:var(--tx)}
+.lojas{display:flex;flex-direction:column;gap:10px}
+.loja{display:flex;align-items:center;gap:12px;border:1px solid var(--line2);border-radius:12px;padding:10px 14px;color:var(--tx2)}
+.loja small{display:block;font-size:11px;color:var(--mut)}
+.loja b{font-size:16px;color:var(--tx)}
+.breve{font-size:11px;font-weight:700;letter-spacing:.1em;border:1px solid var(--line2);border-radius:6px;padding:2px 7px;color:var(--mut)}
+.base{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:32px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--tx2)}
+.base .mais18{display:flex;align-items:center;gap:10px;font-weight:600}
+.base .mais18 i{width:38px;height:38px;border-radius:50%;background:var(--gold);color:#2A1E04;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:13px;border:3px dotted #2A1E04;flex:none}
 
-/* app e rodapé */
-.app{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
-.app .bts{display:flex;gap:10px;flex-wrap:wrap}
-footer{border-top:1px solid var(--line);padding-block:36px max(36px,env(safe-area-inset-bottom,0px));color:var(--mut);font-size:15px}
-.fgrid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:28px}
-footer h4{margin:0 0 10px;color:var(--tx);font-size:15px}
-footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
-footer a{color:var(--tx2);text-decoration:none}
-footer a:hover{color:var(--tx)}
-.copy{margin-top:28px;padding-top:18px;border-top:1px solid var(--line);font-size:14px}
+/* janelas */
+.ov{position:fixed;inset:0;z-index:80;background:rgba(3,20,12,.72);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));overflow-y:auto}
+.mod{position:relative;width:min(980px,100%);display:grid;grid-template-columns:1fr 1fr;border-radius:22px;overflow:hidden;background:var(--cream);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.5);animation:sobe .22s ease-out;color-scheme:light}
+@keyframes sobe{from{opacity:0;transform:translateY(14px) scale(.985)}}
+@media (prefers-reduced-motion:reduce){.mod{animation:none}.tk{transition:none}}
+.mod .lado{position:relative;background:var(--felt) radial-gradient(ellipse 80% 70% at 50% 30%,#17804F,rgba(0,0,0,0) 70%);color:var(--tx);padding:34px 34px 0;display:flex;flex-direction:column;min-height:540px;overflow:hidden}
+.mod .lado .ey{font-size:12px;font-weight:700;letter-spacing:.2em;color:var(--mut)}
+.mod .lado h3{margin:14px 0 10px;font-size:clamp(40px,5vw,58px);font-weight:900;line-height:.92;letter-spacing:-.02em;color:var(--cream)}
+.mod .lado p{margin:0;color:var(--tx2);max-width:30ch}
+.mod .lado img{display:block;width:auto;height:auto;max-height:min(420px,52vh);max-width:62%;margin:auto auto -8px;filter:drop-shadow(0 18px 24px rgba(0,0,0,.45))}
+.mod .form{padding:30px 34px 26px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.mod .x{position:absolute;top:14px;right:14px;z-index:2;width:42px;height:42px;border-radius:12px;border:1px solid rgba(18,51,38,.15);background:rgba(255,255,255,.55);color:var(--ink);display:grid;place-items:center}
+.passo{display:flex;flex-direction:column;gap:8px;padding-right:48px}
+.passo small{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--go2)}
+.passo .bar{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.passo .bar i{height:5px;border-radius:3px;background:rgba(18,51,38,.15)}
+.passo .bar i.on{background:var(--go)}
+.mod h4{margin:0;font-size:32px;font-weight:900;letter-spacing:-.01em;line-height:1.05;padding-right:48px}
+.mod .lead{margin:-6px 0 0;color:var(--ink2)}
+.mod .escolhida{background:#fff;border:1px solid rgba(18,51,38,.14);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--ink2)}
+.mod .escolhida b{color:var(--ink)}
+.campo{display:flex;flex-direction:column;gap:6px}
+.campo label{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.campo input{width:100%;min-height:50px;border-radius:12px;border:2px solid rgba(18,51,38,.16);background:#FFFDF7;color:var(--ink);font:500 17px Rubik,system-ui,sans-serif;padding:0 14px;outline:none}
+.campo input::placeholder{color:#8F9F96}
+.campo input:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(18,51,38,.12)}
+.campo input[aria-invalid="true"]{border-color:var(--red)}
+.campo .dica{font-size:13px;color:var(--ink2)}
+.dois{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pw{position:relative}
+.pw input{padding-right:54px}
+.eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:10px;background:none;color:var(--ink2);display:grid;place-items:center}
+.eye svg{width:22px;height:22px}
+.eye .off{display:none}
+.eye[aria-pressed="true"] .on{display:none}
+.eye[aria-pressed="true"] .off{display:block}
+.forca{display:grid;grid-template-columns:repeat(4,1fr) auto;gap:5px;align-items:center}
+.forca i{height:5px;border-radius:3px;background:rgba(18,51,38,.14)}
+.forca span{font-size:12px;font-weight:700;color:var(--ink2);min-width:72px;text-align:right}
+.forca[data-n="1"] i:nth-child(-n+1){background:var(--red)}
+.forca[data-n="2"] i:nth-child(-n+2){background:#D99A1E}
+.forca[data-n="3"] i:nth-child(-n+3){background:#4BAE6B}
+.forca[data-n="4"] i:nth-child(-n+4){background:var(--go)}
+.regras{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:3px 10px;font-size:13px;color:var(--ink2)}
+.regras li{display:flex;align-items:center;gap:6px}
+.regras li::before{content:"";width:13px;height:13px;flex:none;border-radius:50%;border:1.5px solid #9FB1A7}
+.regras li.ok{color:var(--ink)}
+.regras li.ok::before{border-color:var(--go);background:var(--go) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3.5 7.2l2.2 2.2 4.8-4.8' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
+.caps{font-size:12px;font-weight:700;color:#A8641A}
+.aceite{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink2)}
+.aceite input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--go2)}
+.aceite a{color:var(--ink);font-weight:600}
+.go{min-height:54px;border:0;border-radius:14px;background:var(--go);color:#fff;font-weight:800;font-size:17px;box-shadow:0 6px 0 var(--go2)}
+.go:active{transform:translateY(3px);box-shadow:0 3px 0 var(--go2)}
+.go:disabled{opacity:.6;cursor:wait}
+.msg{min-height:20px;margin:-4px 0;font-size:14px;font-weight:600}
+.msg.err{color:#B3261E}
+.msg.ok{color:var(--go2)}
+.troca{text-align:center;color:var(--ink2);font-size:15px;margin:0}
+.troca button,.lnk{border:0;background:none;padding:0;color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.lnk{align-self:flex-end;font-size:14px;margin-top:-6px}
+.seguro{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:var(--ink2);margin:0}
+.seguro svg{width:14px;height:14px}
 
-/* barra de baixo no celular */
-.fix{display:none}
-@media (max-width:900px){
+/* janela pequena (depósito, arena) */
+.mod.peq{grid-template-columns:1fr;width:min(460px,100%)}
+.mod.peq .form{padding:28px}
+.valores{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.valores button{min-height:48px;border-radius:12px;border:2px solid rgba(18,51,38,.16);background:#FFFDF7;font-weight:800;color:var(--ink)}
+.valores button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--cream)}
+.aviso{background:#FFF6DA;border:1px solid #E8CF84;border-radius:12px;padding:12px 14px;font-size:14px;color:#5A4410}
+.lista-p{margin:0;padding-left:18px;color:var(--ink2);font-size:15px;display:flex;flex-direction:column;gap:6px}
+
+@media (max-width:980px){
   .nav{display:none}
-  .hgrid,.limpo,.rk{grid-template-columns:minmax(0,1fr);gap:36px}
-  .mesas{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .tres,.arena{grid-template-columns:minmax(0,1fr)}
-  .fgrid{grid-template-columns:1fr 1fr}
-  .fgrid>div:first-child{grid-column:1/-1}
+  .fg{grid-template-columns:1fr 1fr}
+  .fg>div:first-child,.fg>div:last-child{grid-column:1/-1}
+  .rank{grid-template-columns:minmax(0,1fr);gap:24px}
+}
+@media (max-width:760px){
+  .mod{grid-template-columns:1fr;border-radius:20px}
+  .mod .lado{min-height:0;padding:22px 66px 0 20px;flex-direction:row;align-items:flex-end;gap:8px}
+  .mod .lado .tx{flex:1;padding-bottom:18px;min-width:0}
+  .mod .lado h3{font-size:34px;margin:8px 0 6px}
+  .mod .lado p{font-size:14px}
+  .mod .lado img{width:auto;height:150px;max-height:none;max-width:none;margin:0 -4px -4px 0;flex:none}
+  .mod .form{padding:22px 20px 22px}
+  .mod h4{font-size:27px}
+  .ov{place-items:start center}
 }
 @media (max-width:560px){
-  section{padding-block:48px}
-  .hero{padding-block:36px 56px}
-  .hero .lead{font-size:18px}
-  .hero .cta .btn{flex:1}
-  .mesas{grid-template-columns:minmax(0,1fr);gap:12px}
-  .mesa{flex-direction:row}
-  .mesa .felt{height:auto;width:118px;flex:none;border-bottom:0;border-right:6px solid #4A2A14}
-  .mesa .felt .nm{font-size:21px;left:12px;right:10px}
-  .mesa .felt .tag{left:12px;right:auto;top:10px}
-  .mesa .bd{padding:12px 14px;gap:8px}
-  .vals b{font-size:24px}
-  .mesa .sent{padding:9px}
-  .acts .ent{display:none}
-  .logo b{font-size:23px}
-  .pote{right:8px;bottom:-20px}
-  .pote b{font-size:26px}
-  .fix{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;gap:10px;padding:10px max(14px,env(safe-area-inset-right,0px)) max(10px,env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));background:rgba(11,21,18,.96);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .2s}
-  .fix.on{transform:none}
-  .fix .btn{flex:1;min-height:46px}
-  body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+  .top{min-height:62px;gap:8px}
+  .logo .b8{width:30px;height:30px}
+  .logo span{font-size:27px}
+  .pill-btn{min-height:40px;padding:0 14px;font-size:15px}
+  .acts .entrar{padding:0 12px}
+  .wallet{padding:4px 4px 4px 8px;gap:6px}
+  .wallet .coin{width:22px;height:22px}
+  .wallet b{font-size:15px}
+  .wallet button{padding:7px 10px;font-size:14px}
+  .avatar{width:40px;height:40px}
+  .fh h2{font-size:23px}
+  .fh h2 svg{width:26px;height:26px}
+  .setas{display:none}
+  .trilho{gap:12px}
+  .tk{width:150px;padding:18px 10px 14px}
+  .tk .val b{font-size:46px}
+  .tk .val i{font-size:20px;margin-top:22px}
+  .tk .val small{margin-top:23px;font-size:12px}
+  .tk .corte{font-size:12px;margin:10px -2px 8px}
+  .tk .leva,.tk .gente{font-size:13px;padding:4px 10px}
+  .tk.pts .val b{font-size:42px}
+  .tk.pts.free .val b{font-size:32px}
+  .dois{grid-template-columns:1fr}
+  .regras{grid-template-columns:1fr}
+  .valores{grid-template-columns:repeat(2,1fr)}
 }
+@media (max-width:400px){ .logo span{font-size:23px} .logo .b8{display:none} }
 </style>
 </head>
 <body>
 
 <header>
   <div class="wrap top">
-    <a class="logo" href="./" aria-label="Sinuca de Bar, início">
-      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#0B0B0B"/><circle cx="17" cy="17" r="7.5" fill="#fff"/><text x="17" y="21.3" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="12" fill="#111">8</text></svg>
-      <b>Sinuca de Bar</b>
+    <a class="logo" href="./" aria-label="Sinuca de Bar, salão">
+      <svg class="b8" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="#0B0B0B"/><circle cx="13" cy="12" r="4" fill="#fff" opacity=".18"/><circle cx="18" cy="18" r="8" fill="#F3E8CF"/><text x="18" y="22.6" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="900" font-size="12.5" fill="#111">8</text></svg>
+      <span>Sinuca de Bar</span>
     </a>
     <nav class="nav" aria-label="Principal">
-      <a href="#mesas">Mesas</a>
-      <a href="#como">Como funciona</a>
-      <a href="#arena">Arena</a>
-      <a href="#ranking">Ranking</a>
+      <a href="#salao" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="8" cy="12" r="1.6" fill="currentColor"/><circle cx="15" cy="11" r="1.6" fill="currentColor"/><circle cx="17" cy="14" r="1.6" fill="currentColor"/></svg>Jogar</a>
+      <a href="#" data-arena><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20 18 6M15 4h5v5M20 20 6 6M4 9V4h5"/></svg>Arena</a>
+      <a href="#ranking"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V12M10 20V6M16 20v-5M22 20H2"/></svg>Ranking</a>
     </nav>
-    <div class="acts">
-      <a class="ent" href="jogar.html?conta=entrar">Entrar</a>
-      <a class="btn pri" href="jogar.html?conta=nova">Criar conta</a>
+    <div class="acts" id="actsOut">
+      <button class="pill-btn entrar" type="button" data-auth="in">Entrar</button>
+      <button class="pill-btn cream" type="button" data-auth="up">Registrar</button>
+    </div>
+    <div class="acts" id="actsIn" hidden>
+      <div class="wallet"><svg class="coin" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="#1FAF5A"/><circle cx="13" cy="13" r="8.5" fill="none" stroke="#F3E8CF" stroke-width="1.5" stroke-dasharray="2.2 2"/><text x="13" y="17.2" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="900" font-size="11" fill="#F3E8CF">$</text></svg><b class="num" id="saldo">R$ 0,00</b><button type="button" data-dep>Depósito</button></div>
+      <button class="avatar" type="button" id="avBtn" aria-haspopup="menu" aria-expanded="false" aria-label="Sua conta">?</button>
     </div>
   </div>
+  <div class="wrap" style="position:relative"><div class="menu" id="menu" role="menu" hidden>
+    <div class="who"><b id="mNick">…</b><small id="mMail"></small></div>
+    <a role="menuitem" href="jogar.html">Mesas de pontos e treino</a>
+    <button role="menuitem" type="button" data-dep>Carteira</button>
+    <a role="menuitem" href="jogar.html">Perfil</a>
+    <button role="menuitem" type="button" class="sair" id="sair">Sair</button>
+  </div></div>
 </header>
 
-<main>
-  <section class="hero">
-    <div class="wrap hgrid">
-      <div>
-        <h1 class="dsp">Sinuca online contra gente de verdade.</h1>
-        <p class="lead">Escolha a mesa pela ficha, mate a 8 antes do outro e leve o pote. Não tem sorteio nem carta: quem joga melhor ganha.</p>
-        <div class="cta">
-          <a class="btn pri" href="#mesas">Ver mesas abertas</a>
-          <a class="btn sec" href="jogar.html?conta=nova">Criar conta grátis</a>
+<main id="salao">
+  <div class="wrap">
+    <div class="strip">
+      <div class="online" id="online"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#CFE2D6" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.4-.2 4.2 1.4 4.6 4.3"/></svg></span><b class="num" id="nOn">·</b><span>jogadores online</span></div>
+    </div>
+    <div class="filtros" role="group" aria-label="Filtrar mesas">
+      <button type="button" data-f="todos" aria-pressed="true"><svg class="d" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Todos</button>
+      <button type="button" data-f="bola8" aria-pressed="false"><svg class="d" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><circle cx="12" cy="12" r="4.6" fill="#0C5A38"/></svg>Bola 8</button>
+      <button type="button" data-f="pontos" aria-pressed="false"><svg class="d" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5" stroke-dasharray="2 2"/></svg>Mesas de pontos</button>
+    </div>
+  </div>
+
+  <section class="fila" data-sec="bola8" aria-labelledby="t8">
+    <div class="wrap">
+      <div class="fh">
+        <h2 id="t8"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#0B0B0B"/><circle cx="11" cy="10" r="3.4" fill="#fff" opacity=".2"/><circle cx="15" cy="15" r="6.4" fill="#F3E8CF"/><text x="15" y="18.6" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="900" font-size="10" fill="#111">8</text></svg>Bola 8</h2>
+        <div class="modo" role="group" aria-label="Modo de jogo">
+          <button type="button" data-modo="solo" aria-pressed="true">Solo</button>
+          <button type="button" data-modo="arena" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 20 18 6M15 4h5v5M20 20 6 6M4 9V4h5"/></svg>Arena</button>
         </div>
-        <div class="live" id="liveHero" hidden><i></i><span></span></div>
+        <div class="setas"><button type="button" data-seta="-1" aria-label="Mesas anteriores">‹</button><button type="button" data-seta="1" aria-label="Mais mesas">›</button></div>
+        <p class="sub" id="sub8">1 contra 1. Os dois pagam a entrada, quem mata a 8 leva o pote.</p>
       </div>
-      <div class="mesaart" aria-hidden="true">
-        <svg viewBox="0 0 560 330">
-          <defs><radialGradient id="lz" cx="50%" cy="45%" r="65%"><stop offset="0" stop-color="#2A8A65" stop-opacity=".55"/><stop offset="1" stop-color="#0B3F2C" stop-opacity=".6"/></radialGradient></defs>
-          <rect width="560" height="330" rx="26" fill="#5A3318"/>
-          <rect x="10" y="10" width="540" height="310" rx="20" fill="#3F2210"/>
-          <rect x="30" y="30" width="500" height="270" rx="8" fill="#17694C"/>
-          <rect x="30" y="30" width="500" height="270" rx="8" fill="url(#lz)"/>
-          <g fill="#0B0B0B"><circle cx="32" cy="32" r="15"/><circle cx="280" cy="26" r="14"/><circle cx="528" cy="32" r="15"/><circle cx="32" cy="298" r="15"/><circle cx="280" cy="304" r="14"/><circle cx="528" cy="298" r="15"/></g>
-          <line x1="155" y1="30" x2="155" y2="300" stroke="#fff" stroke-opacity=".14" stroke-width="1.5"/>
-          <line x1="140" y1="170" x2="372" y2="160" stroke="#fff" stroke-opacity=".75" stroke-width="2" stroke-dasharray="6 6"/>
-          <circle cx="384" cy="160" r="11" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2"/>
-          <line x1="40" y1="174" x2="126" y2="170" stroke="#D9B27C" stroke-width="7" stroke-linecap="round"/>
-          <line x1="40" y1="174" x2="70" y2="172.6" stroke="#2B160A" stroke-width="7" stroke-linecap="round"/>
-          <circle cx="140" cy="170" r="11" fill="#F7F4EA"/>
-          <circle cx="396" cy="162" r="11" fill="#111"/><circle cx="396" cy="162" r="5" fill="#fff"/>
-          <circle cx="416" cy="150" r="11" fill="#E8B12C"/><circle cx="416" cy="174" r="11" fill="#1E4FB8"/>
-          <circle cx="436" cy="138" r="11" fill="#C8202F"/><circle cx="436" cy="162" r="11" fill="#6A2FA0"/><circle cx="436" cy="186" r="11" fill="#E8762C"/>
-          <circle cx="456" cy="126" r="11" fill="#1F7A3A"/><circle cx="456" cy="150" r="11" fill="#7A1E22"/><circle cx="456" cy="174" r="11" fill="#E8B12C"/><circle cx="456" cy="198" r="11" fill="#1E4FB8"/>
-        </svg>
-        <div class="pote"><small>Bar da Esquina · você venceu</small><b>+45 pontos</b></div>
-      </div>
+      <div class="trilho" id="tr8"></div>
     </div>
   </section>
 
-  <section id="mesas">
+  <section class="fila" data-sec="pontos" aria-labelledby="tp">
     <div class="wrap">
-      <div class="mh">
-        <div>
-          <h2 class="dsp">Mesas abertas</h2>
-          <p class="lead">Os dois põem a ficha, quem mata a 8 leva o pote. Toque numa mesa pra sentar.</p>
-        </div>
+      <div class="fh">
+        <h2 id="tp"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#E9C14E"/><circle cx="15" cy="15" r="8.6" fill="none" stroke="#7A5A10" stroke-width="1.6" stroke-dasharray="2.4 2.2"/></svg>Mesas de pontos</h2>
+        <div class="setas"><button type="button" data-seta="-1" aria-label="Mesas anteriores">‹</button><button type="button" data-seta="1" aria-label="Mais mesas">›</button></div>
+        <p class="sub">Grátis, valendo pontos do jogo. Pra pegar a mão antes de jogar valendo.</p>
       </div>
-      <div class="mesas" id="mesasLista">
-        <a class="mesa free" href="jogar.html?conta=nova&amp;mesa=calcada" data-bar="calcada">
-          <div class="felt"><span class="tag">Grátis</span><span class="nm">Mesa da Calçada</span></div>
-          <div class="bd"><div class="vals"><div><small>Ficha</small><b>0</b></div><div class="pr"><small>Prêmio</small><b>5</b></div></div><div class="st"></div><span class="sent">Sentar</span></div>
-        </a>
-        <a class="mesa" href="jogar.html?conta=nova&amp;mesa=boteco" data-bar="boteco">
-          <div class="felt"><span class="tag">Ficha 10</span><span class="nm">Boteco do Seu Zé</span></div>
-          <div class="bd"><div class="vals"><div><small>Ficha</small><b>10</b></div><div class="pr"><small>Prêmio</small><b>18</b></div></div><div class="st"></div><span class="sent">Sentar</span></div>
-        </a>
-        <a class="mesa" href="jogar.html?conta=nova&amp;mesa=esquina" data-bar="esquina">
-          <div class="felt"><span class="tag">Ficha 25</span><span class="nm">Bar da Esquina</span></div>
-          <div class="bd"><div class="vals"><div><small>Ficha</small><b>25</b></div><div class="pr"><small>Prêmio</small><b>45</b></div></div><div class="st"></div><span class="sent">Sentar</span></div>
-        </a>
-        <a class="mesa alta" href="jogar.html?conta=nova&amp;mesa=centro" data-bar="centro">
-          <div class="felt"><span class="tag">Mesa alta</span><span class="nm">Bar do Centro</span></div>
-          <div class="bd"><div class="vals"><div><small>Ficha</small><b>50</b></div><div class="pr"><small>Prêmio</small><b>90</b></div></div><div class="st"></div><span class="sent">Sentar</span></div>
-        </a>
-      </div>
-      <p class="nota">A ficha é em pontos do jogo e não vira dinheiro. Conta nova começa na Mesa da Calçada, ganha pontos ganhando partidas e sobe de mesa.</p>
+      <div class="trilho" id="trP"></div>
     </div>
   </section>
 
-  <section id="como">
-    <div class="wrap">
-      <h2 class="dsp">Da conta à última bola em três passos</h2>
-      <div class="tres">
-        <div class="card"><span class="n">1</span><h3>Crie sua conta</h3><p>E-mail, apelido e uma senha forte. Leva menos de um minuto.</p></div>
-        <div class="card"><span class="n">2</span><h3>Escolha a mesa</h3><p>Cada mesa tem uma ficha. O pote aparece antes de sentar e o jogo te põe contra alguém esperando.</p></div>
-        <div class="card"><span class="n">3</span><h3>Mate a 8 e leve o pote</h3><p>Bola 8 do jeito do bar. Ganhou, os pontos entram na hora e você sobe no ranking.</p></div>
-      </div>
+  <section id="ranking" class="wrap rank" aria-labelledby="tr">
+    <div>
+      <span class="k">RANKING DA SEMANA</span>
+      <h2 id="tr">Quem manda no salão</h2>
+      <p>Cada vitória sobe sua moral e cada derrota desce. O ranking zera toda segunda, e o campeão da semana usa o Taco da Coroa até alguém tomar.</p>
     </div>
-  </section>
-
-  <section id="limpo">
-    <div class="wrap limpo">
-      <div>
-        <h2 class="dsp">Jogo limpo, sem sorteio</h2>
-        <p class="lead">Sinuca é habilidade: ângulo, força e efeito. O resultado depende só das duas pessoas na mesa.</p>
-      </div>
-      <div class="lista">
-        <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><p style="margin:0"><b>Fiscal de tacada</b><span>O aparelho do adversário confere cada tacada. Resultado que não bate é investigado.</span></p></div>
-        <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><p style="margin:0"><b>Relógio na mesa</b><span>45 segundos por vez. Quem some da partida perde o pote.</span></p></div>
-        <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><p style="margin:0"><b>Uma pessoa, uma conta</b><span>Contas do mesmo aparelho ou da mesma rede não se enfrentam em mesa com ficha.</span></p></div>
-        <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><p style="margin:0"><b>Sua senha protegida</b><span>Senha com no mínimo 8 caracteres, guardada embaralhada. Nem a gente consegue ver.</span></p></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="arena">
-    <div class="wrap">
-      <h2 class="dsp">Arena</h2>
-      <p class="lead">Todo dia tem motivo pra voltar pra mesa.</p>
-      <div class="arena">
-        <div class="card"><span class="k">Sábado, das 21h às 23h</span><h3>Copa de Sábado</h3><p>Duas horas de mesa cheia. Quem ganhar mais partidas leva 300 pontos e o Taco da Copa. Segundo e terceiro também levam.</p></div>
-        <div class="card"><span class="k">Todo dia, das 21h às 22h</span><h3>Hora da Sinuca</h3><p>Uma hora de giz em dobro em toda partida. É quando o salão mais enche.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="ranking">
-    <div class="wrap rk">
-      <div>
-        <h2 class="dsp">Moral no bar</h2>
-        <p class="lead">Cada vitória sobe sua moral e cada derrota desce. O ranking zera toda segunda, e o campeão da semana usa o Taco da Coroa até alguém tomar.</p>
-      </div>
-      <div class="tab">
-        <table>
-          <thead><tr><th>Jogador da semana</th><th>Moral</th></tr></thead>
-          <tbody id="rkBody"><tr><td class="vz" colspan="2">Carregando o ranking…</td></tr></tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <section id="perguntas">
-    <div class="wrap">
-      <h2 class="dsp" style="margin-bottom:12px">Perguntas de quem vai sentar</h2>
-      <div class="faq">
-        <details><summary>É de graça?</summary><p>É. Criar conta e jogar não custa nada. As mesas valem pontos do jogo, que não viram dinheiro.</p></details>
-        <details><summary>Isso é aposta?</summary><p>Não. Não tem cassino, sorteio nem dinheiro em jogo. Você disputa uma partida de sinuca contra outra pessoa e quem joga melhor leva os pontos.</p></details>
-        <details><summary>Como consigo pontos pra mesa mais alta?</summary><p>Ganhando partidas, pegando o prêmio do dia, completando missões e chamando amigos. Se ficar sem ficha, o Seu Zé libera um fiado por dia.</p></details>
-        <details><summary>Minha conta é segura?</summary><p>A senha precisa de no mínimo 8 caracteres, com letra e número, e fica guardada embaralhada: ninguém da equipe consegue ver. Dá pra trocar a senha quando quiser, e o link pra isso só chega no seu e-mail.</p></details>
-        <details><summary>E se a internet cair no meio da partida?</summary><p>Você tem alguns segundos pra voltar. Se não voltar, a partida conta como derrota.</p></details>
-        <details><summary>Posso treinar antes?</summary><p>Pode. Depois de entrar, tem o treino com o Seu Zé em três níveis, que não conta no ranking.</p></details>
-        <details><summary>Joga no celular?</summary><p>Joga, e foi feito pensando no celular. Dá pra instalar como aplicativo direto pelo navegador e jogar em tela cheia.</p></details>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap app">
-      <div>
-        <h2 class="dsp">Baixe o app</h2>
-        <p class="lead">Enquanto as lojas não chegam, instale pelo navegador e jogue em tela cheia.</p>
-      </div>
-      <div class="bts"><span class="btn sec" aria-disabled="true">App Store · em breve</span><span class="btn sec" aria-disabled="true">Google Play · em breve</span></div>
+    <div>
+      <div class="relogio"><div><b>Encerra em</b><small>Segunda · 00:00</small></div><div class="cx num" id="cx"></div></div>
+      <div class="lousa" id="lousa"><div class="vz">Carregando a lousa…</div></div>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <div class="fgrid">
+    <div class="fg">
       <div>
-        <a class="logo" href="./"><svg width="28" height="28" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#0B0B0B"/><circle cx="17" cy="17" r="7.5" fill="#fff"/><text x="17" y="21.3" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="12" fill="#111">8</text></svg><b style="font-size:22px">Sinuca de Bar</b></a>
-        <p style="margin:10px 0 0;max-width:40ch">Sinuca online de bola 8, com o Seu Zé no balcão. Pontos do jogo não viram dinheiro.</p>
+        <a class="logo" href="./"><svg class="b8" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="#0B0B0B"/><circle cx="18" cy="18" r="8" fill="#F3E8CF"/><text x="18" y="22.6" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="900" font-size="12.5" fill="#111">8</text></svg><span>Sinuca de Bar</span></a>
+        <p style="margin:12px 0 0;color:var(--tx2);max-width:30ch">Sinuca de verdade, com o Seu Zé no balcão.</p>
       </div>
-      <div><h4>No salão</h4><ul><li><a href="#mesas">Mesas abertas</a></li><li><a href="#arena">Arena</a></li><li><a href="#ranking">Ranking</a></li></ul></div>
-      <div><h4>Sua conta</h4><ul><li><a href="jogar.html?conta=entrar">Entrar</a></li><li><a href="jogar.html?conta=nova">Criar conta</a></li></ul></div>
-      <div><h4>Legal</h4><ul><li><a href="privacidade.html#termos">Termos de uso</a></li><li><a href="privacidade.html#privacidade">Política de privacidade</a></li><li><a href="mailto:sinucadebar.seuze@gmail.com">sinucadebar.seuze@gmail.com</a></li></ul></div>
+      <div><h4>No salão</h4><ul><li><a href="#salao">Mesas abertas</a></li><li><a href="jogar.html">Regras da Bola 8</a></li><li><button type="button" data-arena>Arena</button></li><li><a href="#ranking">Ranking</a></li></ul></div>
+      <div><h4>Sua conta</h4><ul><li><button type="button" data-dep>Carteira</button></li><li><a href="jogar.html">Partidas</a></li><li><a href="jogar.html">Perfil</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="privacidade.html#termos">Termos de uso</a></li><li><a href="privacidade.html#privacidade">Política de privacidade</a></li></ul></div>
+      <div><h4>Baixe o app <span class="breve">EM BREVE</span></h4><div class="lojas">
+        <div class="loja"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg><div><small>Baixar na</small><b>App Store</b></div></div>
+        <div class="loja"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.3c-.3.3-.4.7-.4 1.2v17c0 .5.1.9.4 1.2l9.5-9.7-9.5-9.7zm10.6 10.8 2.6 2.6-11.3 6.4c-.3.2-.6.2-.9.2l9.6-9.2zm0-2.2L4.6 1.7c.3 0 .6 0 .9.2l11.3 6.4-2.6 2.6zm3.6 4.3-2.9-2.9 2.9-2.9 3.3 1.9c.9.5.9 1.4 0 1.9l-3.3 2z"/></svg><div><small>Disponível no</small><b>Google Play</b></div></div>
+      </div></div>
     </div>
-    <p class="copy">© 2026 Sinuca de Bar</p>
+    <div class="base"><span class="mais18"><i>18+</i>Proibido para menores de 18 anos. Jogue com responsabilidade.</span><span>© 2026 Sinuca de Bar</span></div>
   </div>
 </footer>
 
-<div class="fix" id="fix"><a class="btn sec" href="jogar.html?conta=entrar">Entrar</a><a class="btn pri" href="jogar.html?conta=nova">Criar conta</a></div>
+<!-- entrar / criar conta -->
+<div class="ov" id="ovAuth" hidden>
+  <div class="mod" role="dialog" aria-modal="true" aria-labelledby="aTit">
+    <button class="x" type="button" data-fecha aria-label="Fechar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="lado">
+      <div class="tx">
+        <span class="ey">DINHEIRO REAL · 18+</span>
+        <h3 id="aBig">Bora uma partida?</h3>
+        <p id="aBigP">Sinuca bola 8 contra gente de verdade, valendo dinheiro.</p>
+      </div>
+      <img src="seu-ze.webp" alt="" width="424" height="900">
+    </div>
+    <form class="form" id="fAuth" novalidate>
+      <div class="passo" id="aPasso"><small id="aPassoTx">1 DE 2</small><div class="bar"><i class="on"></i><i id="aPasso2"></i></div></div>
+      <h4 id="aTit">Crie sua conta</h4>
+      <p class="lead" id="aLead">Leva um minuto. Depois é só o CPF e o celular.</p>
+      <div class="escolhida" id="aEsc" hidden></div>
 
+      <div id="vUp">
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="campo"><label for="uNick">Apelido na mesa</label><input id="uNick" autocomplete="nickname" maxlength="16" placeholder="Como vão te chamar no salão?"><span class="dica">De 3 a 16 letras ou números. Aparece pros outros jogadores.</span></div>
+          <div class="campo"><label for="uMail">E-mail</label><input id="uMail" type="email" inputmode="email" autocomplete="email" placeholder="voce@email.com"></div>
+          <div class="campo"><label for="uPass">Senha</label><div class="pw"><input id="uPass" type="password" autocomplete="new-password" maxlength="72" placeholder="Crie uma senha" autocapitalize="off" spellcheck="false" aria-describedby="uRegras"><button class="eye" type="button" data-eye="uPass" aria-label="Mostrar senha" aria-pressed="false"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.2M6.6 6.6C3.9 8.4 2 12 2 12s3.6 7 10 7c1.9 0 3.6-.6 5-1.5M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></div>
+            <div class="forca" id="uForca" data-n="0"><i></i><i></i><i></i><i></i><span id="uForcaTx"></span></div>
+            <ul class="regras" id="uRegras"><li data-r="len">Pelo menos 8 caracteres</li><li data-r="let">Uma letra</li><li data-r="num">Um número</li><li data-r="nao">Diferente do e-mail e do apelido</li></ul>
+            <span class="caps" data-caps hidden>Caps Lock ligado</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="vDados" hidden>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="campo"><label for="dCpf">CPF</label><input id="dCpf" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00" maxlength="14"><span class="dica">Uma conta por CPF. É nele que o Pix vai entrar e sair.</span></div>
+          <div class="dois">
+            <div class="campo"><label for="dNasc">Nascimento</label><input id="dNasc" inputmode="numeric" autocomplete="bday" placeholder="dd/mm/aaaa" maxlength="10"></div>
+            <div class="campo"><label for="dCel">Celular</label><input id="dCel" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(11) 90000-0000" maxlength="15"></div>
+          </div>
+          <label class="aceite"><input type="checkbox" id="dOk"><span>Tenho 18 anos ou mais e aceito os <a href="privacidade.html#termos" target="_blank" rel="noopener">Termos de uso</a> e a <a href="privacidade.html#privacidade" target="_blank" rel="noopener">Política de privacidade</a>.</span></label>
+        </div>
+      </div>
+
+      <div id="vIn" hidden>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="campo"><label for="iMail">E-mail</label><input id="iMail" type="email" inputmode="email" autocomplete="username" placeholder="voce@email.com"></div>
+          <div class="campo"><label for="iPass">Senha</label><div class="pw"><input id="iPass" type="password" autocomplete="current-password" maxlength="72" placeholder="Sua senha" autocapitalize="off" spellcheck="false"><button class="eye" type="button" data-eye="iPass" aria-label="Mostrar senha" aria-pressed="false"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.2M6.6 6.6C3.9 8.4 2 12 2 12s3.6 7 10 7c1.9 0 3.6-.6 5-1.5M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></div><span class="caps" data-caps hidden>Caps Lock ligado</span></div>
+          <button class="lnk" type="button" id="esqueci">Esqueci minha senha</button>
+        </div>
+      </div>
+
+      <div id="vReset" hidden>
+        <div class="campo"><label for="rMail">E-mail da conta</label><input id="rMail" type="email" inputmode="email" autocomplete="email" placeholder="voce@email.com"></div>
+      </div>
+
+      <p class="msg" id="aMsg" role="status" aria-live="polite"></p>
+      <button class="go" type="submit" id="aGo">Criar minha conta</button>
+      <p class="troca" id="aTroca"></p>
+      <p class="seguro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Conexão segura. Sua senha é guardada embaralhada.</p>
+    </form>
+  </div>
+</div>
+
+<!-- carteira / depósito -->
+<div class="ov" id="ovDep" hidden>
+  <div class="mod peq" role="dialog" aria-modal="true" aria-labelledby="dTit">
+    <button class="x" type="button" data-fecha aria-label="Fechar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="form">
+      <h4 id="dTit">Depositar com Pix</h4>
+      <p class="lead" id="dLead">O saldo cai na hora. Só aceitamos Pix de conta no seu CPF.</p>
+      <div class="campo"><label>Escolha o valor</label><div class="valores" id="valores"><button type="button" data-v="20" aria-pressed="false">R$ 20</button><button type="button" data-v="50" aria-pressed="true">R$ 50</button><button type="button" data-v="100" aria-pressed="false">R$ 100</button><button type="button" data-v="200" aria-pressed="false">R$ 200</button></div></div>
+      <div class="campo"><label for="dVal">Ou digite</label><input id="dVal" inputmode="decimal" value="50,00" autocomplete="off"></div>
+      <p class="msg" id="depMsg" role="status" aria-live="polite"></p>
+      <button class="go" type="button" id="depGo">Gerar Pix</button>
+      <p class="seguro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Sem cartão de crédito. Sem bônus de depósito.</p>
+    </div>
+  </div>
+</div>
+
+<!-- arena -->
+<div class="ov" id="ovArena" hidden>
+  <div class="mod peq" role="dialog" aria-modal="true" aria-labelledby="arTit">
+    <button class="x" type="button" data-fecha aria-label="Fechar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="form">
+      <h4 id="arTit">Arena</h4>
+      <p class="lead" id="arLead">Torneio de 8 jogadores, mata-mata.</p>
+      <ul class="lista-p"><li>Fecharam os 8 lugares, o torneio começa.</li><li>Três rodadas: quartas, semi e final.</li><li>Quem vence a final leva o prêmio da mesa.</li></ul>
+      <div class="aviso">A Arena ainda está sendo montada. Por enquanto, jogue no Solo.</div>
+      <button class="go" type="button" data-fecha>Voltar pro Solo</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
 (function(){
-  /* mesas e ranking ao vivo (só números e apelidos públicos) */
-  var URL_='https://glocaglnqshjrcndeaom.supabase.co/rest/v1/rpc/vitrine';
-  var KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imdsb2NhZ2xucXNoanJjbmRlYW9tIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIzNDY3NzMsImV4cCI6MjEwNzkyMjc3M30.9Lbp6MIKnsw20LYMPWrsll1aJT75xrO-Hr3Q-5A8aWU';
-  function esc(t){ return String(t).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
-  function pinta(d){
-    var b=d.bares||{}, esp=0, jog=0;
-    document.querySelectorAll('.mesa[data-bar]').forEach(function(m){
-      var x=b[m.dataset.bar]||{esperando:0,jogando:0}; esp+=x.esperando; jog+=x.jogando;
-      var h='';
-      if(x.esperando) h+='<span class="w">'+x.esperando+' esperando</span>';
-      if(x.jogando) h+='<span>'+x.jogando+(x.jogando===1?' partida rolando':' partidas rolando')+'</span>';
-      if(!h) h='<span>Mesa livre</span>';
-      m.querySelector('.st').innerHTML=h;
-    });
-    var lv=document.getElementById('liveHero'), t='';
-    if(esp||jog) t=(jog?jog+(jog===1?' partida rolando':' partidas rolando'):'')+(jog&&esp?' · ':'')+(esp?esp+(esp===1?' pessoa esperando adversário':' pessoas esperando adversário'):'');
-    else if(d.hoje) t=d.hoje+(d.hoje===1?' partida jogada hoje':' partidas jogadas hoje');
-    if(t){ lv.querySelector('span').textContent=t; lv.hidden=false; }
-    var rk=document.getElementById('rkBody'), top=d.top||[];
-    rk.innerHTML=top.length?top.map(function(r,i){ return '<tr><td><span class="p">'+(i+1)+'º</span>'+esc(r.apelido)+'</td><td>'+esc(r.moral)+'</td></tr>'; }).join(''):'<tr><td class="vz" colspan="2">A semana acabou de começar. O primeiro nome da lousa pode ser o seu.</td></tr>';
-  }
-  function busca(){
-    fetch(URL_,{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json'},body:'{}'})
-      .then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(pinta)
-      .catch(function(){ var rk=document.getElementById('rkBody'); if(rk&&/Carregando/.test(rk.textContent)) rk.innerHTML='<tr><td class="vz" colspan="2">Entre no jogo pra ver o ranking da semana.</td></tr>'; });
-  }
-  busca(); setInterval(function(){ if(!document.hidden) busca(); },20000);
+'use strict';
+/* ===================== ajustes da casa ===================== */
+const SUPABASE_URL='https://glocaglnqshjrcndeaom.supabase.co';
+const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imdsb2NhZ2xucXNoanJjbmRlYW9tIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIzNDY3NzMsImV4cCI6MjEwNzkyMjc3M30.9Lbp6MIKnsw20LYMPWrsll1aJT75xrO-Hr3Q-5A8aWU';
+const MESAS=[1,2,5,10,20,50,100];       // entrada em reais
+const TAXA=0.10;                         // a casa fica com 10% do pote
+const ARENA_LUGARES=8;
+const PIX_LIGADO=false;                  // vira true quando a carteira estiver no ar
+const PONTOS=[{id:'calcada',nome:'Mesa da Calçada',f:0},{id:'boteco',nome:'Boteco do Seu Zé',f:10},{id:'esquina',nome:'Bar da Esquina',f:25},{id:'centro',nome:'Bar do Centro',f:50}];
+/* =========================================================== */
 
-  /* barra fixa de entrar/criar no celular depois que o topo some */
-  var fix=document.getElementById('fix'), hero=document.querySelector('.hero');
-  if('IntersectionObserver' in window&&hero){ new IntersectionObserver(function(e){ fix.classList.toggle('on',!e[0].isIntersecting); }).observe(hero); }
-  if('serviceWorker' in navigator&&location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(function(){});
+const $=id=>document.getElementById(id);
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let sb=null, user=null, nick='', saldo=0, cad=null, modo='solo', pend=null, vit={bares:{}}, onlineN=0;
+
+/* ---------- ingressos ---------- */
+const ICON_GENTE='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.7-4.2 3.9-6.5 8-6.5s7.3 2.3 8 6.5z"/></svg>';
+const ICON_TACA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>';
+function valHtml(v){ const [r,c]=v.toFixed(2).split('.'); return `<span class="val num"><small>R$</small><b>${r}</b><i>,${c}</i></span>`; }
+function pintaMesas(){
+  $('tr8').innerHTML=MESAS.map((v,i)=>{
+    const taxa=v*TAXA, top=i===MESAS.length-1;
+    if(modo==='solo'){
+      const leva=2*v-2*taxa;
+      return `<button class="tk${top?' top':''}" type="button" data-mesa="${v}" aria-label="Mesa de ${brl(v)}, quem vence leva ${brl(leva)}">${valHtml(v)}<span class="lab">ENTRADA</span><span class="corte">Taxa <b>${brl(taxa)}</b></span><span class="leva">${ICON_TACA}Leva ${brl(leva)}</span><br><span class="gente">${ICON_GENTE}<span class="num">0</span></span></button>`;
+    }
+    const premio=ARENA_LUGARES*v*(1-TAXA);
+    return `<button class="tk${top?' top':''}" type="button" data-arena-mesa="${v}" aria-label="Arena de ${brl(v)}, prêmio ${brl(premio)}">${valHtml(v)}<span class="lab">ENTRADA</span><span class="corte">Taxa <b>${brl(taxa)}</b></span><span class="leva">${ICON_TACA}${brl(premio)}</span><br><span class="gente">${ICON_GENTE}<span class="num">0</span></span><span class="vagas">${'<i></i>'.repeat(ARENA_LUGARES)}<span>0/${ARENA_LUGARES}</span></span></button>`;
+  }).join('');
+  $('sub8').textContent=modo==='solo'?'1 contra 1. Os dois pagam a entrada, quem mata a 8 leva o pote.':'Torneio de 8 no mata-mata. Quem vence a final leva o prêmio.';
+  pintaPontos(); setas();
+}
+function pintaPontos(){
+  const b=vit.bares||{};
+  $('trP').innerHTML=PONTOS.map(p=>{ const x=b[p.id]||{esperando:0,jogando:0}, n=x.esperando+x.jogando*2;
+    return `<button class="tk pts${p.f?'':' free'}" type="button" data-pts="${p.id}" aria-label="${esc(p.nome)}"><span class="nome">${esc(p.nome)}</span><span class="val num">${p.f?`<b>${p.f}</b>`:'<b>Grátis</b>'}</span><span class="lab">${p.f?'PONTOS':'SEM FICHA'}</span><span class="corte">Leva <b>${p.f?(p.f*2-Math.floor(p.f*2/10))+' pts':'5 pts'}</b></span><span class="gente">${ICON_GENTE}<span class="num">${n}</span></span></button>`; }).join('');
+}
+
+/* setas e filtros */
+function setas(){ document.querySelectorAll('.fila').forEach(f=>{ const t=f.querySelector('.trilho'), bs=f.querySelectorAll('[data-seta]'); if(!t||!bs.length) return;
+  bs[0].disabled=t.scrollLeft<4; bs[1].disabled=t.scrollLeft+t.clientWidth>=t.scrollWidth-4; }); }
+document.querySelectorAll('.trilho').forEach(t=>t.addEventListener('scroll',()=>requestAnimationFrame(setas),{passive:true}));
+window.addEventListener('resize',setas);
+document.addEventListener('click',e=>{ const s=e.target.closest('[data-seta]'); if(!s) return; const t=s.closest('.fila').querySelector('.trilho'); t.scrollBy({left:Number(s.dataset.seta)*t.clientWidth*.8,behavior:'smooth'}); });
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{ document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  document.querySelectorAll('[data-sec]').forEach(s=>s.hidden=b.dataset.f!=='todos'&&s.dataset.sec!==b.dataset.f); setas(); });
+document.querySelectorAll('[data-modo]').forEach(b=>b.onclick=()=>{ modo=b.dataset.modo; document.querySelectorAll('[data-modo]').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); pintaMesas(); });
+
+/* ---------- janelas ---------- */
+let ultimoFoco=null;
+function abre(id){ ultimoFoco=document.activeElement; document.querySelectorAll('.ov').forEach(o=>o.hidden=o.id!==id); document.body.style.overflow='hidden';
+  setTimeout(()=>{ const vis=[...$(id).querySelectorAll('.form input:not([type=checkbox])')].find(i=>i.offsetParent); const alvo=vis||$(id).querySelector('.go'); if(alvo) alvo.focus({preventScroll:true}); },60); }
+function fecha(){ document.querySelectorAll('.ov').forEach(o=>o.hidden=true); document.body.style.overflow=''; if(ultimoFoco&&ultimoFoco.focus) ultimoFoco.focus(); }
+document.querySelectorAll('.ov').forEach(o=>{ o.addEventListener('click',e=>{ if(e.target===o||e.target.closest('[data-fecha]')) fecha(); }); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ fecha(); $('menu').hidden=true; } });
+
+/* ---------- entrar / criar conta ---------- */
+let am='up';
+const T={
+  up:{big:'Bora uma partida?',p:'Sinuca bola 8 contra gente de verdade, valendo dinheiro.',tit:'Crie sua conta',lead:'Leva um minuto. Depois é só o CPF e o celular.',go:'Criar minha conta',troca:'Já tem conta? <button type="button" data-am="in">Entrar</button>',passo:1},
+  dados:{big:'Falta pouco.',p:'Esses dados garantem que só maior de idade joga valendo e que o dinheiro sai no nome certo.',tit:'Seus dados',lead:'Só pedimos uma vez. O CPF fica guardado com segurança e ninguém no salão vê.',go:'Concluir cadastro',troca:'',passo:2},
+  in:{big:'De volta pra mesa.',p:'Suas mesas, seu saldo e seu histórico te esperam.',tit:'Bem-vindo de volta',lead:'Entre pra sentar numa mesa.',go:'Entrar',troca:'Ainda não tem conta? <button type="button" data-am="up">Criar conta</button>',passo:0},
+  reset:{big:'Acontece.',p:'Até o Seu Zé esquece onde deixou o giz.',tit:'Trocar a senha',lead:'Mandamos um link pro seu e-mail pra você criar uma senha nova.',go:'Mandar link',troca:'Lembrou? <button type="button" data-am="in">Voltar pra entrar</button>',passo:0},
+};
+const say=(t,k='err')=>{ const m=$('aMsg'); m.textContent=t; m.className='msg '+(t?k:''); };
+function setAm(m){
+  am=m; const t=T[m]; say('');
+  $('aBig').textContent=t.big; $('aBigP').textContent=t.p; $('aTit').textContent=t.tit; $('aLead').textContent=t.lead; $('aGo').textContent=t.go; $('aTroca').innerHTML=t.troca; $('aTroca').hidden=!t.troca;
+  $('aPasso').hidden=!t.passo; $('aPassoTx').textContent=t.passo+' DE 2'; $('aPasso2').classList.toggle('on',t.passo===2);
+  $('vUp').hidden=m!=='up'; $('vDados').hidden=m!=='dados'; $('vIn').hidden=m!=='in'; $('vReset').hidden=m!=='reset';
+  document.querySelectorAll('[data-eye]').forEach(b=>mostra(b,false)); forca(); pintaEscolhida();
+}
+function pintaEscolhida(){ const e=$('aEsc');
+  if(pend&&pend.tipo==='mesa'){ e.innerHTML=`Mesa escolhida: <b>${brl(pend.v)}</b> de entrada. Quem vence leva <b>${brl(2*pend.v*(1-TAXA))}</b>.`; e.hidden=false; }
+  else if(pend&&pend.tipo==='pts'){ const p=PONTOS.find(x=>x.id===pend.id); e.innerHTML=`Mesa escolhida: <b>${esc(p.nome)}</b>, valendo pontos.`; e.hidden=false; }
+  else e.hidden=true; }
+function abreAuth(m){ setAm(m); abre('ovAuth'); }
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-am]'); if(b){ e.preventDefault(); setAm(b.dataset.am); const f=[...$('fAuth').querySelectorAll('input')].find(i=>i.offsetParent); if(f) f.focus(); } });
+document.querySelectorAll('[data-auth]').forEach(b=>b.onclick=()=>{ pend=null; abreAuth(b.dataset.auth); });
+$('esqueci').onclick=()=>{ setAm('reset'); $('rMail').value=$('iMail').value; $('rMail').focus(); };
+
+/* olhinho */
+function mostra(b,on){ const i=$(b.dataset.eye); i.type=on?'text':'password'; b.setAttribute('aria-pressed',String(on)); b.setAttribute('aria-label',on?'Esconder senha':'Mostrar senha'); }
+document.querySelectorAll('[data-eye]').forEach(b=>{ b.addEventListener('mousedown',e=>e.preventDefault()); b.onclick=()=>{ const i=$(b.dataset.eye), p=i.selectionStart; mostra(b,i.type==='password'); i.focus(); try{ i.setSelectionRange(p,p); }catch(_){} }; });
+document.querySelectorAll('.pw input').forEach(i=>{ const c=i.closest('.campo').querySelector('[data-caps]');
+  i.addEventListener('keyup',e=>{ try{ c.hidden=!e.getModifierState('CapsLock'); }catch(_){} }); i.addEventListener('blur',()=>c.hidden=true); });
+
+/* força da senha */
+const COMUNS=/^(12345678|123456789|1234567890|12341234|11111111|00000000|senha123|senha1234|password1|qwerty123|abc12345|a1234567|sinuca123|brasil123|mudar123|admin123)$/i;
+function regras(pw){ const mail=$('uMail').value.trim().toLowerCase(), local=mail.split('@')[0], ap=$('uNick').value.trim().toLowerCase(), low=pw.toLowerCase();
+  return {len:pw.length>=8,let:/\p{L}/u.test(pw),num:/\d/.test(pw),nao:pw.length>0&&!(local.length>=4&&low.includes(local))&&!(ap.length>=3&&low.includes(ap))&&!COMUNS.test(pw)}; }
+function forca(){ const pw=$('uPass').value, r=regras(pw); document.querySelectorAll('#uRegras li').forEach(li=>li.classList.toggle('ok',!!r[li.dataset.r]));
+  let n=0; if(pw){ n=1; if(r.len&&r.let&&r.num) n=2; if(n===2&&pw.length>=10&&/[^\p{L}\d]/u.test(pw)) n=3; if(n>=2&&pw.length>=12&&/[A-Z]/.test(pw)&&/[a-z]/.test(pw)) n=4; if(!r.nao) n=Math.min(n,1); }
+  $('uForca').dataset.n=n; $('uForcaTx').textContent=['','Fraca','Boa','Forte','Muito forte'][n]; return r.len&&r.let&&r.num&&r.nao; }
+['uPass','uMail','uNick'].forEach(id=>$(id).addEventListener('input',forca));
+
+/* máscaras */
+const so=d=>d.replace(/\D/g,'');
+$('dCpf').addEventListener('input',e=>{ const d=so(e.target.value).slice(0,11); e.target.value=d.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2'); e.target.removeAttribute('aria-invalid'); });
+$('dNasc').addEventListener('input',e=>{ const d=so(e.target.value).slice(0,8); e.target.value=d.replace(/(\d{2})(\d)/,'$1/$2').replace(/(\d{2})(\d)/,'$1/$2'); e.target.removeAttribute('aria-invalid'); });
+$('dCel').addEventListener('input',e=>{ const d=so(e.target.value).slice(0,11); e.target.value=d.length>2?`(${d.slice(0,2)}) ${d.length>7?d.slice(2,7)+'-'+d.slice(7):d.slice(2)}`:d; e.target.removeAttribute('aria-invalid'); });
+function cpfOk(c){ if(!/^\d{11}$/.test(c)||/^(\d)\1{10}$/.test(c)) return false; const d=[...c].map(Number);
+  const dv=n=>{ let s=0; for(let i=0;i<n;i++) s+=d[i]*(n+1-i); const r=s*10%11; return r===10?0:r; }; return dv(9)===d[9]&&dv(10)===d[10]; }
+function nascData(t){ const m=/^(\d{2})\/(\d{2})\/(\d{4})$/.exec(t); if(!m) return null; const d=new Date(+m[3],+m[2]-1,+m[1]); if(d.getDate()!==+m[1]||d.getMonth()!==+m[2]-1) return null; return d; }
+function idade(d){ const h=new Date(); let a=h.getFullYear()-d.getFullYear(); if(h.getMonth()<d.getMonth()||(h.getMonth()===d.getMonth()&&h.getDate()<d.getDate())) a--; return a; }
+const invalida=(id,t)=>{ $(id).setAttribute('aria-invalid','true'); $(id).focus(); say(t); };
+document.querySelectorAll('#fAuth input').forEach(i=>i.addEventListener('input',()=>i.removeAttribute('aria-invalid')));
+
+const ERR={'Invalid login credentials':'E-mail ou senha errados.','Email not confirmed':'Confirme seu e-mail antes de entrar. O link está na sua caixa de entrada.','User already registered':'Esse e-mail já tem conta. Use Entrar.','already been registered':'Esse e-mail já tem conta. Use Entrar.',
+  'Password should':'A senha precisa de pelo menos 8 caracteres, com letra e número.','weak':'Essa senha é fácil de adivinhar ou já vazou em outro site. Escolha outra.','pwned':'Essa senha já apareceu em vazamentos. Escolha outra.',
+  'CPF inválido':'Esse CPF não é válido. Confira os números.','CPF já cadastrado':'Esse CPF já tem conta no salão. Se for você, entre com a outra conta ou fale com o suporte.','menor de 18':'Só maiores de 18 anos podem jogar valendo.','celular inválido':'Digite um celular com DDD, começando com 9.','cadastro já feito':'Seus dados já estão cadastrados.'};
+const tr=e=>{ const m=(e&&e.message)||String(e); for(const k in ERR) if(m.includes(k)) return ERR[k]; if(/rate limit|security purposes/i.test(m)) return 'Muitas tentativas. Espere um minuto e tente de novo.'; if(/fetch|network/i.test(m)) return 'Sem conexão. Confira sua internet.'; return 'Não deu certo: '+m; };
+
+$('fAuth').addEventListener('submit',async ev=>{
+  ev.preventDefault(); if(!sb) return say('Sem conexão com o salão. Recarregue a página.');
+  const go=$('aGo'); say(''); go.disabled=true;
+  try{
+    if(am==='up'){
+      const ap=$('uNick').value.trim(), mail=$('uMail').value.trim(), pw=$('uPass').value;
+      if(!/^[\p{L}\p{N} _.-]{3,16}$/u.test(ap)){ go.disabled=false; return invalida('uNick','O apelido precisa de 3 a 16 letras ou números.'); }
+      if(!/^\S+@\S+\.\S+$/.test(mail)){ go.disabled=false; return invalida('uMail','Digite um e-mail válido.'); }
+      if(!forca()){ go.disabled=false; const r=regras(pw); return invalida('uPass',!r.len?'A senha precisa de pelo menos 8 caracteres.':!r.let||!r.num?'A senha precisa de pelo menos uma letra e um número.':'Essa senha é fácil de adivinhar. Não use o e-mail, o apelido ou sequências.'); }
+      const ok=await sb.rpc('apelido_permitido',{nome:ap}); if(!ok.error&&ok.data===false){ go.disabled=false; return invalida('uNick','Esse apelido não pode aqui no salão. Escolhe outro.'); }
+      const fr=await sb.rpc('apelido_livre',{nome:ap}); if(fr.error) throw fr.error; if(!fr.data){ go.disabled=false; return invalida('uNick','Esse apelido já tem dono. Tenta outro.'); }
+      const {data,error}=await sb.auth.signUp({email:mail,password:pw,options:{data:{apelido:ap},emailRedirectTo:location.origin+location.pathname}});
+      if(error) throw error;
+      $('uPass').value='';
+      if(data.session){ user=data.user; await entrou(); setAm('dados'); }
+      else { setAm('in'); $('iMail').value=mail; say('Conta criada! Mandamos um link pra '+mail+'. Confirme e entre aqui pra terminar o cadastro.','ok'); }
+    }else if(am==='in'){
+      const mail=$('iMail').value.trim(), pw=$('iPass').value;
+      if(!/^\S+@\S+\.\S+$/.test(mail)){ go.disabled=false; return invalida('iMail','Digite um e-mail válido.'); }
+      if(!pw){ go.disabled=false; return invalida('iPass','Digite sua senha.'); }
+      const {data,error}=await sb.auth.signInWithPassword({email:mail,password:pw}); if(error) throw error;
+      $('iPass').value=''; user=data.user; await entrou();
+      if(cad&&!cad.feito&&pend&&(pend.tipo==='mesa'||pend.tipo==='dep')) setAm('dados'); else { fecha(); seguePend(); }
+    }else if(am==='dados'){
+      const c=so($('dCpf').value), n=nascData($('dNasc').value), cel=so($('dCel').value);
+      if(!cpfOk(c)){ go.disabled=false; return invalida('dCpf','Esse CPF não é válido. Confira os números.'); }
+      if(!n||n.getFullYear()<1900){ go.disabled=false; return invalida('dNasc','Digite a data no formato dd/mm/aaaa.'); }
+      if(idade(n)<18){ go.disabled=false; return invalida('dNasc','Só maiores de 18 anos podem jogar valendo.'); }
+      if(!/^\d{2}9\d{8}$/.test(cel)){ go.disabled=false; return invalida('dCel','Digite um celular com DDD, começando com 9.'); }
+      if(!$('dOk').checked){ go.disabled=false; $('dOk').focus(); return say('Marque que tem 18 anos ou mais e aceita os termos.'); }
+      const iso=`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`;
+      const {error}=await sb.rpc('salvar_cadastro',{cpf:c,nascimento:iso,celular:cel}); if(error) throw error;
+      cad={feito:true}; $('dCpf').value=''; fecha(); seguePend();
+    }else if(am==='reset'){
+      const mail=$('rMail').value.trim(); if(!/^\S+@\S+\.\S+$/.test(mail)){ go.disabled=false; return invalida('rMail','Digite um e-mail válido.'); }
+      const {error}=await sb.auth.resetPasswordForEmail(mail,{redirectTo:new URL('jogar.html',location.href).href}); if(error) throw error;
+      say('Se esse e-mail tiver conta, o link já está a caminho.','ok');
+    }
+  }catch(e){ say(tr(e)); }
+  go.disabled=false;
+});
+
+/* ---------- depois de entrar ---------- */
+async function entrou(){
+  $('actsOut').hidden=true; $('actsIn').hidden=false;
+  try{ const {data}=await sb.from('perfis').select('apelido').eq('id',user.id).maybeSingle(); nick=(data&&data.apelido)||(user.user_metadata&&user.user_metadata.apelido)||''; }catch(e){}
+  $('avBtn').textContent=(nick||user.email||'?').trim().charAt(0)||'?'; $('mNick').textContent=nick||'Jogador'; $('mMail').textContent=user.email||'';
+  try{ const r=await sb.rpc('meu_cadastro'); cad=r.error?null:r.data; }catch(e){ cad=null; }
+  $('saldo').textContent=brl(saldo);
+  try{ const ap=localStorage.getItem('sinuca-ap'); if(ap) sb.rpc('minha_origem',{aparelho:ap}).then(()=>{},()=>{}); }catch(e){}
+}
+function seguePend(){ const p=pend; pend=null; if(!p) return;
+  if(p.tipo==='pts') location.href='jogar.html?mesa='+encodeURIComponent(p.id);
+  else if(p.tipo==='mesa') sentar(p.v);
+  else if(p.tipo==='dep') abreDep(); }
+function sentar(v){
+  if(cad&&!cad.feito){ pend={tipo:'mesa',v}; return abreAuth('dados'); }
+  if(saldo<v) return abreDep(v);
+}
+function abreDep(v){ const m=$('depMsg'); m.textContent=''; m.className='msg';
+  $('dLead').textContent=v?`Seu saldo não cobre a entrada de ${brl(v)}. Deposite com Pix e já senta.`:'O saldo cai na hora. Só aceitamos Pix de conta no seu CPF.';
+  if(v){ const sug=[20,50,100,200].find(x=>x>=v)||200; marcaValor(sug); }
+  abre('ovDep'); }
+function marcaValor(v){ document.querySelectorAll('#valores button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===v))); $('dVal').value=v.toFixed(2).replace('.',','); }
+document.querySelectorAll('#valores button').forEach(b=>b.onclick=()=>marcaValor(+b.dataset.v));
+$('dVal').addEventListener('input',()=>document.querySelectorAll('#valores button').forEach(b=>b.setAttribute('aria-pressed','false')));
+$('depGo').onclick=()=>{ const m=$('depMsg'), v=parseFloat($('dVal').value.replace(/\./g,'').replace(',','.'));
+  if(!(v>=10)){ m.className='msg err'; m.textContent='O depósito mínimo é R$ 10,00.'; return; }
+  if(!PIX_LIGADO){ m.className='msg err'; m.textContent='O Pix ainda não está ligado nesta versão do salão.'; return; } };
+document.addEventListener('click',e=>{ if(e.target.closest('[data-dep]')){ $('menu').hidden=true; if(!user){ pend={tipo:'dep'}; return abreAuth('up'); } if(cad&&!cad.feito){ pend={tipo:'dep'}; return abreAuth('dados'); } abreDep(); } });
+
+/* cliques nas mesas */
+$('tr8').addEventListener('click',e=>{ const t=e.target.closest('button'); if(!t) return;
+  if(t.dataset.arenaMesa){ const v=+t.dataset.arenaMesa; $('arLead').textContent=`Torneio de 8 jogadores no mata-mata. Entrada de ${brl(v)}, prêmio de ${brl(ARENA_LUGARES*v*(1-TAXA))}.`; return abre('ovArena'); }
+  const v=+t.dataset.mesa; if(!user){ pend={tipo:'mesa',v}; return abreAuth('up'); } sentar(v); });
+$('trP').addEventListener('click',e=>{ const t=e.target.closest('button'); if(!t) return; if(!user){ pend={tipo:'pts',id:t.dataset.pts}; return abreAuth('up'); } location.href='jogar.html?mesa='+encodeURIComponent(t.dataset.pts); });
+document.querySelectorAll('[data-arena]').forEach(a=>a.addEventListener('click',e=>{ e.preventDefault(); $('arLead').textContent='Torneio de 8 jogadores, mata-mata.'; abre('ovArena'); }));
+
+/* menu da conta */
+$('avBtn').onclick=e=>{ e.stopPropagation(); const m=$('menu'); m.hidden=!m.hidden; $('avBtn').setAttribute('aria-expanded',String(!m.hidden)); };
+document.addEventListener('click',e=>{ if(!e.target.closest('#menu')&&!e.target.closest('#avBtn')) $('menu').hidden=true; });
+$('sair').onclick=async()=>{ try{ await Promise.race([sb.auth.signOut({scope:'local'}),new Promise(r=>setTimeout(r,2000))]); }catch(e){}
+  try{ for(const k of Object.keys(localStorage)) if(/^sb-.*-auth-token/.test(k)||k==='sinuca-perfil') localStorage.removeItem(k); }catch(e){} location.replace('./'); };
+
+/* ---------- ranking e relógio ---------- */
+function proxSegunda(){ const sp=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Sao_Paulo'})), d=new Date(sp); d.setHours(0,0,0,0); d.setDate(d.getDate()+((8-d.getDay())%7||7)); return d-sp; }
+function relogio(){ const s=Math.max(0,Math.floor(proxSegunda()/1000)); const v=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60], l=['DIAS','HORAS','MIN','SEG'];
+  $('cx').innerHTML=v.map((n,i)=>`<div><b>${String(n).padStart(2,'0')}</b><span>${l[i]}</span></div>`).join(''); }
+relogio(); setInterval(relogio,1000);
+function pintaLousa(){ const t=vit.top||[], el=$('lousa');
+  el.innerHTML=t.length?t.map((r,i)=>`<div class="l"><span class="p">${String(i+1).padStart(2,'0')}</span><span class="n">${esc(r.apelido)}</span><span class="m num">${esc(r.moral)} de moral</span></div>`).join(''):'<div class="vz">A semana acabou de começar. O primeiro nome da lousa pode ser o seu.</div>'; }
+async function vitrine(){ try{ const r=await fetch(SUPABASE_URL+'/rest/v1/rpc/vitrine',{method:'POST',headers:{apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+SUPABASE_ANON_KEY,'Content-Type':'application/json'},body:'{}'}); if(!r.ok) throw 0; vit=await r.json(); pintaPontos(); pintaLousa(); }
+  catch(e){ if(/Carregando/.test($('lousa').textContent)) $('lousa').innerHTML='<div class="vz">Entre no salão pra ver a lousa da semana.</div>'; } }
+
+/* ---------- início ---------- */
+pintaMesas(); setAm('up'); vitrine(); setInterval(()=>{ if(!document.hidden) vitrine(); },20000);
+try{ const c=new URLSearchParams(location.search).get('c'); if(c&&/^[A-Za-z0-9]{6}$/.test(c)){ localStorage.setItem('sinuca-convite',c.toUpperCase()); history.replaceState(null,'',location.pathname); setTimeout(()=>abreAuth('up'),300); } }catch(e){}
+if(window.supabase){
+  sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+  sb.auth.getSession().then(async({data})=>{ if(data.session){ user=data.session.user; await entrou(); } });
+  /* quantas pessoas estão no salão agora (mesma sala do jogo) */
+  try{ const ch=sb.channel('lobby'); ch.on('presence',{event:'sync'},()=>{ onlineN=Object.keys(ch.presenceState()).length; $('nOn').textContent=onlineN.toLocaleString('pt-BR'); }).subscribe(st=>{ if(st==='SUBSCRIBED') $('nOn').textContent=onlineN.toLocaleString('pt-BR'); }); }catch(e){}
+}
+if('serviceWorker' in navigator&&location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
 </script>
 </body>
