@@ -666,6 +666,7 @@ async function entrou(){
   $('avBtn').textContent=(nick||user.email||'?').trim().charAt(0)||'?'; $('mNick').textContent=nick||'Jogador'; $('mMail').textContent=user.email||'';
   try{ const r=await sb.rpc('meu_cadastro'); cad=r.error?null:r.data; }catch(e){ cad=null; }
   $('saldo').textContent=brl(saldo);
+  try{ const v=localStorage.getItem('sinuca-volta-jogo'); if(v){ localStorage.removeItem('sinuca-volta-jogo'); location.href='jogar.html'+v; return; } }catch(e){}
   try{ const ap=localStorage.getItem('sinuca-ap'); if(ap) sb.rpc('minha_origem',{aparelho:ap}).then(()=>{},()=>{}); }catch(e){}
 }
 function seguePend(){ const p=pend; pend=null; if(!p) return;
@@ -719,6 +720,7 @@ try{ const q=new URLSearchParams(location.search), ct=q.get('conta'); if(ct==='n
 try{ const c=new URLSearchParams(location.search).get('c'); if(c&&/^[A-Za-z0-9]{6}$/.test(c)){ localStorage.setItem('sinuca-convite',c.toUpperCase()); history.replaceState(null,'',location.pathname); setTimeout(()=>abreAuth('up'),300); } }catch(e){}
 if(window.supabase){
   sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,lock:(n,t,fn)=>fn()}});
+  sb.auth.onAuthStateChange(ev=>{ if(ev==='PASSWORD_RECOVERY'){ try{ localStorage.setItem('sinuca-recuperar',String(Date.now())); }catch(e){} location.replace('senha.html'); } });
   sb.auth.getSession().then(async({data})=>{ if(data.session){ user=data.session.user; await entrou();
     if(VEIO_CONFIRMAR&&cad&&!cad.feito){ abreAuth('dados'); say('E-mail confirmado. Agora é só completar seus dados.','ok'); } } });
   try{ const ch=sb.channel('lobby'); ch.on('presence',{event:'sync'},()=>{ onlineN=Object.keys(ch.presenceState()).length; pintaOn(); }).subscribe(st=>{ if(st==='SUBSCRIBED') pintaOn(); }); }catch(e){}

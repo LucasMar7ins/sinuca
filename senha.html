@@ -337,7 +337,8 @@ const $=id=>document.getElementById(id);
 /* o link é lido ANTES do sistema de login apagar ele do endereço */
 const H=location.hash||'', Q=location.search||'';
 const temErro=/error_description|error_code|error=/.test(H)||/[?&]error/.test(Q);
-const temLink=/access_token=|type=recovery/.test(H)||/[?&]code=/.test(Q);
+let recente=false; try{ recente=Date.now()-Number(localStorage.getItem('sinuca-recuperar')||0)<15*60*1000; }catch(e){}
+const temLink=/access_token=|type=recovery/.test(H)||/[?&]code=/.test(Q)||recente;
 let sb=null, email='';
 
 function tela(k,tit,lead){ $('sK').textContent=k; $('sTit').textContent=tit; $('sLead').textContent=lead; }
@@ -367,7 +368,7 @@ $('fNova').addEventListener('submit',async e=>{
   if(a!==b){ $('nPass2').setAttribute('aria-invalid','true'); $('nPass2').focus(); return diz('nMsg','As duas senhas estão diferentes.'); }
   $('nGo').disabled=true;
   try{ const {error}=await sb.auth.updateUser({password:a}); if(error) throw error;
-    $('nPass').value=''; $('nPass2').value='';
+    $('nPass').value=''; $('nPass2').value=''; try{ localStorage.removeItem('sinuca-recuperar'); }catch(e){}
     tela('Pronto','Senha trocada.','Sua senha nova já vale. Você continua conectado neste aparelho.'); mostra('vOk');
   }catch(err){ const m=tr(err); diz('nMsg',m); if(/venceu/.test(m)) pedir('O link venceu.','Por segurança, o link de troca de senha vale por pouco tempo e só uma vez. Peça outro.'); }
   $('nGo').disabled=false;
