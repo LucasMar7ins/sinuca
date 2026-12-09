@@ -769,6 +769,7 @@ async function entrou(){
   try{ const r=await sb.rpc('meu_cadastro'); cad=r.error?null:r.data; }catch(e){ cad=null; }
   await carregaCart();
   try{ const v=localStorage.getItem('sinuca-volta-jogo'); if(v){ localStorage.removeItem('sinuca-volta-jogo'); location.href='jogar.html'+v; return; } }catch(e){}
+  try{ sb.rpc('sou_admin').then(({data})=>{ if(data===true&&!$('mPainel')){ const a=document.createElement('a'); a.id='mPainel'; a.setAttribute('role','menuitem'); a.href='painel.html'; a.textContent='Painel do dono'; $('menu').querySelector('.who').after(a); } },()=>{}); }catch(e){}
   try{ const ap=localStorage.getItem('sinuca-ap'); if(ap) sb.rpc('minha_origem',{aparelho:ap}).then(()=>{},()=>{}); }catch(e){}
 }
 function seguePend(){ const p=pend; pend=null; if(!p) return;
