@@ -1342,7 +1342,7 @@ try{ const c=new URLSearchParams(location.search).get('c');
 try{ const q=new URLSearchParams(location.search), cta=q.get('conta'), ms=q.get('mesa');
   if(ms&&/^[a-z0-9]{2,16}$/.test(ms)) localStorage.setItem('sinuca-mesa-escolhida',JSON.stringify({bar:ms,t:Date.now()}));
   if(cta==='nova') setMode('up'); else if(cta==='entrar') setMode('in');
-  if(cta||ms){ q.delete('conta'); q.delete('mesa'); const qs=q.toString(); history.replaceState(null,'',location.pathname+(qs?'?'+qs:'')+location.hash); }
+  if(cta||ms||q.has('v')){ q.delete('conta'); q.delete('mesa'); q.delete('v'); const qs=q.toString(); history.replaceState(null,'',location.pathname+(qs?'?'+qs:'')+location.hash); }
   const em=JSON.parse(localStorage.getItem('sinuca-mesa-escolhida')||'null');
   const NOMES={calcada:['Mesa da Calçada',0],boteco:['Boteco do Seu Zé',10],esquina:['Bar da Esquina',25],centro:['Bar do Centro',50]};
   if(em&&NOMES[em.bar]&&Date.now()-em.t<864e5){ const [n,f]=NOMES[em.bar]; $('aMesa').innerHTML='Mesa escolhida: <b>'+n+'</b> · '+(f?'ficha '+f:'grátis')+'. Entre ou crie a conta e você já cai nela.'; $('aMesa').hidden=false; }

@@ -784,7 +784,7 @@ function sentar(v){
   if(l.pausa_ate&&new Date(l.pausa_ate)>new Date()) return avisaCart('Você está em pausa até '+quando(l.pausa_ate)+'. As mesas de pontos continuam abertas.');
   if(l.mesa_max&&v*100>l.mesa_max) return avisaCart(`Seu limite é mesa de até ${brl(l.mesa_max/100)}. Dá para mudar em Limites.`,'limites');
   if(saldo<v) return abreDep(v);
-  location.href='jogar.html?mesa=r'+v;
+  location.href='jogar.html?mesa=r'+v+'&v='+Date.now().toString(36);
 }
 
 /* ---------- carteira ---------- */
@@ -891,7 +891,7 @@ document.addEventListener('click',e=>{ if(e.target.closest('[data-dep]')){ $('me
 $('tr8').addEventListener('click',e=>{ const t=e.target.closest('button.mesa'); if(!t) return;
   if(t.dataset.arenaMesa){ const v=+t.dataset.arenaMesa; $('arLead').textContent=`Torneio de 8 jogadores no mata-mata. Entrada de ${brl(v)}, prêmio de ${brl(ARENA_LUGARES*v*(1-TAXA))}.`; return abre('ovArena'); }
   const v=+t.dataset.mesa; if(!user){ pend={tipo:'mesa',v}; return abreAuth('up'); } sentar(v); });
-$('trP').addEventListener('click',e=>{ const t=e.target.closest('button.mesa'); if(!t) return; if(!user){ pend={tipo:'pts',id:t.dataset.pts}; return abreAuth('up'); } location.href='jogar.html?mesa='+encodeURIComponent(t.dataset.pts); });
+$('trP').addEventListener('click',e=>{ const t=e.target.closest('button.mesa'); if(!t) return; if(!user){ pend={tipo:'pts',id:t.dataset.pts}; return abreAuth('up'); } location.href='jogar.html?mesa='+encodeURIComponent(t.dataset.pts)+'&v='+Date.now().toString(36); });
 document.querySelectorAll('[data-arena]').forEach(a=>a.addEventListener('click',e=>{ e.preventDefault(); $('arLead').textContent='Torneio de 8 jogadores, mata-mata.'; abre('ovArena'); }));
 
 /* menu da conta */
