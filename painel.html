@@ -2,6 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://glocaglnqshjrcndeaom.supabase.co wss://glocaglnqshjrcndeaom.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Painel · Sinuca de Bar</title>
 <meta name="theme-color" content="#0f0f0f">
@@ -73,6 +75,18 @@
   .pc .bt button{padding:7px 12px;font-size:13px}
   .okmsg{color:var(--ok);font-size:14px} .ermsg{color:#ff8f80;font-size:14px}
   @media (max-width:900px){ .pform{grid-template-columns:1fr 1fr} .plist{grid-template-columns:1fr} .pc .nums{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  .cx4{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+  .st-ok{color:var(--ok);font-weight:700} .st-bad{color:#ff8f80;font-weight:700}
+  .cxl{display:flex;flex-direction:column;gap:0}
+  .cxl .it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:10px 0;border-top:1px solid var(--line);align-items:center}
+  .cxl .it small{color:var(--dim);display:block}
+  .cxl .bt{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+  .cxl .bt input{background:#0f0f0f;border:1px solid #3a3a3a;color:var(--txt);border-radius:10px;padding:7px 9px;font:14px system-ui,sans-serif;width:150px}
+  .cxl .bt button{padding:7px 12px;font-size:13px}
+  .vz2{color:var(--mute);font-size:14px;padding:8px 0}
+  .scroll{overflow-x:auto}
+  pre.rp{white-space:pre-wrap;word-break:break-word;background:#0b0b0b;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:12px;max-height:320px;overflow:auto}
+  @media (max-width:900px){ .cx4{grid-template-columns:repeat(2,minmax(0,1fr))} .cxl .it{grid-template-columns:1fr} .cxl .bt{justify-content:flex-start} }
   #biz{margin-bottom:24px}
   .msg{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px;text-align:center;font-size:18px}
   @media (max-width:900px){ .grid{grid-template-columns:repeat(2,minmax(0,1fr))} .charts,.two{grid-template-columns:1fr} .funnel .row{grid-template-columns:130px 1fr 52px} }
@@ -82,11 +96,11 @@
 <main>
   <header><img src="icon-192.png" alt=""><h1>Painel do <span>dono do bar</span></h1>
     <div class="meta"><span id="upd">Carregando…</span><button type="button" id="refresh">Atualizar</button><a class="back" href="jogar.html">Voltar pro jogo</a></div></header>
-  <div id="biz" hidden><h2 style="margin-top:4px">Dinheiro</h2><div id="money" class="tile">Carregando…</div><h2>Patrocínios</h2><div id="patro">Carregando…</div></div>
+  <div id="biz" hidden><h2 style="margin-top:4px">Caixa e segurança</h2><div id="caixa">Carregando…</div><h2>Dinheiro</h2><div id="money" class="tile">Carregando…</div><h2>Patrocínios</h2><div id="patro">Carregando…</div></div>
   <div id="out"></div>
   <p class="note">Contas: só a conta do dono vê este painel. "Ativo" = entrou no jogo naquele dia (registro começou em 19/10/2026; antes disso conta o dia do cadastro e as partidas online). "Voltou no dia seguinte" = entre quem se cadastrou até ontem, quantos entraram de novo no dia seguinte ao cadastro.</p>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
 (()=>{
 const sb=window.supabase.createClient('https://glocaglnqshjrcndeaom.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imdsb2NhZ2xucXNoanJjbmRlYW9tIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIzNDY3NzMsImV4cCI6MjEwNzkyMjc3M30.9Lbp6MIKnsw20LYMPWrsll1aJT75xrO-Hr3Q-5A8aWU',{auth:{persistSession:true,autoRefreshToken:true,lock:(n,t,fn)=>fn()}});
@@ -157,11 +171,62 @@ function render(d){
   f.onsubmit=async e=>{ e.preventDefault(); const m=document.getElementById('trocaMsg'); m.textContent='Trocando…';
     const {data,error}=await sb.rpc('trocar_apelido',{atual:f.atual.value,novo:f.novo.value});
     if(error){ m.style.color='#ff8f80'; m.textContent=error.message; } else { await load(); const m2=document.getElementById('trocaMsg'); m2.style.color='var(--ok)'; m2.textContent=`Pronto: agora é ${data}.`; } };
-  document.getElementById('biz').hidden=false; loadMoney(); if(!window.__pl){ window.__pl=1; loadPatro(); }
+  document.getElementById('biz').hidden=false; loadCaixa(); loadMoney(); if(!window.__pl){ window.__pl=1; loadPatro(); }
   upd.textContent='Atualizado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
 }
 
 const brl=v=>Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+/* ---------- caixa e segurança (sql/17 e sql/18) ---------- */
+const cent=v=>brl(Number(v||0)/100);
+const quando=t=>t?new Date(t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
+async function loadCaixa(forca){
+  const el=document.getElementById('caixa'); if(!el) return;
+  const a=document.activeElement; if(!forca&&a&&a.closest&&a.closest('#caixa')&&a.tagName==='INPUT') return;
+  const [cf,sq,rv,su]=await Promise.all(['admin_conferencia','admin_saques','admin_revisoes','admin_suspeitos'].map(f=>sb.rpc(f).then(r=>r,e=>({error:e}))));
+  if(cf.error){ el.innerHTML='<div class="tile">Rode o sql/17 (e o 18) no Supabase pra ver isto.</div>'; return; }
+  const c=cf.data, saques=sq.data||[], revs=rv.data||[], susp=su.error?null:(su.data||[]);
+  el.innerHTML=`<div class="cx4">
+      <div class="tile"><div class="lbl">Conferência</div><div class="big ${c.ok?'st-ok':'st-bad'}" style="font-size:26px">${c.ok?'Bate':'Não bate'}</div><div class="sub">${c.ok?'Todo centavo tem origem e destino.':`${c.grupos_desbalanceados} lançamentos tortos · ${c.mesas_com_dinheiro_preso} mesas com dinheiro preso${c.saque_nao_bate?' · saques não batem':''}`}</div></div>
+      <div class="tile"><div class="lbl">Saldo dos jogadores</div><div class="big" style="font-size:26px">${cent(c.jogadores)}</div></div>
+      <div class="tile"><div class="lbl">Nas mesas agora</div><div class="big" style="font-size:26px">${cent(c.em_mesa)}</div></div>
+      <div class="tile hero"><div class="lbl">Taxa da casa</div><div class="big" style="font-size:26px">${cent(c.casa)}</div></div>
+      <div class="tile"><div class="lbl">Saques pendentes</div><div class="big" style="font-size:26px">${cent(c.saques_pendentes)}</div><div class="sub">${saques.length} pedido${saques.length==1?'':'s'}</div></div>
+    </div>
+    <div class="two" style="margin-top:12px">
+      <div class="tile"><b>Saques esperando</b><div class="cxl" style="margin-top:8px">${saques.length?saques.map(x=>`<div class="it"><div><b>${esc(x.apelido)}</b> · ${cent(x.valor)}${x.teste?' <span class="sub">(teste)</span>':''}<small>CPF ${esc(x.cpf)} · ${quando(x.criado)}${x.revisao?' · <span class="st-bad">em revisão</span>':''}</small></div>
+          <div class="bt">${x.teste?`<button type="button" data-pagar="${x.id}">Marcar pago</button>`:''}<input placeholder="Motivo da recusa" data-mot="${x.id}"><button type="button" class="dang" data-recusar="${x.id}">Recusar</button></div></div>`).join(''):'<div class="vz2">Nenhum saque esperando.</div>'}</div><div id="sqMsg" class="sub"></div></div>
+      <div class="tile"><b>Revisões abertas</b><div class="sub" style="color:var(--dim);font-size:13px">Enquanto tiver revisão aberta, o jogador não saca.</div><div class="cxl" style="margin-top:8px">${revs.length?revs.map(x=>`<div class="it"><div><b>${esc(x.apelido)}</b><small>${esc(x.motivo)} · ${quando(x.criada)}${x.partida?` · <a href="#" data-replay="${x.partida}" style="color:var(--acc)">ver replay</a>`:''}</small></div>
+          <div class="bt"><input placeholder="Decisão" data-dec="${x.id}"><button type="button" data-fechar="${x.id}">Fechar</button></div></div>`).join(''):'<div class="vz2">Nenhuma revisão aberta.</div>'}</div></div>
+    </div>
+    <div class="tile" style="margin-top:12px"><b>Jogadores com padrão estranho</b> <span class="sub" style="color:var(--dim);font-size:13px">Últimos 14 dias, 30+ tacadas. Pontos sobem com acerto fora da curva, mira rápida demais sem ajuste e sinais de programa mexendo no jogo.</span>
+      ${susp===null?'<div class="vz2">Rode o sql/18 no Supabase pra ver isto.</div>':susp.length?`<div class="scroll"><table style="margin-top:8px"><tr><th>Apelido</th><th class="r">Pontos</th><th class="r">Tacadas</th><th class="r">Acerto</th><th class="r">Desvio</th><th class="r">Mira média</th><th class="r">Diretas</th><th class="r">Sinais</th><th></th></tr>
+        ${susp.map(x=>`<tr><td>${esc(x.apelido)}${x.jogou_dinheiro?' <span class="sub">R$</span>':''}</td><td class="r st-bad">${x.pontos}</td><td class="r">${fmt(x.n)}</td><td class="r">${Math.round(x.acerto*100)}%</td><td class="r">${x.desvio}</td><td class="r">${(x.mira_ms/1000).toFixed(1)} s</td><td class="r">${Math.round(x.diretas*100)}%</td><td class="r">${x.com_mexidas?x.com_mexidas+' mexidas':''} ${x.com_estranhos?x.com_estranhos+' sobreposições':''}</td><td class="r"><button type="button" class="dang" data-bloq="${esc(x.apelido)}">Segurar saques</button></td></tr>`).join('')}</table></div>`:'<div class="vz2">Ninguém fora do normal.</div>'}
+    </div>
+    <div class="two" style="margin-top:12px">
+      <div class="tile"><b>Crédito de teste</b><div class="sub" style="color:var(--dim);font-size:13px">Só funciona com o modo teste ligado. Serve pra testar as mesas a dinheiro sem Pix.</div>
+        <form class="troca" id="ctForm"><input name="ap" placeholder="Apelido" required><input name="v" type="number" step="0.01" min="0.01" max="1000" placeholder="Valor (R$)" required style="max-width:140px"><button type="submit">Creditar</button></form><div id="ctMsg" class="sub"></div></div>
+      <div class="tile"><b>Segurar saques de alguém</b><div class="sub" style="color:var(--dim);font-size:13px">Abre uma revisão: o jogador continua jogando, mas não saca até você fechar.</div>
+        <form class="troca" id="blForm"><input name="ap" placeholder="Apelido" required><input name="mot" placeholder="Motivo" required><button type="submit" class="dang">Segurar</button></form><div id="blMsg" class="sub"></div></div>
+    </div>
+    <div id="rpBox"></div>`;
+  const ok=(id,t,err)=>{ const m=document.getElementById(id); if(m){ m.className=err?'ermsg':'okmsg'; m.textContent=t; } };
+  el.querySelectorAll('[data-pagar]').forEach(b=>b.onclick=async()=>{ if(b.dataset.sure!=='1'){ b.dataset.sure='1'; b.textContent='Toque de novo'; return; }
+    const {error}=await sb.rpc('admin_decidir_saque',{id:+b.dataset.pagar,pagar:true,motivo:null}); if(error) return ok('sqMsg',error.message,1); loadCaixa(1); });
+  el.querySelectorAll('[data-recusar]').forEach(b=>b.onclick=async()=>{ const mot=el.querySelector(`[data-mot="${b.dataset.recusar}"]`).value.trim(); if(!mot) return ok('sqMsg','Escreva o motivo da recusa. O jogador vê.',1);
+    const {error}=await sb.rpc('admin_decidir_saque',{id:+b.dataset.recusar,pagar:false,motivo:mot}); if(error) return ok('sqMsg',error.message,1); loadCaixa(1); });
+  el.querySelectorAll('[data-fechar]').forEach(b=>b.onclick=async()=>{ const d=el.querySelector(`[data-dec="${b.dataset.fechar}"]`).value.trim()||'liberado';
+    const {error}=await sb.rpc('admin_fechar_revisao',{id:+b.dataset.fechar,decisao:d}); if(!error) loadCaixa(1); });
+  el.querySelectorAll('[data-bloq]').forEach(b=>b.onclick=async()=>{ if(b.dataset.sure!=='1'){ b.dataset.sure='1'; b.textContent='Toque de novo'; return; }
+    const {error}=await sb.rpc('admin_bloquear',{apelido:b.dataset.bloq,motivo:'padrão estranho nas tacadas'}); if(!error) loadCaixa(1); });
+  el.querySelectorAll('[data-replay]').forEach(a=>a.onclick=async e=>{ e.preventDefault(); const box=document.getElementById('rpBox');
+    const {data,error}=await sb.rpc('admin_replay',{pid:a.dataset.replay}); if(error){ box.innerHTML=`<div class="tile ermsg" style="margin-top:12px">${esc(error.message)}</div>`; return; }
+    const t=data.tacadas||[]; box.innerHTML=`<div class="tile" style="margin-top:12px"><b>Replay da partida</b> <span class="sub">${t.length} tacadas registradas</span><pre class="rp">${esc(t.map(x=>`${x.seq}. ${x.quem}: ângulo ${x.dados.a??"–"}, força ${x.dados.p??"–"}, mirou ${(x.dados.dt/1000||0).toFixed(1)} s com ${x.dados.mv||0} ajustes, caiu ${x.dados.pot||0}${x.dados.sc?' (falta)':''}${x.dados.cl&&(x.dados.cl.f||x.dados.cl.x)?'  ⚠ sinais '+JSON.stringify(x.dados.cl):''}`).join('\n'))}</pre></div>`; box.scrollIntoView({behavior:'smooth'}); });
+  document.getElementById('ctForm').onsubmit=async e=>{ e.preventDefault(); const f=e.target; const v=Math.round(Number(f.v.value)*100);
+    const {data,error}=await sb.rpc('admin_credito_teste',{apelido:f.ap.value,valor:v}); if(error) return ok('ctMsg',error.message,1); const ap=f.ap.value; await loadCaixa(1); ok('ctMsg',`Creditado. Saldo de ${ap}: ${cent(data.saldo)}.`); };
+  document.getElementById('blForm').onsubmit=async e=>{ e.preventDefault(); const f=e.target;
+    const {error}=await sb.rpc('admin_bloquear',{apelido:f.ap.value,motivo:f.mot.value}); if(error) return ok('blMsg',error.message,1); await loadCaixa(1); ok('blMsg','Saques segurados. Aparece em Revisões abertas.'); };
+}
+
 async function loadMoney(){
   const el=document.getElementById('money'); if(!el) return;
   const {data:d,error}=await sb.rpc('vendas_resumo'); if(error){ el.textContent='Rode o sql/11 no Supabase pra ver isto.'; return; }

@@ -2,6 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://glocaglnqshjrcndeaom.supabase.co wss://glocaglnqshjrcndeaom.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>Sinuca de Bar · salão de sinuca online</title>
@@ -50,7 +52,7 @@ header{position:sticky;top:0;z-index:40;padding-top:env(safe-area-inset-top,0px)
 .nav a:hover{color:var(--tx)}
 .nav a[aria-current]{color:var(--tx);border-color:var(--ouro)}
 .acts{display:flex;align-items:center;gap:12px;margin-left:auto}
-.saldo{text-align:right;line-height:1.1}
+.saldo{text-align:right;line-height:1.1;border:0;background:none;color:inherit;padding:4px 2px;cursor:pointer}
 .saldo small{display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
 .saldo b{font:600 22px var(--serif);white-space:nowrap}
 .avatar{width:42px;height:42px;border-radius:50%;border:1px solid var(--line2);background:transparent;display:grid;place-items:center;font:600 19px var(--serif);color:var(--ouro2);text-transform:uppercase}
@@ -225,6 +227,43 @@ footer ul a:hover,footer ul button:hover{color:var(--tx)}
 .aviso{border:1px solid rgba(201,162,79,.35);background:rgba(201,162,79,.06);padding:12px 14px;font-size:13px;color:#D8C08E}
 .lista-p{margin:0;padding-left:18px;color:var(--tx2);font-size:14px;display:flex;flex-direction:column;gap:6px}
 
+/* carteira */
+.mod.cart{width:min(540px,100%)}
+.cabas{display:flex;gap:22px;border-bottom:1px solid var(--line);margin-top:-4px}
+.cabas button{border:0;background:none;padding:10px 0;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);border-bottom:1px solid transparent;margin-bottom:-1px}
+.cabas button[aria-selected="true"]{color:var(--tx);border-color:var(--ouro)}
+.cnum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line)}
+.cnum div{padding:14px 14px 12px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.cnum div+div{border-left:1px solid var(--line)}
+.cnum small{font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.cnum b{font:600 22px/1 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--tx)}
+.cnum div:first-child b{color:var(--ouro2)}
+.cbts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sec2{min-height:52px;border:1px solid var(--line2);border-radius:2px;background:transparent;color:var(--tx);font-weight:600;font-size:13px;letter-spacing:.2em;text-transform:uppercase}
+.sec2:hover{border-color:var(--ouro)}
+.ext{list-style:none;margin:0;padding:0;max-height:300px;overflow:auto;border-top:1px solid var(--line)}
+.ext li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.ext li span{color:var(--tx);font-size:14px}
+.ext li small{grid-column:1;color:var(--mut);font-size:12px}
+.ext li b{grid-row:1/3;grid-column:2;align-self:center;font:600 15px Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.ext li b.mais{color:var(--ok)}
+.ext li b.menos{color:var(--tx2)}
+.ext .vz{color:var(--mut);font-size:14px;padding:18px 0;display:block}
+.ext li .tag,.tag{display:inline-block;font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;padding:3px 7px;border:1px solid var(--line2);color:var(--tx2);margin-left:6px;vertical-align:1px}
+.tag.ok{border-color:rgba(141,184,154,.5);color:var(--ok)}
+.tag.err{border-color:rgba(224,133,122,.5);color:var(--err)}
+.qr{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center}
+.qr img{width:150px;height:150px;background:#fff;padding:8px;border-radius:2px}
+.qr code{display:block;word-break:break-all;font-size:12px;color:var(--tx2);background:#25231E;border:1px solid var(--line);padding:8px}
+.pausas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.perigo{border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:12px}
+.perigo p{margin:0;color:var(--tx2);font-size:14px}
+.btnp{min-height:48px;border:1px solid rgba(224,133,122,.5);border-radius:2px;background:transparent;color:var(--err);font-weight:600;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+.confirma{border:1px solid var(--line2);background:#25231E;padding:14px;display:flex;flex-direction:column;gap:12px}
+.confirma p{margin:0;font-size:14px;color:var(--tx)}
+.confirma .cbts button{min-height:44px}
+@media (max-width:560px){ .cnum{grid-template-columns:1fr 1fr} .cnum div:first-child{grid-column:1/-1;border-bottom:1px solid var(--line)} .cnum div+div{border-left:0} .cnum div:last-child{border-left:1px solid var(--line)} .qr{grid-template-columns:1fr;justify-items:start} }
+
 @media (max-width:1020px){ .nav{display:none} .rank{grid-template-columns:minmax(0,1fr);gap:28px} .fg{grid-template-columns:1fr 1fr} .fg>div:first-child,.fg>div:last-child{grid-column:1/-1} }
 @media (max-width:760px){
   .mod{grid-template-columns:1fr}
@@ -276,6 +315,7 @@ footer ul a:hover,footer ul button:hover{color:var(--tx)}
 .relogio .cx b{font-size:26px}
 .lousa .m{font-size:17px}
 .lousa .p{font-size:16px}
+@media (max-width:480px){ #actsIn .btn[data-dep]{display:none} .saldo small{display:block!important;font-size:9px} .saldo b{border-bottom:1px solid rgba(214,190,140,.35)} }
 @media (max-width:560px){ .mesa .v b{font-size:26px} .mesa .v b i{font-size:14px} .mesa .d b{font-size:17px} .saldo b{font-size:16px} }
 </style>
 </head>
@@ -308,7 +348,7 @@ footer ul a:hover,footer ul button:hover{color:var(--tx)}
       <button class="btn ouro" type="button" data-auth="up">Criar conta</button>
     </div>
     <div class="acts" id="actsIn" hidden>
-      <div class="saldo"><small>Saldo</small><b class="num" id="saldo">R$ 0,00</b></div>
+      <button class="saldo" type="button" data-cart aria-label="Abrir carteira"><small>Saldo</small><b class="num" id="saldo">R$ 0,00</b></button>
       <button class="btn ouro" type="button" data-dep>Depositar</button>
       <button class="avatar" type="button" id="avBtn" aria-haspopup="menu" aria-expanded="false" aria-label="Sua conta">?</button>
     </div>
@@ -316,7 +356,7 @@ footer ul a:hover,footer ul button:hover{color:var(--tx)}
   <div class="wrap" style="position:relative"><div class="menu" id="menu" role="menu" hidden>
     <div class="who"><b id="mNick">…</b><small id="mMail"></small></div>
     <a role="menuitem" href="jogar.html">Mesas de pontos e treino</a>
-    <button role="menuitem" type="button" data-dep>Carteira</button>
+    <button role="menuitem" type="button" data-cart>Carteira</button>
     <a role="menuitem" href="jogar.html#perfil">Perfil</a>
     <a role="menuitem" href="como-funciona.html">Como funciona</a>
     <button role="menuitem" type="button" class="sair" id="sair">Sair</button>
@@ -370,7 +410,7 @@ footer ul a:hover,footer ul button:hover{color:var(--tx)}
         <p style="margin:16px 0 0;color:var(--tx2);max-width:30ch;font-size:14px">Sinuca bola 8 contra gente de verdade. Quem joga melhor leva.</p>
       </div>
       <div><h4>No salão</h4><ul><li><a href="#salao">Mesas abertas</a></li><li><button type="button" data-arena>Arena</button></li><li><a href="#ranking">Ranking</a></li><li><a href="como-funciona.html#regras">Regras da Bola 8</a></li></ul></div>
-      <div><h4>Sua conta</h4><ul><li><button type="button" data-dep>Carteira</button></li><li><a href="jogar.html">Partidas</a></li><li><a href="jogar.html#perfil">Perfil</a></li></ul></div>
+      <div><h4>Sua conta</h4><ul><li><button type="button" data-cart>Carteira</button></li><li><a href="jogar.html">Partidas</a></li><li><a href="jogar.html#perfil">Perfil</a></li></ul></div>
       <div><h4>Legal</h4><ul><li><a href="como-funciona.html">Como funciona</a></li><li><a href="privacidade.html#termos">Termos de uso</a></li><li><a href="privacidade.html#privacidade">Política de privacidade</a></li></ul></div>
       <div><h4>Aplicativo <span class="breve">EM BREVE</span></h4><div class="lojas">
         <div class="loja"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg><div><small>Baixar na</small><b>App Store</b></div></div>
@@ -459,6 +499,65 @@ footer ul a:hover,footer ul button:hover{color:var(--tx)}
   </div>
 </div>
 
+<!-- carteira -->
+<div class="ov" id="ovCart" hidden>
+  <div class="mod peq cart" role="dialog" aria-modal="true" aria-labelledby="cTit">
+    <button class="x" type="button" data-fecha aria-label="Fechar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="form">
+      <span class="k">Sua conta</span>
+      <h4 id="cTit">Carteira</h4>
+      <div class="aviso" id="cTeste" hidden>Modo de teste. O saldo aqui é de mentira e nenhum Pix de verdade entra ou sai.</div>
+      <div class="cabas" role="tablist" aria-label="Carteira">
+        <button type="button" role="tab" data-cab="saldo" aria-selected="true">Saldo</button>
+        <button type="button" role="tab" data-cab="extrato" aria-selected="false">Extrato</button>
+        <button type="button" role="tab" data-cab="limites" aria-selected="false">Limites</button>
+      </div>
+
+      <div data-pcab="saldo" style="display:flex;flex-direction:column;gap:16px">
+        <div class="cnum"><div><small>Saldo</small><b id="cSaldo">R$ 0,00</b></div><div><small>Pode sacar</small><b id="cDisp">R$ 0,00</b></div><div><small>Em saque</small><b id="cEmSaque">R$ 0,00</b></div></div>
+        <p class="dica" id="cDica" style="margin:0;font-size:13px;color:var(--mut)">Depósito por Pix pode ser sacado 24 h depois de entrar. Prêmios de mesa saem na hora.</p>
+        <div class="cbts"><button class="go" type="button" id="cDep">Depositar</button><button class="sec2" type="button" id="cSacar">Sacar</button></div>
+
+        <div id="vSaque" hidden style="display:flex;flex-direction:column;gap:14px">
+          <div class="campo"><label for="sVal">Quanto sacar</label><input id="sVal" inputmode="decimal" autocomplete="off" placeholder="0,00"><span class="dica">Mínimo R$ 20,00. O Pix vai para a chave CPF do seu cadastro.</span></div>
+          <div id="vMfa" hidden style="display:flex;flex-direction:column;gap:12px">
+            <div class="aviso" id="mfaTx">Para sacar, confirme com o código de 6 números do seu aplicativo autenticador.</div>
+            <div class="qr" id="mfaQr" hidden><img id="mfaImg" alt="QR code para o aplicativo autenticador"><div style="display:flex;flex-direction:column;gap:8px;min-width:0"><span style="font-size:13px;color:var(--tx2)">Abra o Google Authenticator, Microsoft Authenticator ou outro app de código, toque em adicionar e leia o QR code. Sem câmera, digite a chave:</span><code id="mfaSec"></code></div></div>
+            <div class="campo"><label for="mfaCod">Código do aplicativo</label><input id="mfaCod" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000"></div>
+          </div>
+          <p class="msg" id="sMsg" role="status" aria-live="polite"></p>
+          <button class="go" type="button" id="sGo">Pedir saque</button>
+        </div>
+        <div id="cSaques"></div>
+      </div>
+
+      <div data-pcab="extrato" hidden><ul class="ext" id="cExt"></ul></div>
+
+      <div data-pcab="limites" hidden style="display:flex;flex-direction:column;gap:16px">
+        <p style="margin:0;color:var(--tx2);font-size:14px">Você decide até onde vai. Baixar um limite vale na hora. Subir ou tirar só vale 24 h depois, para não ser decisão de cabeça quente.</p>
+        <div class="dois">
+          <div class="campo"><label for="lDia">Depósito por dia</label><input id="lDia" inputmode="decimal" placeholder="Sem limite"></div>
+          <div class="campo"><label for="lMes">Depósito por mês</label><input id="lMes" inputmode="decimal" placeholder="Sem limite"></div>
+        </div>
+        <div class="campo"><label for="lMesa">Mesa mais cara que posso sentar</label><input id="lMesa" inputmode="decimal" placeholder="Sem limite"><span class="dica" id="lPend"></span></div>
+        <p class="msg" id="lMsg" role="status" aria-live="polite"></p>
+        <button class="go" type="button" id="lGo">Salvar limites</button>
+        <div class="perigo">
+          <span class="k">Dar um tempo</span>
+          <p id="pTx">Pausa trava depósitos e mesas a dinheiro pelo tempo escolhido. Não dá para desfazer antes do fim. Seu saldo continua seu e você pode sacar.</p>
+          <div class="pausas"><button class="sec2" type="button" data-pausa="1">24 horas</button><button class="sec2" type="button" data-pausa="7">7 dias</button><button class="sec2" type="button" data-pausa="30">30 dias</button></div>
+          <div class="confirma" id="pConf" hidden><p id="pConfTx"></p><div class="cbts"><button class="btnp" type="button" id="pSim">Confirmar pausa</button><button class="sec2" type="button" id="pNao">Cancelar</button></div></div>
+          <span class="k" style="margin-top:6px">Autoexclusão</span>
+          <p>Fecha as mesas a dinheiro para você de vez. Para voltar, só falando com o suporte e esperando o prazo de segurança. Para confirmar, digite AUTOEXCLUIR.</p>
+          <div class="campo"><input id="axTx" autocomplete="off" autocapitalize="characters" placeholder="AUTOEXCLUIR" aria-label="Digite AUTOEXCLUIR para confirmar"></div>
+          <button class="btnp" type="button" id="axGo">Me autoexcluir</button>
+          <p class="msg" id="pMsg" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- arena -->
 <div class="ov" id="ovArena" hidden>
   <div class="mod peq" role="dialog" aria-modal="true" aria-labelledby="arTit">
@@ -474,7 +573,7 @@ footer ul a:hover,footer ul button:hover{color:var(--tx)}
   </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
 (function(){
 'use strict';
@@ -534,11 +633,14 @@ function mesaSVG(pano,{bolas=true}={}){
 const casca=(inner,attrs)=>`<button class="mesa" type="button" ${attrs}><span class="lum">${LUM}</span><span class="cone"></span><span class="cena" style="display:block"><span class="tampo" style="display:block">${inner}</span></span><span class="sombra" style="display:block"></span>`;
 
 /* ---------- mesas a dinheiro ---------- */
+let ultMesas='';
+function stMesa(id){ const x=(vit.bares||{})[id]; if(!x) return 'Mesa livre';
+  return x.esperando?`<em>${x.esperando} ${x.esperando>1?'jogadores esperando':'jogador esperando'}</em>`:x.jogando?`${x.jogando} ${x.jogando>1?'partidas rolando':'partida rolando'}`:'Mesa livre'; }
 function pintaMesas(){
   $('tr8').innerHTML=MESAS.map(v=>{
     const svg=mesaSVG(panoDe(v));
     if(modo==='solo'){ const leva=2*v*(1-TAXA);
-      return casca(svg,`data-mesa="${v}" aria-label="Mesa de ${brl(v)}. Quem vence leva ${brl(leva)}."`)+`<span class="info" style="display:grid"><span class="v"><small>Entrada</small><b>R$ ${v}<i>,00</i></b></span><span class="d"><small>Quem vence leva</small><b>${brl(leva)}</b></span><span class="st"><span>Mesa livre</span><span class="sentar">Sentar</span></span></span></button>`; }
+      return casca(svg,`data-mesa="${v}" aria-label="Mesa de ${brl(v)}. Quem vence leva ${brl(leva)}."`)+`<span class="info" style="display:grid"><span class="v"><small>Entrada</small><b>R$ ${v}<i>,00</i></b></span><span class="d"><small>Quem vence leva</small><b>${brl(leva)}</b></span><span class="st"><span>${stMesa('r'+v)}</span><span class="sentar">Sentar</span></span></span></button>`; }
     const premio=ARENA_LUGARES*v*(1-TAXA);
     return casca(svg,`data-arena-mesa="${v}" aria-label="Arena de ${brl(v)}. Prêmio ${brl(premio)}."`)+`<span class="info" style="display:grid"><span class="v"><small>Entrada</small><b>R$ ${v}<i>,00</i></b></span><span class="d"><small>Prêmio</small><b>${brl(premio)}</b></span><span class="st"><span class="lugares">${'<i></i>'.repeat(ARENA_LUGARES)}<span>0 de ${ARENA_LUGARES}</span></span><span class="sentar">Entrar</span></span></span></button>`;
   }).join('');
@@ -665,18 +767,112 @@ async function entrou(){
   try{ const {data}=await sb.from('perfis').select('apelido').eq('id',user.id).maybeSingle(); nick=(data&&data.apelido)||(user.user_metadata&&user.user_metadata.apelido)||''; }catch(e){}
   $('avBtn').textContent=(nick||user.email||'?').trim().charAt(0)||'?'; $('mNick').textContent=nick||'Jogador'; $('mMail').textContent=user.email||'';
   try{ const r=await sb.rpc('meu_cadastro'); cad=r.error?null:r.data; }catch(e){ cad=null; }
-  $('saldo').textContent=brl(saldo);
+  await carregaCart();
   try{ const v=localStorage.getItem('sinuca-volta-jogo'); if(v){ localStorage.removeItem('sinuca-volta-jogo'); location.href='jogar.html'+v; return; } }catch(e){}
   try{ const ap=localStorage.getItem('sinuca-ap'); if(ap) sb.rpc('minha_origem',{aparelho:ap}).then(()=>{},()=>{}); }catch(e){}
 }
 function seguePend(){ const p=pend; pend=null; if(!p) return;
   if(p.tipo==='pts') location.href='jogar.html?mesa='+encodeURIComponent(p.id);
   else if(p.tipo==='mesa') sentar(p.v);
-  else if(p.tipo==='dep') abreDep(); }
+  else if(p.tipo==='dep') abreDep();
+  else if(p.tipo==='cart') abreCart(); }
 function sentar(v){
   if(cad&&!cad.feito){ pend={tipo:'mesa',v}; return abreAuth('dados'); }
+  const l=cart&&cart.limites||{};
+  if(l.autoexcluido) return avisaCart('Sua conta está autoexcluída das mesas a dinheiro. As mesas de pontos continuam abertas.');
+  if(l.pausa_ate&&new Date(l.pausa_ate)>new Date()) return avisaCart('Você está em pausa até '+quando(l.pausa_ate)+'. As mesas de pontos continuam abertas.');
+  if(l.mesa_max&&v*100>l.mesa_max) return avisaCart(`Seu limite é mesa de até ${brl(l.mesa_max/100)}. Dá para mudar em Limites.`,'limites');
   if(saldo<v) return abreDep(v);
+  location.href='jogar.html?mesa=r'+v;
 }
+
+/* ---------- carteira ---------- */
+let cart=null;
+const quando=t=>new Date(t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+const centOf=t=>{ const v=parseFloat(String(t||'').replace(/[^\d,.-]/g,'').replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.')); return isFinite(v)?Math.round(v*100):NaN; };
+const TIPOS={deposito:'Depósito Pix',deposito_teste:'Crédito de teste',entrada_mesa:'Entrada na mesa',premio:'Prêmio da mesa',devolucao:'Mesa cancelada, entrada devolvida',saque_pedido:'Saque pedido',saque_recusado:'Saque recusado, valor de volta',saque_pago:'Saque pago',ajuste:'Ajuste',taxa:'Taxa'};
+const STSAQ={pendente:['Em análise',''],pago:['Pago','ok'],recusado:['Recusado','err']};
+async function carregaCart(){
+  if(!sb||!user) return null;
+  try{ const r=await sb.rpc('minha_carteira'); if(r.error) throw r.error; cart=r.data; saldo=(cart.saldo||0)/100; }catch(e){ cart=null; }
+  $('saldo').textContent=brl(saldo); if(!$('ovCart').hidden) pintaCart(); return cart; }
+function pintaCart(){
+  const c=cart||{saldo:0,disponivel:0,em_saque:0,extrato:[],saques:[],limites:{}};
+  $('cTeste').hidden=!c.teste;
+  $('cSaldo').textContent=brl(c.saldo/100); $('cDisp').textContent=brl(c.disponivel/100); $('cEmSaque').textContent=brl((c.em_saque||0)/100);
+  $('cDica').textContent=c.em_revisao?'Uma partida sua está em revisão. Saques ficam segurados até a revisão terminar.':'Depósito por Pix pode ser sacado 24 h depois de entrar. Prêmios de mesa saem na hora.';
+  $('cExt').innerHTML=(c.extrato||[]).length?c.extrato.map(x=>`<li><span>${esc(TIPOS[x.tipo]||x.tipo)}</span><small>${quando(x.criado)}</small><b class="${x.valor>0?'mais':'menos'}">${x.valor>0?'+ ':'− '}${brl(Math.abs(x.valor)/100)}</b></li>`).join(''):'<li style="display:block"><span class="vz">Nada por aqui ainda. Depósitos, mesas e saques aparecem nesta lista.</span></li>';
+  $('cSaques').innerHTML=(c.saques||[]).length?'<span class="k">Seus saques</span><ul class="ext" style="margin-top:10px">'+c.saques.map(x=>{ const [t,k]=STSAQ[x.status]||[x.status,'']; return `<li><span>Saque de ${brl(x.valor/100)}<span class="tag ${k}">${esc(t)}</span></span><small>${quando(x.criado)}${x.motivo?' · '+esc(x.motivo):''}</small><b class="menos">${brl(x.valor/100)}</b></li>`; }).join('')+'</ul>':'';
+  const l=c.limites||{}, f=v=>v?String(v/100).replace('.',','):'';
+  $('lDia').value=f(l.dep_dia); $('lMes').value=f(l.dep_mes); $('lMesa').value=f(l.mesa_max);
+  $('lPend').textContent=l.pendente&&l.pendente_em?'Mudança pedida, vale a partir de '+quando(l.pendente_em)+'.':'';
+  const pa=l.pausa_ate&&new Date(l.pausa_ate)>new Date();
+  $('pTx').textContent=l.autoexcluido?'Sua conta está autoexcluída das mesas a dinheiro.':pa?'Você está em pausa até '+quando(l.pausa_ate)+'. Dá para estender, não para encurtar.':'Pausa trava depósitos e mesas a dinheiro pelo tempo escolhido. Não dá para desfazer antes do fim. Seu saldo continua seu e você pode sacar.';
+  $('axGo').disabled=!!l.autoexcluido; }
+function cab(n){ document.querySelectorAll('[data-cab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.cab===n))); document.querySelectorAll('[data-pcab]').forEach(p=>p.hidden=p.dataset.pcab!==n); }
+document.querySelectorAll('[data-cab]').forEach(b=>b.onclick=()=>cab(b.dataset.cab));
+async function abreCart(aba){ $('menu').hidden=true;
+  if(!user){ pend={tipo:'cart'}; return abreAuth('in'); }
+  cab(aba||'saldo'); $('vSaque').hidden=true; $('vMfa').hidden=true; $('pConf').hidden=true; ['sMsg','lMsg','pMsg'].forEach(i=>{ $(i).textContent=''; $(i).className='msg'; });
+  pintaCart(); abre('ovCart'); await carregaCart(); }
+function avisaCart(t,aba){ abreCart(aba||'saldo').then(()=>{ const m=$(aba==='limites'?'lMsg':'sMsg'); if(aba!=='limites') $('vSaque').hidden=true; m.className='msg err'; m.textContent=t; if(aba!=='limites'){ $('cDica').textContent=t; $('cDica').style.color='var(--err)'; setTimeout(()=>$('cDica').style.color='',4000); } }); }
+document.addEventListener('click',e=>{ if(e.target.closest('[data-cart]')){ e.preventDefault(); abreCart(); } });
+$('cDep').onclick=()=>{ if(cad&&!cad.feito){ pend={tipo:'dep'}; return abreAuth('dados'); } abreDep(); };
+$('cSacar').onclick=()=>{ if(cad&&!cad.feito){ pend={tipo:'cart'}; return abreAuth('dados'); } const v=$('vSaque'); v.hidden=!v.hidden; if(!v.hidden){ $('sVal').value=cart&&cart.disponivel>=2000?String(cart.disponivel/100).replace('.',','):''; $('sVal').focus(); } };
+
+/* duas etapas (TOTP) */
+let mfa=null; // {factorId, novo}
+async function preparaMfa(){
+  const m=$('sMsg'); $('vMfa').hidden=false; $('mfaCod').value='';
+  try{
+    const {data:fs,error:e1}=await sb.auth.mfa.listFactors(); if(e1) throw e1;
+    const ok=(fs&&fs.totp||[]).find(f=>f.status==='verified');
+    if(ok){ mfa={factorId:ok.id,novo:false}; $('mfaQr').hidden=true; $('mfaTx').textContent='Para sacar, digite o código de 6 números do seu aplicativo autenticador.'; }
+    else{
+      for(const f of (fs&&fs.all||[])) if(f.status!=='verified') try{ await sb.auth.mfa.unenroll({factorId:f.id}); }catch(_){}
+      const {data,error}=await sb.auth.mfa.enroll({factorType:'totp',friendlyName:'Sinuca de Bar '+Date.now().toString(36)}); if(error) throw error;
+      mfa={factorId:data.id,novo:true}; $('mfaImg').src=data.totp.qr_code; $('mfaSec').textContent=data.totp.secret; $('mfaQr').hidden=false;
+      $('mfaTx').textContent='Saque pede uma segunda trava: um código que muda a cada 30 segundos no seu celular. Configure uma vez e pronto. Mesmo que alguém descubra sua senha, não consegue sacar.';
+    }
+    $('mfaCod').focus(); return true;
+  }catch(e){ m.className='msg err'; m.textContent='Não consegui ligar a segunda trava: '+((e&&e.message)||e); return false; }
+}
+async function confirmaMfa(){
+  const cod=so($('mfaCod').value); if(!/^\d{6}$/.test(cod)) throw new Error('Digite os 6 números do aplicativo.');
+  const {error}=await sb.auth.mfa.challengeAndVerify({factorId:mfa.factorId,code:cod});
+  if(error) throw new Error(/invalid|expired|code/i.test(error.message)?'Código errado ou vencido. Confira o relógio do celular e tente o código novo.':error.message);
+  $('vMfa').hidden=true; mfa=null;
+}
+let sacando=false;
+$('sGo').onclick=async()=>{ if(sacando) return; const m=$('sMsg'), go=$('sGo'); m.className='msg'; m.textContent='';
+  const v=centOf($('sVal').value); if(!(v>0)){ m.className='msg err'; m.textContent='Digite quanto quer sacar.'; return $('sVal').focus(); }
+  if(v<2000){ m.className='msg err'; m.textContent='O saque mínimo é R$ 20,00.'; return; }
+  sacando=true; go.disabled=true;
+  try{
+    if(!$('vMfa').hidden&&mfa) await confirmaMfa();
+    const {data,error}=await sb.rpc('pedir_saque',{valor:v});
+    if(error){ if(/duas etapas/.test(error.message)){ if(await preparaMfa()){ m.className='msg'; m.textContent=''; } } else throw error; }
+    else { m.className='msg ok'; m.textContent='Saque pedido. Você acompanha o andamento logo abaixo.'; $('sVal').value=''; await carregaCart(); }
+  }catch(e){ m.className='msg err'; m.textContent=tr(e).replace(/^Não deu certo: /,''); }
+  sacando=false; go.disabled=false; };
+
+/* limites, pausa e autoexclusão */
+$('lGo').onclick=async()=>{ const m=$('lMsg'); m.className='msg'; m.textContent='';
+  const ler=id=>{ const t=$(id).value.trim(); if(!t) return null; const c=centOf(t); return c>0?c:NaN; };
+  const d=ler('lDia'), me=ler('lMes'), mx=ler('lMesa');
+  if([d,me,mx].some(x=>Number.isNaN(x))){ m.className='msg err'; m.textContent='Use só números, como 100 ou 50,00. Deixe vazio para sem limite.'; return; }
+  if(d&&me&&d>me){ m.className='msg err'; m.textContent='O limite do dia não pode passar o do mês.'; return; }
+  try{ const {data,error}=await sb.rpc('definir_limites',{dep_dia:d,dep_mes:me,mesa_max:mx}); if(error) throw error;
+    const ag=new Date(data.vale_em)>new Date(Date.now()+60000);
+    m.className='msg ok'; m.textContent=ag?'Anotado. Como algum limite subiu, a mudança vale a partir de '+quando(data.vale_em)+'.':'Limites salvos. Já valem.'; await carregaCart();
+  }catch(e){ m.className='msg err'; m.textContent=tr(e); } };
+let pausaDias=0;
+document.querySelectorAll('[data-pausa]').forEach(b=>b.onclick=()=>{ pausaDias=+b.dataset.pausa; $('pConfTx').textContent=`Pausar as mesas a dinheiro e os depósitos por ${pausaDias===1?'24 horas':pausaDias+' dias'}? Não dá para voltar atrás antes do fim.`; $('pConf').hidden=false; });
+$('pNao').onclick=()=>{ $('pConf').hidden=true; };
+$('pSim').onclick=async()=>{ const m=$('pMsg'); try{ const {data,error}=await sb.rpc('pausar',{dias:pausaDias}); if(error) throw error; $('pConf').hidden=true; m.className='msg ok'; m.textContent='Pausa ligada até '+quando(data.pausa_ate)+'.'; await carregaCart(); }catch(e){ m.className='msg err'; m.textContent=tr(e); } };
+$('axGo').onclick=async()=>{ const m=$('pMsg');
+  if($('axTx').value.trim().toUpperCase()!=='AUTOEXCLUIR'){ m.className='msg err'; m.textContent='Digite AUTOEXCLUIR no campo para confirmar.'; return $('axTx').focus(); }
+  try{ const {error}=await sb.rpc('autoexcluir',{confirmacao:'AUTOEXCLUIR'}); if(error) throw error; $('axTx').value=''; m.className='msg ok'; m.textContent='Feito. As mesas a dinheiro estão fechadas para você. Seu saldo continua disponível para saque.'; await carregaCart(); }catch(e){ m.className='msg err'; m.textContent=tr(e); } };
 function abreDep(v){ const m=$('depMsg'); m.textContent=''; m.className='msg';
   $('dLead').textContent=v?`Seu saldo não cobre a entrada de ${brl(v)}. Deposite com Pix e já senta.`:'O saldo cai na hora. Só aceitamos Pix de conta no seu CPF.';
   if(v){ const sug=[20,50,100,200].find(x=>x>=v)||200; marcaValor(sug); }
@@ -686,7 +882,8 @@ document.querySelectorAll('#valores button').forEach(b=>b.onclick=()=>marcaValor
 $('dVal').addEventListener('input',()=>document.querySelectorAll('#valores button').forEach(b=>b.setAttribute('aria-pressed','false')));
 $('depGo').onclick=()=>{ const m=$('depMsg'), v=parseFloat($('dVal').value.replace(/\./g,'').replace(',','.'));
   if(!(v>=10)){ m.className='msg err'; m.textContent='O depósito mínimo é R$ 10,00.'; return; }
-  if(!PIX_LIGADO){ m.className='msg err'; m.textContent='O Pix ainda não está ligado nesta versão do salão.'; return; } };
+  if(!PIX_LIGADO){ m.className='msg err'; m.textContent=cart&&cart.teste?'Modo de teste: o Pix ainda não está ligado. O dono do salão pode lançar crédito de teste pelo painel.':'O Pix ainda não está ligado nesta versão do salão.'; return; }
+  sb.rpc('deposito_permitido',{valor:Math.round(v*100)}).then(({error})=>{ if(error){ m.className='msg err'; m.textContent=tr(error).replace(/^Não deu certo: /,''); } }); };
 document.addEventListener('click',e=>{ if(e.target.closest('[data-dep]')){ $('menu').hidden=true; if(!user){ pend={tipo:'dep'}; return abreAuth('up'); } if(cad&&!cad.feito){ pend={tipo:'dep'}; return abreAuth('dados'); } abreDep(); } });
 
 /* cliques nas mesas */
@@ -709,7 +906,7 @@ function relogio(){ const s=Math.max(0,Math.floor(proxSegunda()/1000)); const v=
 relogio(); setInterval(relogio,1000);
 function pintaLousa(){ const t=vit.top||[], el=$('lousa');
   el.innerHTML=t.length?t.map((r,i)=>`<div class="l"><span class="p">${i+1}º</span><span class="n">${esc(r.apelido)}</span><span class="m num">${esc(r.moral)}</span></div>`).join(''):'<div class="vz">A semana acabou de começar. O primeiro nome da lousa pode ser o seu.</div>'; }
-async function vitrine(){ try{ const r=await fetch(SUPABASE_URL+'/rest/v1/rpc/vitrine',{method:'POST',headers:{apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+SUPABASE_ANON_KEY,'Content-Type':'application/json'},body:'{}'}); if(!r.ok) throw 0; vit=await r.json(); pintaPontos(); pintaLousa(); }
+async function vitrine(){ try{ const r=await fetch(SUPABASE_URL+'/rest/v1/rpc/vitrine',{method:'POST',headers:{apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+SUPABASE_ANON_KEY,'Content-Type':'application/json'},body:'{}'}); if(!r.ok) throw 0; vit=await r.json(); pintaPontos(); pintaLousa(); const k=JSON.stringify(MESAS.map(v=>(vit.bares||{})['r'+v]||0)); if(k!==ultMesas){ ultMesas=k; pintaMesas(); } }
   catch(e){ if(/Carregando/.test($('lousa').textContent)) $('lousa').innerHTML='<div class="vz">Entre no salão para ver a lousa da semana.</div>'; } }
 
 function pintaOn(){ $('nOn').innerHTML=onlineN>0?`<b class="num">${onlineN.toLocaleString('pt-BR')}</b> ${onlineN>1?'jogadores':'jogador'} no salão agora`:'Salão aberto'; }
@@ -725,6 +922,8 @@ if(window.supabase){
     if(VEIO_CONFIRMAR&&cad&&!cad.feito){ abreAuth('dados'); say('E-mail confirmado. Agora é só completar seus dados.','ok'); } } });
   try{ const ch=sb.channel('lobby'); ch.on('presence',{event:'sync'},()=>{ onlineN=Object.keys(ch.presenceState()).length; pintaOn(); }).subscribe(st=>{ if(st==='SUBSCRIBED') pintaOn(); }); }catch(e){}
 }
+window.addEventListener('pageshow',e=>{ if(e.persisted&&user) carregaCart(); });
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&user) carregaCart(); });
 if('serviceWorker' in navigator&&location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
 </script>
