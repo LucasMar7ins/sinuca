@@ -65,6 +65,14 @@ header{position:sticky;top:0;z-index:40;padding-top:env(safe-area-inset-top,0px)
 .menu .sair{color:var(--err)}
 
 /* faixa: online e filtros */
+.emjogo{margin-top:22px;display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;border:1px solid var(--ouro);background:linear-gradient(90deg,rgba(184,154,98,.16),rgba(184,154,98,.04));padding:16px 20px}
+.emjogo.urg{border-color:var(--err);background:linear-gradient(90deg,rgba(224,133,122,.16),rgba(224,133,122,.04))}
+.ej-tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ej-tx b{font:600 20px/1.2 var(--serif);color:var(--tx)}
+.ej-tx span{color:var(--tx2);font-size:14px}
+.ej-bts{display:flex;gap:10px;flex-wrap:wrap}
+.ej-bts .go{min-height:46px;padding:0 22px;display:inline-grid;place-items:center;text-decoration:none}
+.ej-bts .sec2{min-height:46px;padding:0 18px}
 .strip{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:30px 0}
 .online{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--tx2);letter-spacing:.04em}
 .online i{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px rgba(141,184,154,.7)}
@@ -364,6 +372,10 @@ footer ul a:hover,footer ul button:hover{color:var(--tx)}
 
 <main id="salao">
   <div class="wrap">
+    <div class="emjogo" id="emJogo" role="status" aria-live="polite" hidden>
+      <div class="ej-tx"><b id="ejTit">Sua partida está rolando</b><span id="ejSub"></span></div>
+      <div class="ej-bts"><button class="sec2" type="button" id="ejSai" hidden>Levantar</button><a class="go" id="ejVolta" href="#">Voltar à mesa</a></div>
+    </div>
     <div class="strip">
       <div class="online"><i></i><span id="nOn">Salão aberto</span></div>
       <a class="comof" href="como-funciona.html">Como funciona</a>
@@ -769,7 +781,7 @@ async function entrou(){
   try{ const {data}=await sb.from('perfis').select('apelido').eq('id',user.id).maybeSingle(); nick=(data&&data.apelido)||(user.user_metadata&&user.user_metadata.apelido)||''; }catch(e){}
   $('avBtn').textContent=(nick||user.email||'?').trim().charAt(0)||'?'; $('mNick').textContent=nick||'Jogador'; $('mMail').textContent=user.email||'';
   try{ const r=await sb.rpc('meu_cadastro'); cad=r.error?null:r.data; }catch(e){ cad=null; }
-  await carregaCart();
+  await carregaCart(); vigiaPartida();
   try{ const v=localStorage.getItem('sinuca-volta-jogo'); if(v){ localStorage.removeItem('sinuca-volta-jogo'); location.href='jogar.html'+v; return; } }catch(e){}
   try{ sb.rpc('sou_admin').then(({data})=>{ if(data===true&&!$('mPainel')){ const a=document.createElement('a'); a.id='mPainel'; a.setAttribute('role','menuitem'); a.href='painel.html'; a.textContent='Painel do dono'; $('menu').querySelector('.who').after(a); } },()=>{}); }catch(e){}
   try{ const ap=localStorage.getItem('sinuca-ap'); if(ap) sb.rpc('minha_origem',{aparelho:ap}).then(()=>{},()=>{}); }catch(e){}
@@ -895,6 +907,24 @@ $('tr8').addEventListener('click',e=>{ const t=e.target.closest('button.mesa'); 
 document.querySelectorAll('[data-arena]').forEach(a=>a.addEventListener('click',e=>{ e.preventDefault(); $('arLead').textContent='Torneio de 8 jogadores, mata-mata.'; abre('ovArena'); }));
 
 
+
+/* ---------- partida em andamento: não deixar ninguém perder por abandono sem saber ---------- */
+let ejT=null, ejRow=null;
+async function checaPartida(){
+  if(!sb||!user) return;
+  let r=null; try{ const x=await sb.rpc('minha_partida'); if(!x.error) r=x.data; }catch(e){}
+  const el=$('emJogo');
+  if(!r||!r.id||!/^r\d+$/.test(r.bar||'')||!['esperando','jogando'].includes(r.status)){ el.hidden=true; ejRow=null; return; }
+  ejRow=r; const v=brl((r.centavos||0)/100), jog=r.status==='jogando';
+  $('ejTit').textContent=jog?`Sua partida na mesa de ${v} está rolando`:`Você está sentado na mesa de ${v}`;
+  $('ejSub').textContent=jog?'Se você não voltar em 1 minuto, perde por abandono e a entrada fica com o adversário.':'Esperando adversário. Se não voltar, a mesa fecha sozinha e nada é cobrado.';
+  el.classList.toggle('urg',jog); $('ejSai').hidden=jog;
+  $('ejVolta').href='jogar.html?mesa='+r.bar+'&v='+Date.now().toString(36);
+  el.hidden=false;
+}
+$('ejSai').onclick=async()=>{ if(!ejRow) return; $('ejSai').disabled=true; try{ await sb.rpc('levantar',{pid:ejRow.id}); }catch(e){} $('ejSai').disabled=false; checaPartida(); carregaCart(); };
+function vigiaPartida(){ clearInterval(ejT); checaPartida(); ejT=setInterval(()=>{ if(!document.hidden) checaPartida(); },15000); }
+
 /* ---------- minha conta ---------- */
 function abreConta(){ $('menu').hidden=true; if(!user){ return abreAuth('in'); }
   $('ctNick').textContent=nick||'…'; $('ctMail').textContent=user.email||''; ['ctMsg','exMsg'].forEach(i=>{ $(i).textContent=''; $(i).className='msg'; }); $('exTx').value=''; abre('ovConta'); }
@@ -938,8 +968,8 @@ if(window.supabase){
     if(VEIO_CONFIRMAR&&cad&&!cad.feito){ abreAuth('dados'); say('E-mail confirmado. Agora é só completar seus dados.','ok'); } } });
   try{ const ch=sb.channel('lobby'); ch.on('presence',{event:'sync'},()=>{ onlineN=Object.keys(ch.presenceState()).length; pintaOn(); }).subscribe(st=>{ if(st==='SUBSCRIBED') pintaOn(); }); }catch(e){}
 }
-window.addEventListener('pageshow',e=>{ if(e.persisted&&user) carregaCart(); });
-document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&user) carregaCart(); });
+window.addEventListener('pageshow',e=>{ if(e.persisted&&user){ carregaCart(); checaPartida(); } });
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&user){ carregaCart(); checaPartida(); } });
 if('serviceWorker' in navigator&&location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
 </script>

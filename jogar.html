@@ -371,6 +371,12 @@ html.land .pav .pic{font-size:15px}
 @media (prefers-reduced-motion:reduce){.mm-pulse,.mm-busca i{animation:none}}
 @media (max-width:560px){ .mm-marca span{display:none} .mm-nums{grid-template-columns:1fr 1fr} .mm-nums div:last-child{grid-column:1/-1;border-left:0;border-top:1px solid rgba(235,218,182,.16)} .mm-seats{grid-template-columns:1fr;gap:8px} .mm-vs{font-size:18px} }
 @media (min-width:900px){ html:not(.land) .xbtn{left:auto;right:max(16px,env(safe-area-inset-right,0px));top:14px} }
+.mm-aviso[aria-pressed="true"]{border-color:#B89A62;color:#D8C08E}
+.mm-dica{margin:-6px 0 0;color:#9C9586;font-size:13px;max-width:46ch}
+.netclock.low.mine{background:rgba(160,52,40,.92);border-color:#E0857A;color:#fff;font-size:15px;padding:7px 14px;animation:relPulso 1s ease-in-out infinite}
+.netclock.low.mine i{background:#fff}
+@keyframes relPulso{50%{transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.netclock.low.mine{animation:none}}
 
 </style>
 </head>
@@ -1530,6 +1536,14 @@ function snap(){
   for(const b of balls){ b.x=+b.x.toFixed(2); b.y=+b.y.toFixed(2); }
   return {n:NET.turnNo, to:[...(NET.to||[0,0])], why:winner!=null?document.getElementById('winWhy').textContent:'', b:balls.map(b=>[b.n,b.x,b.y,b.in?1:0]), cur, groups:[...groups], isBreak, ballInHand, kitchenOnly, winner, gp:[...gamePots], st:statusEl.innerHTML, foul:statusEl.classList.contains('foul')};
 }
+function tickClock(n){
+  ensureAudio();
+  if(ac&&master&&soundMode!==2){ try{ const t=ac.currentTime, o=ac.createOscillator(), g=ac.createGain(); o.type='triangle'; o.frequency.value=n<=3?1320:880;
+    g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(n<=3?0.32:0.18,t+0.008); g.gain.exponentialRampToValueAtTime(0.0001,t+0.09);
+    o.connect(g).connect(master); o.start(t); o.stop(t+0.1); }catch(e){} }
+  buzz(n<=3?90:35);
+  if(n===10){ flashClock(); toast('Faltam 10 segundos',1400); }
+}
 function flashClock(){ clockEl.classList.remove('flash'); void clockEl.offsetWidth; clockEl.classList.add('flash'); }
 function netSendState(){ if(NET.on&&NET.send) NET.send('state',snap()); }
 function audit(s){
@@ -1570,7 +1584,8 @@ function netTick(now){
   if(state==='aim'&&!winner&&!NET.wait){
     const left=Math.max(0,Math.ceil(NET.turnS-(now-NET.t0)/1000)), mine=cur===NET.me;
     clockEl.hidden=false; clockEl.innerHTML=`<i></i>${mine?'Sua vez':names[cur]} · ${left}s`;
-    clockEl.classList.toggle('op',!mine); clockEl.classList.toggle('low',left<=10);
+    clockEl.classList.toggle('op',!mine); clockEl.classList.toggle('low',left<=10); clockEl.classList.toggle('mine',mine);
+    if(mine&&left<=10&&left>0&&left!==NET.tiqueS){ NET.tiqueS=left; tickClock(left); } else if(!mine||left>10) NET.tiqueS=0;
     const pc=document.getElementById('p'+cur); if(pc){ pc.style.setProperty('--t',Math.max(0,(NET.turnS-(now-NET.t0)/1000)/NET.turnS).toFixed(3)); pc.classList.toggle('low',left<=10); }
     const over=(now-NET.t0)/1000-NET.turnS;
     if(((mine&&left<=0)||(!mine&&over>=8))&&!NET.timedOut){
@@ -1688,7 +1703,7 @@ const q=new URLSearchParams(location.search), m0=/^r(\d{1,3})$/.exec(q.get('mesa
 if(!m0||!VALORES.includes(+m0[1])){ location.replace('./'); return; }
 const BAR='r'+m0[1], CENT=+m0[1]*100;
 if(q.has('v')){ q.delete('v'); history.replaceState(null,'',location.pathname+'?'+q.toString()); }
-document.title=`Mesa de ${reais(CENT)} · Sinuca de Bar`;
+
 if('serviceWorker' in navigator&&location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 let sb=null, uid=null, nick='', M=null, saldoCent=null, errMsg='', busy=false, lobCh=null;
@@ -1708,7 +1723,8 @@ function telaEspera(){
     <div class="mm-seat vazio"><div class="mm-av"><i class="mm-pulse"></i></div><b>Procurando adversário</b><small>A partida começa quando alguém sentar</small></div></div>
     ${numeros()}
     <p class="mm-nota">Sua entrada só é cobrada quando a partida começar. Se levantar antes, nada sai do seu saldo.</p>
-    <div class="mm-bts"><button class="mm-sec" type="button" data-act="levantar">Levantar da mesa</button></div>`);
+    <div class="mm-bts"><button class="mm-sec mm-aviso" type="button" data-act="aviso" aria-pressed="${avisoOn}">${avisoOn?'Aviso com som ligado':'Me avisar com som'}</button><button class="mm-sec" type="button" data-act="levantar">Levantar da mesa</button></div>
+    <p class="mm-dica">Pode trocar de aba. Quando o adversário sentar, o título da aba pisca${avisoOn?', toca um som e o celular vibra':''}.</p>`);
 }
 function telaSaindo(txt){ tela(`<div class="mm-busca"><i></i><span>${esc(txt||'Voltando ao salão…')}</span></div>`); }
 function render(){ if(M&&M.phase==='wait') telaEspera(); else if(!M) telaBusca(); }
@@ -1716,7 +1732,34 @@ lob.addEventListener('click',async e=>{
   const b=e.target.closest('button'); if(!b||b.disabled) return;
   if(b.dataset.act==='tentar'){ errMsg=''; if(!uid) return location.reload(); return sentar(); }
   if(b.dataset.act==='levantar'){ b.disabled=true; await levantar(); }
+  if(b.dataset.act==='aviso'){ ligarAviso(); telaEspera(); }
 });
+
+/* ---------- aviso de adversário chegando ---------- */
+let avisoOn=false, avAC=null, piscaT=null;
+document.title=`Mesa de ${reais(CENT)} · Sinuca de Bar`;
+const TITULO=()=>`Mesa de ${reais(CENT)} · Sinuca de Bar`;
+function bip(freqs){ try{ if(!avAC) return; if(avAC.state==='suspended') avAC.resume();
+  const t0=avAC.currentTime; freqs.forEach((f,i)=>{ const o=avAC.createOscillator(), g=avAC.createGain(); o.type='sine'; o.frequency.value=f;
+    const t=t0+i*0.16; g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.25,t+0.02); g.gain.exponentialRampToValueAtTime(0.0001,t+0.22);
+    o.connect(g).connect(avAC.destination); o.start(t); o.stop(t+0.25); }); }catch(e){} }
+function ligarAviso(){
+  avisoOn=true;
+  try{ avAC=avAC||new (window.AudioContext||window.webkitAudioContext)(); }catch(e){}
+  bip([660]);
+  try{ if('Notification' in window&&Notification.permission==='default') Notification.requestPermission().catch(()=>{}); }catch(e){}
+}
+function avisarChegada(adv){
+  if(avisoOn) bip([523,659,784]);
+  try{ if(navigator.vibrate) navigator.vibrate([180,90,180]); }catch(e){}
+  if(document.hidden){
+    let n=0; clearInterval(piscaT);
+    piscaT=setInterval(()=>{ document.title=(n++%2)?TITULO():'Adversário chegou! Sua vez de jogar'; },900);
+    const para=()=>{ if(!document.hidden){ clearInterval(piscaT); document.title=TITULO(); document.removeEventListener('visibilitychange',para); } };
+    document.addEventListener('visibilitychange',para);
+    try{ if('Notification' in window&&Notification.permission==='granted'){ const no=new Notification('Adversário chegou!',{body:`${adv||'Alguém'} sentou na mesa de ${reais(CENT)}. Volte para jogar.`,icon:'icon-192.png',tag:'sinuca-chegou'}); no.onclick=()=>{ window.focus(); no.close(); }; } }catch(e){}
+  }
+}
 
 /* ---------- servidor ---------- */
 async function rpc(fn,args){ const {data,error}=await sb.rpc(fn,args||{}); if(error) throw error; return data; }
@@ -1754,7 +1797,7 @@ function onRow(row,fromMe){
   if(!row||!row.id){ errMsg='Não consegui sentar nessa mesa. Tente de novo.'; return telaBusca(); }
   if(row.status==='esperando'){
     if(!M||M.row.id!==row.id){ endMatch(); M={row,phase:'wait',ch:null}; M.ch=chanFor(row); startHb(); }
-    M.row=row; telaEspera(); track();
+    M.row=row; M.esperou=true; telaEspera(); track();
   }else if(row.status==='jogando'){
     if(M&&M.row.id===row.id&&M.phase==='play') return;
     if(M&&M.row.id===row.id&&M.phase==='wait'){ M.row=row; return play(true); }
@@ -1767,6 +1810,7 @@ function onRow(row,fromMe){
 function play(fresh){
   if(!M||M.phase==='play') return;
   const r=M.row, me=r.j1===uid?0:1, pid=r.id;
+  if(M.phase==='wait'&&M.esperou) avisarChegada(me===0?r.apelido2:r.apelido1);
   M.phase='play'; M.me=me; M.opGone=null; M.reported=false;
   lob.hidden=true; track();
   S().startOnline({me,names:[r.apelido1,r.apelido2||'?'],send,premio:levaCent(r.centavos||CENT),cent:r.centavos||CENT,bar:r.bar,fresh,
