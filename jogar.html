@@ -411,6 +411,11 @@ html.land .pav .pic{font-size:15px}
 @media (max-width:520px){ .rp-info span{max-width:80vw} }
 .rpbar.dentro{grid-column:1/-1;grid-row:1/-1;width:100%;box-sizing:border-box;position:static;transform:none;flex:1 1 auto;max-width:none;box-shadow:none;background:transparent;border:1px solid rgba(235,218,182,.16);justify-content:space-between;min-width:0}
 .controls:has(.rpbar){justify-content:stretch}
+/* treino */
+.mesainfo .tr-st{font:500 13px var(--ui);color:#9C9586;font-variant-numeric:tabular-nums}
+.tr-bts{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.tr-bts button,.tr-bts a{flex:1 1 auto;min-height:40px;display:inline-grid;place-items:center;padding:0 12px;border:1px solid rgba(235,218,182,.3);background:transparent;color:#F5F1E8;font:600 11px var(--ui);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;border-radius:2px;cursor:pointer}
+.tr-bts a{border-color:#CDB27A;background:linear-gradient(180deg,#CDB27A,#A88B54);color:#15110A}
 
 </style>
 </head>
@@ -1018,7 +1023,7 @@ let gamePots=[0,0], gameFouls=[0,0];
 /* ---------- partida online ---------- */
 const NET={turnS:45,on:false,me:0,send:null,shooter:-1,applying:false,wait:false,pending:null,turnNo:0,t0:0,timedOut:false,lastAim:0,aimKey:'',premio:0,cent:0,bar:''};
 const netLocked=()=>NET.on&&(NET.wait||cur!==NET.me||state!=='aim');
-const locked=()=>!NET.on||netLocked();
+const locked=()=>TR.on?false:(!NET.on||netLocked());
 /* ---------- desenho ---------- */
 /* panos da mesa: 3 de graça, o resto na Loja do Seu Zé ou na Temporada.
    Estampas e torcidas usam tons fechados e as bolas ganham contorno, pra nenhuma bola sumir no pano */
@@ -1401,7 +1406,7 @@ function frame(now){
     acc+=el;
     while(acc>=1/60&&state==='moving'){
       acc-=1/60; step();
-      if(!balls.some(b=>!b.in&&(b.vx||b.vy))){ state='settle'; acc=0; if(RP.on){ rpDone(); break; } resolve(); if(NET.on) netAfter(); }
+      if(!balls.some(b=>!b.in&&(b.vx||b.vy))){ state='settle'; acc=0; if(RP.on){ rpDone(); break; } if(TR.on){ trDone(); break; } resolve(); if(NET.on) netAfter(); }
     }
   } else { acc=0; movingSince=0; }
   let roll=0; if(state==='moving') for(const b of balls) if(!b.in) roll+=Math.hypot(b.vx,b.vy);
@@ -1571,6 +1576,35 @@ document.getElementById('tomenu').addEventListener('click',toMenu);
 window.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!confirmEl.hidden) confirmEl.hidden=true; });
 let toastT=null; function toast(msg,ms){ const el=document.getElementById('toast'); el.textContent=msg; el.hidden=false; clearTimeout(toastT); toastT=setTimeout(()=>el.hidden=true,ms||1600); }
 
+/* ---------- treino ---------- */
+const TR={on:false,shots:0,best:0,cb:null};
+function trLeft(){ return balls.filter(b=>b.n!==0&&!b.in).length; }
+function trInfo(){ return {shots:TR.shots,left:trLeft(),best:TR.best}; }
+function trCard(){ const l=trLeft(), pg=document.querySelector('#p0 .pgroup'), mm=document.querySelector('#p0 .minis'); if(pg) pg.textContent=TR.shots?`${15-l} de 15 na caçapa`:'Sem regras e sem dinheiro'; if(mm) mm.innerHTML=''; }
+function trMsg(extra){ const l=trLeft(); trCard(); setStatus((extra?extra+' ':'')+`Tacada ${TR.shots} · <b>${15-l} de 15</b> bolas encaçapadas.`); if(TR.cb) TR.cb(trInfo()); }
+function trDone(){
+  TR.shots++; isBreak=false; cur=0;
+  const P=(shot&&shot.potted||[]).filter(n=>n!==0), scratch=cue.in;
+  if(scratch){ placeCue(HEAD-DR*0.5,TH/2,true); ballInHand=true; kitchenOnly=true; }
+  else { ballInHand=false; kitchenOnly=false; }
+  state='aim'; cards(); trCard();
+  if(trLeft()===0){
+    if(!TR.best||TR.shots<TR.best){ TR.best=TR.shots; try{ localStorage.setItem('sinuca-treino-melhor',String(TR.best)); }catch(e){} }
+    setStatus(`Mesa limpa em <b>${TR.shots} tacadas</b>! Toque em Recomeçar para arrumar de novo.`); if(TR.cb) TR.cb(Object.assign(trInfo(),{fim:true})); return;
+  }
+  trMsg(scratch?'A branca caiu: coloque na meia lua.':P.length?(P.length>1?`Caíram ${P.length}!`:'Caiu!'):'');
+}
+function trStart(o){
+  TR.on=true; TR.shots=0; TR.cb=(o&&o.onChange)||TR.cb; NET.on=false; RP.on=false;
+  try{ TR.best=+localStorage.getItem('sinuca-treino-melhor')||0; }catch(e){ TR.best=0; }
+  names[0]='Você'; names[1]='';
+  const el=document.querySelector('#p0 .pic'); if(el) el.textContent='V';
+  document.querySelector('#p0 .pname').textContent='Treino livre';
+  const p1=document.getElementById('p1'); if(p1) p1.style.display='none';
+  makeFelt(); layoutMode(); starter=1; newGame(); cur=0; groups=[null,null]; cards();
+  trCard();
+  setStatus('Treino livre: posicione a branca na meia lua e tacada. Nada aqui vale dinheiro.'); if(TR.cb) TR.cb(trInfo());
+}
 /* ---------- replay ---------- */
 const RP={on:false,list:[],i:-1,paused:false,t:null,cb:null};
 function rpPut(s){
@@ -1754,7 +1788,7 @@ window.SINUCA={
   restore:(s)=>{ if(!NET.on||!s||!(s.n>0)) return false; NET.wait=false; applySnap(s); NET.send('sync',{}); return true; },
   unwait:()=>{ if(NET.on&&NET.wait&&NET.turnNo===0){ NET.wait=false; NET.t0=performance.now(); setStatus(`<b>${names[cur]}</b> abre a partida.`); netSendState(); } },
   toast:(m,ms)=>toast(m,ms), goFull:()=>goFull(),
-  replay:(o)=>rpStart(o),
+  replay:(o)=>rpStart(o), treino:(o)=>trStart(o), trInfo:()=>trInfo(),
   rpGo:(i)=>{ RP.paused=false; rpShot(i); }, rpPause:(p)=>{ RP.paused=!!p; if(!p&&state!=='moving') rpDone(); }, rpInfo:()=>({i:RP.i,n:RP.list.length,paused:RP.paused,dev:RP.dev||0}),
 };
 applyCue(); new ResizeObserver(resize).observe(wrap);
@@ -1780,7 +1814,8 @@ const S=()=>window.SINUCA;
 /* qual mesa */
 const q=new URLSearchParams(location.search), m0=/^r(\d{1,3})$/.exec(q.get('mesa')||'');
 const RPID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(q.get('replay')||'')?q.get('replay'):null;
-if(!RPID&&(!m0||!VALORES.includes(+m0[1]))){ location.replace('./'); return; }
+const TREINO=q.get('treino')==='1';
+if(!RPID&&!TREINO&&(!m0||!VALORES.includes(+m0[1]))){ location.replace('./'); return; }
 const BAR=m0?'r'+m0[1]:'r1', CENT=m0?+m0[1]*100:100;
 if(q.has('v')){ q.delete('v'); history.replaceState(null,'',location.pathname+'?'+q.toString()); }
 
@@ -2006,6 +2041,21 @@ async function abrirReplay(){
   S().replay({names:nomes,eu,tacadas:tac,onStep:()=>pinta()});
 }
 
+/* ---------- treino ---------- */
+function iniciaTreino(){
+  document.title='Mesa de treino · Sinuca de Bar';
+  lob.hidden=true; lob.innerHTML='';
+  const mi=$('mesaInfo');
+  if(mi){ mi.innerHTML=`<small>Treino grátis</small><b>Mesa de treino</b><span>Sem adversário, sem regras e sem dinheiro.</span><span class="tr-st" id="trSt"></span><div class="tr-bts"><button type="button" data-tr="re">Recomeçar</button><a href="./#salao">Jogar valendo</a></div>`; mi.hidden=false; }
+  $('ct').textContent='Sair do treino?';
+  const cp=document.querySelector('#confirm p'); if(cp) cp.textContent='Nada aqui vale dinheiro. A mesa de treino fica aberta para quando você quiser voltar.';
+  $('stay').textContent='Continuar treinando'; $('leave').textContent='Voltar ao salão';
+  const re=document.createElement('button'); re.type='button'; re.className='play'; re.dataset.tr='re'; re.textContent='Arrumar a mesa de novo'; $('leave').before(re);
+  document.addEventListener('click',e=>{ if(e.target.closest('[data-tr="re"]')){ $('confirm').hidden=true; S().treino(); } });
+  window.__sair=()=>{ location.href='./'; };
+  S().treino({onChange:i=>{ const el=$('trSt'); if(el) el.textContent=`Tacadas: ${i.shots}`+(i.best?` · Seu recorde: ${i.best}`:''); if(i.fim) S().toast('Mesa limpa!',2200); }});
+}
+
 /* ---------- entrar ---------- */
 async function entrar(user){
   uid=user.id;
@@ -2018,6 +2068,7 @@ async function entrar(user){
     if(r&&r.id){ if(r.bar===BAR||r.status==='jogando'){ onRow(r,false); return; } try{ await rpc('levantar',{pid:r.id}); }catch(e){} } }catch(e){}
   sentar();
 }
+if(TREINO){ iniciaTreino(); return; }
 telaBusca();
 if(!window.supabase){ errMsg='Não consegui carregar o sistema. Confira sua internet e recarregue a página.'; telaBusca(); return; }
 sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,lock:(n,t,fn)=>fn()}});

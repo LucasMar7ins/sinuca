@@ -139,6 +139,23 @@ header{position:sticky;top:0;z-index:40;padding-top:env(safe-area-inset-top,0px)
 .rank{padding-block:60px 70px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:50px;align-items:start}
 .rank h2{margin:10px 0 14px;font:600 clamp(40px,5.4vw,60px)/.98 var(--serif);text-wrap:balance}
 .rank p{margin:0;color:var(--tx2);max-width:44ch}
+.treino{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:22px;margin-top:6px;padding:22px 24px;border:1px solid var(--line2);background:linear-gradient(90deg,rgba(184,154,98,.10),transparent 70%)}
+.treino .bola{width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff 0 8%,#F2ECDD 9% 55%,#CFC6B2 100%);box-shadow:0 6px 14px rgba(0,0,0,.35)}
+.treino h3{margin:0 0 4px;font:600 24px/1.1 var(--serif)}
+.treino p{margin:0;color:var(--tx2);font-size:14px;max-width:60ch}
+.treino .go{min-height:48px;padding:0 22px;display:inline-grid;place-items:center;text-decoration:none;white-space:nowrap}
+.resp{padding-block:10px 64px}
+.resp-in{border-top:1px solid var(--line);padding-top:40px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:start}
+.resp h2{margin:10px 0 12px;font:600 clamp(32px,4vw,44px)/1.02 var(--serif);text-wrap:balance}
+.resp p{margin:0;color:var(--tx2);max-width:42ch}
+.resp-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.resp-l li{padding:16px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:4px;min-width:0}
+.resp-l b{font-size:15px;font-weight:600}
+.resp-l span{font-size:14px;color:var(--tx2)}
+.resp-bts{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.resp-bts .go,.resp-bts .sec2{min-height:46px;padding:0 20px;display:inline-grid;place-items:center;text-decoration:none}
+@media (max-width:860px){ .treino{grid-template-columns:minmax(0,1fr);gap:14px;padding:20px} .treino .bola{display:none} .resp-in{grid-template-columns:minmax(0,1fr);gap:22px} }
+@media (max-width:520px){ .resp-l{grid-template-columns:minmax(0,1fr)} }
 .relogio{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);background:var(--bg2);padding:16px 20px;margin-bottom:14px}
 .relogio b{font-weight:500}
 .relogio small{display:block;color:var(--mut);font-size:12px}
@@ -378,6 +395,7 @@ footer ul a:hover,footer ul button:hover{color:var(--tx)}
       <a href="#salao" aria-current="page">Mesas</a>
       <a href="#ranking">Ranking</a>
       <a href="como-funciona.html">Como funciona</a>
+      <a href="justo.html">Por que é justo</a>
     </nav>
     <div class="acts" id="actsOut">
       <button class="btn entrar" type="button" data-auth="in">Entrar</button>
@@ -407,7 +425,7 @@ footer ul a:hover,footer ul button:hover{color:var(--tx)}
     </div>
     <div class="strip">
       <div class="online"><i></i><span id="nOn">Salão aberto</span></div>
-      <a class="comof" href="como-funciona.html">Como funciona</a>
+      <span style="display:flex;gap:18px;flex-wrap:wrap"><a class="comof" href="jogar.html?treino=1">Treinar grátis</a><a class="comof" href="como-funciona.html">Como funciona</a></span>
     </div>
   </div>
 
@@ -416,17 +434,39 @@ footer ul a:hover,footer ul button:hover{color:var(--tx)}
       <div><span class="k">Bola 8</span><h2 id="t8">Mesas abertas</h2><p id="sub8">Um contra um. Os dois pagam a entrada, quem mata a oito leva o pote.</p></div>
     </div>
     <div class="grid" id="tr8"></div>
+    <div class="treino">
+      <i class="bola" aria-hidden="true"></i>
+      <div><h3>Nunca jogou aqui? Treine de graça.</h3><p>Mesa de verdade, com a mesma física das partidas, sem adversário e sem dinheiro. Não precisa de conta.</p></div>
+      <a class="go" href="jogar.html?treino=1">Abrir mesa de treino</a>
+    </div>
   </section>
 
   <section id="ranking" class="wrap rank" aria-labelledby="tr">
     <div>
       <span class="k">Ranking da semana</span>
       <h2 id="tr">Quem manda no salão</h2>
-      <p>Cada vitória sobe sua moral e cada derrota desce. O ranking zera toda segunda, e o campeão da semana usa o Taco da Coroa até alguém tomar.</p>
+      <p>Cada vitória sobe sua moral e cada derrota desce. O ranking zera toda segunda, então toda semana dá para chegar ao topo.</p>
     </div>
     <div>
       <div class="relogio"><div><b>Encerra em</b><small>Segunda, 00:00</small></div><div class="cx num" id="cx"></div></div>
       <div class="lousa" id="lousa"><div class="vz">Carregando a lousa…</div></div>
+    </div>
+  </section>
+
+  <section class="wrap resp" id="responsavel" aria-labelledby="t-resp">
+    <div class="resp-in">
+      <div>
+        <span class="k">Jogo responsável</span>
+        <h2 id="t-resp">Quem decide o limite é você</h2>
+        <p>Sinuca é diversão. Quando deixa de ser, o salão te ajuda a parar. Proibido para menores de 18 anos.</p>
+        <div class="resp-bts"><button class="go" type="button" data-limites>Definir meus limites</button><a class="sec2" href="justo.html">Por que é justo</a></div>
+      </div>
+      <ul class="resp-l">
+        <li><b>Limites</b><span>Quanto depositar por dia e por mês, e a mesa mais cara em que você senta.</span></li>
+        <li><b>Pausa</b><span>Trave as mesas a dinheiro por 24 horas, 7 ou 30 dias. Não dá para voltar atrás antes do fim.</span></li>
+        <li><b>Autoexclusão</b><span>Feche as mesas a dinheiro para você de vez. Seu saldo continua disponível para saque.</span></li>
+        <li><b>Precisa conversar?</b><span>O CVV atende de graça, 24 horas, pelo telefone 188 ou em cvv.org.br.</span></li>
+      </ul>
     </div>
   </section>
 </main>
@@ -438,9 +478,9 @@ footer ul a:hover,footer ul button:hover{color:var(--tx)}
         <a class="marca" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="none" stroke="#B89A62" stroke-width="1"/><circle cx="20" cy="20" r="15.5" fill="#1E1C18" stroke="#B89A62" stroke-width=".6"/><circle cx="20" cy="20" r="7" fill="#E9E3D6"/><text x="20" y="24.6" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-weight="700" font-size="13" fill="#1E1C18">8</text></svg><span><b>Sinuca de Bar</b><small>Salão de sinuca</small></span></a>
         <p style="margin:16px 0 0;color:var(--tx2);max-width:30ch;font-size:14px">Sinuca bola 8 contra gente de verdade. Quem joga melhor leva.</p>
       </div>
-      <div><h4>No salão</h4><ul><li><a href="#salao">Mesas abertas</a></li><li><a href="#ranking">Ranking</a></li><li><a href="como-funciona.html#regras">Regras da Bola 8</a></li></ul></div>
+      <div><h4>No salão</h4><ul><li><a href="#salao">Mesas abertas</a></li><li><a href="jogar.html?treino=1">Mesa de treino</a></li><li><a href="#ranking">Ranking</a></li><li><a href="como-funciona.html#regras">Regras da Bola 8</a></li></ul></div>
       <div><h4>Sua conta</h4><ul><li><button type="button" data-cart>Carteira</button></li><li><button type="button" data-ajuda>Falar com o bar</button></li></ul></div>
-      <div><h4>Legal</h4><ul><li><a href="como-funciona.html">Como funciona</a></li><li><a href="privacidade.html#termos">Termos de uso</a></li><li><a href="privacidade.html#privacidade">Política de privacidade</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="como-funciona.html">Como funciona</a></li><li><a href="justo.html">Por que é justo</a></li><li><a href="justo.html#responsavel">Jogo responsável</a></li><li><a href="privacidade.html#termos">Termos de uso</a></li><li><a href="privacidade.html#privacidade">Política de privacidade</a></li></ul></div>
       <div><h4>Aplicativo <span class="breve">EM BREVE</span></h4><div class="lojas">
         <div class="loja"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg><div><small>Baixar na</small><b>App Store</b></div></div>
         <div class="loja"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.3c-.3.3-.4.7-.4 1.2v17c0 .5.1.9.4 1.2l9.5-9.7-9.5-9.7zm10.6 10.8 2.6 2.6-11.3 6.4c-.3.2-.6.2-.9.2l9.6-9.2zm0-2.2L4.6 1.7c.3 0 .6 0 .9.2l11.3 6.4-2.6 2.6zm3.6 4.3-2.9-2.9 2.9-2.9 3.3 1.9c.9.5.9 1.4 0 1.9l-3.3 2z"/></svg><div><small>Disponível no</small><b>Google Play</b></div></div>
@@ -545,11 +585,11 @@ footer ul a:hover,footer ul button:hover{color:var(--tx)}
 
       <div data-pcab="saldo" style="display:flex;flex-direction:column;gap:16px">
         <div class="cnum"><div><small>Saldo</small><b id="cSaldo">R$ 0,00</b></div><div><small>Pode sacar</small><b id="cDisp">R$ 0,00</b></div><div><small>Em saque</small><b id="cEmSaque">R$ 0,00</b></div></div>
-        <p class="dica" id="cDica" style="margin:0;font-size:13px;color:var(--mut)">Depósito por Pix pode ser sacado 24 h depois de entrar. Prêmios de mesa saem na hora.</p>
+        <p class="dica" id="cDica" style="margin:0;font-size:13px;color:var(--mut)">Depósito por Pix pode ser sacado 24 h depois de entrar. Prêmios de mesa saem na hora. Saque pago em até 24 horas.</p>
         <div class="cbts"><button class="go" type="button" id="cDep">Depositar</button><button class="sec2" type="button" id="cSacar">Sacar</button></div>
 
         <div id="vSaque" hidden style="display:flex;flex-direction:column;gap:14px">
-          <div class="campo"><label for="sVal">Quanto sacar</label><input id="sVal" inputmode="decimal" autocomplete="off" placeholder="0,00"><span class="dica">Mínimo R$ 20,00. O Pix vai para a chave CPF do seu cadastro.</span></div>
+          <div class="campo"><label for="sVal">Quanto sacar</label><input id="sVal" inputmode="decimal" autocomplete="off" placeholder="0,00"><span class="dica">Mínimo R$ 20,00. O Pix vai para a chave CPF do seu cadastro. Cada saque é conferido por uma pessoa e pago em até 24 horas, normalmente no mesmo dia.</span></div>
           <div id="vMfa" hidden style="display:flex;flex-direction:column;gap:12px">
             <div class="aviso" id="mfaTx">Para sacar, confirme com o código de 6 números do seu aplicativo autenticador.</div>
             <div class="qr" id="mfaQr" hidden><img id="mfaImg" alt="QR code para o aplicativo autenticador"><div style="display:flex;flex-direction:column;gap:8px;min-width:0"><span style="font-size:13px;color:var(--tx2)">Abra o Google Authenticator, Microsoft Authenticator ou outro app de código, toque em adicionar e leia o QR code. Sem câmera, digite a chave:</span><code id="mfaSec"></code></div></div>
@@ -810,7 +850,7 @@ async function entrou(){
   $('avBtn').textContent=(nick||user.email||'?').trim().charAt(0)||'?'; $('mNick').textContent=nick||'Jogador'; $('mMail').textContent=user.email||'';
   try{ const r=await sb.rpc('meu_cadastro'); cad=r.error?null:r.data; }catch(e){ cad=null; }
   await carregaCart(); vigiaPartida();
-  try{ const q=new URLSearchParams(location.search); if(q.get('abrir')==='partidas'){ history.replaceState(null,'',location.pathname+location.hash); abreCart('partidas'); } }catch(e){}
+  try{ const q=new URLSearchParams(location.search); const ab=q.get('abrir'); if(ab==='partidas'||ab==='limites'){ history.replaceState(null,'',location.pathname+location.hash); abreCart(ab); } }catch(e){}
   try{ const v=localStorage.getItem('sinuca-volta-jogo'); if(v){ localStorage.removeItem('sinuca-volta-jogo'); location.href='jogar.html'+v; return; } }catch(e){}
   try{ sb.rpc('sou_admin').then(({data})=>{ if(data===true&&!$('mPainel')){ const a=document.createElement('a'); a.id='mPainel'; a.setAttribute('role','menuitem'); a.href='painel.html'; a.textContent='Painel do dono'; $('menu').querySelector('.who').after(a); } },()=>{}); }catch(e){}
   try{ const ap=localStorage.getItem('sinuca-ap'); if(ap) sb.rpc('minha_origem',{aparelho:ap}).then(()=>{},()=>{}); }catch(e){}
@@ -818,7 +858,8 @@ async function entrou(){
 function seguePend(){ const p=pend; pend=null; if(!p) return;
   if(p.tipo==='mesa') sentar(p.v);
   else if(p.tipo==='dep') abreDep();
-  else if(p.tipo==='cart') abreCart(); }
+  else if(p.tipo==='cart') abreCart();
+  else if(p.tipo==='lim') abreCart('limites'); }
 function sentar(v){
   if(cad&&!cad.feito){ pend={tipo:'mesa',v}; return abreAuth('dados'); }
   const l=cart&&cart.limites||{};
@@ -880,7 +921,7 @@ async function abreCart(aba){ $('menu').hidden=true;
   cab(aba||'saldo'); $('vSaque').hidden=true; $('vMfa').hidden=true; $('pConf').hidden=true; ['sMsg','lMsg','pMsg'].forEach(i=>{ $(i).textContent=''; $(i).className='msg'; });
   pintaCart(); abre('ovCart'); await carregaCart(); }
 function avisaCart(t,aba){ abreCart(aba||'saldo').then(()=>{ const m=$(aba==='limites'?'lMsg':'sMsg'); if(aba!=='limites') $('vSaque').hidden=true; m.className='msg err'; m.textContent=t; if(aba!=='limites'){ $('cDica').textContent=t; $('cDica').style.color='var(--err)'; setTimeout(()=>$('cDica').style.color='',4000); } }); }
-document.addEventListener('click',e=>{ if(e.target.closest('[data-cart]')){ e.preventDefault(); abreCart(); } });
+document.addEventListener('click',e=>{ if(e.target.closest('[data-cart]')){ e.preventDefault(); abreCart(); } if(e.target.closest('[data-limites]')){ e.preventDefault(); if(!user){ pend={tipo:'lim'}; return abreAuth('in'); } abreCart('limites'); } });
 $('cDep').onclick=()=>{ if(cad&&!cad.feito){ pend={tipo:'dep'}; return abreAuth('dados'); } abreDep(); };
 $('cSacar').onclick=()=>{ if(cad&&!cad.feito){ pend={tipo:'cart'}; return abreAuth('dados'); } const v=$('vSaque'); v.hidden=!v.hidden; if(!v.hidden){ $('sVal').value=cart&&cart.disponivel>=2000?String(cart.disponivel/100).replace('.',','):''; $('sVal').focus(); } };
 
