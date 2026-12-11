@@ -1,0 +1,42 @@
+name: Alertas do painel do dono
+# A cada 15 minutos pergunta ao banco se tem saque, disputa ou diferença no caixa esperando.
+# Se tiver, abre uma issue neste repositório (o GitHub manda e-mail e aviso no app para o dono).
+# Quando tudo é resolvido, a issue é fechada sozinha. A issue não traz nenhum dado de jogador.
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+permissions:
+  issues: write
+jobs:
+  checar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Perguntar ao banco
+        id: banco
+        run: |
+          r=$(curl -s -X POST "https://glocaglnqshjrcndeaom.supabase.co/rest/v1/rpc/alertas_resumo" \
+            -H "apikey: ${ANON}" -H "Authorization: Bearer ${ANON}" -H "Content-Type: application/json" -d '{}')
+          echo "resposta: $r"
+          echo "pendente=$(echo "$r" | jq -r '.pendente // empty')" >> "$GITHUB_OUTPUT"
+          echo "chave=$(echo "$r" | jq -r '.chave // empty')" >> "$GITHUB_OUTPUT"
+        env:
+          ANON: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imdsb2NhZ2xucXNoanJjbmRlYW9tIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIzNDY3NzMsImV4cCI6MjEwNzkyMjc3M30.9Lbp6MIKnsw20LYMPWrsll1aJT75xrO-Hr3Q-5A8aWU
+      - name: Abrir ou fechar o aviso
+        if: steps.banco.outputs.pendente != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PENDENTE: ${{ steps.banco.outputs.pendente }}
+          CHAVE: ${{ steps.banco.outputs.chave }}
+        run: |
+          gh label create alerta-painel --color B89A62 --description "Aviso automático do painel do dono" --force >/dev/null
+          abertas=$(gh issue list --label alerta-painel --state open --json number,body --jq '.[] | "\(.number) \(.body)"')
+          if [ "$PENDENTE" = "true" ]; then
+            if echo "$abertas" | grep -q "chave: $CHAVE"; then echo "já avisado"; exit 0; fi
+            for n in $(echo "$abertas" | awk '{print $1}'); do gh issue close "$n" --comment "Substituído por um aviso mais novo." >/dev/null; done
+            gh issue create --label alerta-painel --title "Painel do dono: tem coisa esperando você" \
+              --body "$(printf 'Tem saque, disputa ou diferença no caixa esperando a sua decisão.\n\nAbra o painel: https://lucasmar7ins.github.io/sinuca/painel.html\n\nEste aviso fecha sozinho quando tudo for resolvido.\n\n<!-- chave: %s -->' "$CHAVE")"
+          else
+            for n in $(echo "$abertas" | awk '{print $1}'); do gh issue close "$n" --comment "Tudo resolvido no painel." >/dev/null; done
+          fi

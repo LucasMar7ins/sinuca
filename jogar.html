@@ -1866,7 +1866,8 @@ function startHb(){
     if(!M) return;
     try{
       const r=await rpc('sinal',{pid:M.row.id});
-      if(!r||!M||r.id!==M.row.id) return;
+      if(!r||!M) return;
+      if(r.id!==M.row.id){ if(M.phase==='wait'&&r.status==='jogando'){ const velho=M; M=null; clearInterval(velho.hb); if(velho.ch) try{ sb.removeChannel(velho.ch); }catch(e){} onRow(r,true); avisarChegada(r.apelido1); } return; }
       if(M.phase==='wait'&&r.status==='jogando'){ M.row=r; play(true); return; }
       if(r.status==='fim'||r.status==='cancelada'||r.status==='disputa'){ finished(r); return; }
       M.row=r;
