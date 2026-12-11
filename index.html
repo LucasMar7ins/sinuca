@@ -7,6 +7,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>Sinuca de Bar · salão de sinuca online</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sinuca de Bar">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Sinuca de Bar · bola 8 on-line valendo">
+<meta property="og:description" content="Um contra um, contra gente de verdade. Mesas de R$ 1 a R$ 100. Para maiores de 18.">
+<meta property="og:url" content="https://lucasmar7ins.github.io/sinuca/">
+<meta property="og:image" content="https://lucasmar7ins.github.io/sinuca/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mesa de sinuca sob uma luminária, com o nome Sinuca de Bar">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sinuca de Bar · bola 8 on-line valendo">
+<meta name="twitter:description" content="Um contra um, contra gente de verdade. Mesas de R$ 1 a R$ 100. Para maiores de 18.">
+<meta name="twitter:image" content="https://lucasmar7ins.github.io/sinuca/og.jpg">
 <meta name="description" content="Mesas de sinuca bola 8 contra gente de verdade. Escolha a mesa pelo valor, mate a 8 antes do outro e leve o pote.">
 <meta name="theme-color" content="#2B2924">
 <link rel="manifest" href="manifest.webmanifest">
@@ -258,8 +272,10 @@ footer ul a:hover,footer ul button:hover{color:var(--tx)}
 .ext li b.menos{color:var(--tx2)}
 .ext .vz{color:var(--mut);font-size:14px;padding:18px 0;display:block}
 .ext li .tag,.tag{display:inline-block;font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;padding:3px 7px;border:1px solid var(--line2);color:var(--tx2);margin-left:6px;vertical-align:1px}
-.tag.ok{border-color:rgba(141,184,154,.5);color:var(--ok)}
-.tag.err{border-color:rgba(224,133,122,.5);color:var(--err)}
+.tag.ok,.ext li .tag.ok{border-color:rgba(141,184,154,.5);color:var(--ok)}
+.tag.err,.ext li .tag.err{border-color:rgba(224,133,122,.5);color:var(--err)}
+.ext li b.txt{font:500 13px Inter,system-ui,sans-serif;color:var(--mut);text-align:right;max-width:120px}
+@media (max-width:480px){ .cabas{gap:14px} .cabas button{letter-spacing:.12em;font-size:10.5px} }
 .qr{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center}
 .qr img{width:150px;height:150px;background:#fff;padding:8px;border-radius:2px}
 .qr code{display:block;word-break:break-all;font-size:12px;color:var(--tx2);background:#25231E;border:1px solid var(--line);padding:8px}
@@ -510,6 +526,7 @@ footer ul a:hover,footer ul button:hover{color:var(--tx)}
       <div class="aviso" id="cTeste" hidden>Modo de teste. O saldo aqui é de mentira e nenhum Pix de verdade entra ou sai.</div>
       <div class="cabas" role="tablist" aria-label="Carteira">
         <button type="button" role="tab" data-cab="saldo" aria-selected="true">Saldo</button>
+        <button type="button" role="tab" data-cab="partidas" aria-selected="false">Partidas</button>
         <button type="button" role="tab" data-cab="extrato" aria-selected="false">Extrato</button>
         <button type="button" role="tab" data-cab="limites" aria-selected="false">Limites</button>
       </div>
@@ -532,6 +549,7 @@ footer ul a:hover,footer ul button:hover{color:var(--tx)}
         <div id="cSaques"></div>
       </div>
 
+      <div data-pcab="partidas" hidden><ul class="ext" id="cPart"></ul></div>
       <div data-pcab="extrato" hidden><ul class="ext" id="cExt"></ul></div>
 
       <div data-pcab="limites" hidden style="display:flex;flex-direction:column;gap:16px">
@@ -823,7 +841,27 @@ function pintaCart(){
   const pa=l.pausa_ate&&new Date(l.pausa_ate)>new Date();
   $('pTx').textContent=l.autoexcluido?'Sua conta está autoexcluída das mesas a dinheiro.':pa?'Você está em pausa até '+quando(l.pausa_ate)+'. Dá para estender, não para encurtar.':'Pausa trava depósitos e mesas a dinheiro pelo tempo escolhido. Não dá para desfazer antes do fim. Seu saldo continua seu e você pode sacar.';
   $('axGo').disabled=!!l.autoexcluido; }
-function cab(n){ document.querySelectorAll('[data-cab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.cab===n))); document.querySelectorAll('[data-pcab]').forEach(p=>p.hidden=p.dataset.pcab!==n); }
+
+/* minhas partidas: o banco só deixa cada um ler as próprias */
+async function carregaPartidas(){
+  const el=$('cPart'); if(!sb||!user) return;
+  if(!el.children.length) el.innerHTML='<li style="display:block"><span class="vz">Carregando…</span></li>';
+  let rows=[];
+  try{ const {data,error}=await sb.from('partidas').select('id,bar,status,j1,j2,apelido1,apelido2,vencedor,centavos,premio_cent,terminada_em,iniciada_em')
+      .in('status',['fim','cancelada','disputa']).order('terminada_em',{ascending:false}).limit(30); if(error) throw error; rows=(data||[]).filter(r=>r.j2&&r.centavos>0); }
+  catch(e){ el.innerHTML='<li style="display:block"><span class="vz">Não consegui carregar suas partidas agora. Tente de novo em instantes.</span></li>'; return; }
+  if(!rows.length){ el.innerHTML='<li style="display:block"><span class="vz">Nenhuma partida ainda. Quando você jogar, cada partida aparece aqui com o resultado e o valor.</span></li>'; return; }
+  el.innerHTML=rows.map(r=>{
+    const eu=r.j1===user.id?0:1, adv=eu===0?r.apelido2:r.apelido1, mesa=brl(r.centavos/100).replace(',00','');
+    let tag, k, val, cls;
+    if(r.status==='disputa'){ tag='Em revisão'; k=''; val='Pote guardado'; cls='txt'; }
+    else if(r.status==='cancelada'){ tag='Anulada'; k=''; val='Entrada devolvida'; cls='txt'; }
+    else if(r.vencedor===eu){ tag='Venceu'; k='ok'; const liq=(r.premio_cent||0)-r.centavos; val='+ '+brl(liq/100); cls='mais'; }
+    else { tag='Perdeu'; k='err'; val='− '+brl(r.centavos/100); cls='menos'; }
+    return `<li><span>x ${esc(adv||'?')}<span class="tag ${k}">${tag}</span></span><small>Mesa de ${mesa} · ${quando(r.terminada_em||r.iniciada_em)}</small><b class="${cls}">${val}</b></li>`;
+  }).join('');
+}
+function cab(n){ if(n==='partidas') carregaPartidas(); document.querySelectorAll('[data-cab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.cab===n))); document.querySelectorAll('[data-pcab]').forEach(p=>p.hidden=p.dataset.pcab!==n); }
 document.querySelectorAll('[data-cab]').forEach(b=>b.onclick=()=>cab(b.dataset.cab));
 async function abreCart(aba){ $('menu').hidden=true;
   if(!user){ pend={tipo:'cart'}; return abreAuth('in'); }
