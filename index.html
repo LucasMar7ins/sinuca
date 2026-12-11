@@ -267,6 +267,14 @@ footer ul a:hover,footer ul button:hover{color:var(--tx)}
 .msg.err{color:var(--err)}
 .msg.ok{color:var(--ok)}
 .troca{text-align:center;color:var(--tx2);font-size:14px;margin:0}
+.gbtn{width:100%;min-height:50px;display:flex;align-items:center;justify-content:center;gap:12px;border:1px solid var(--line2);background:#F5F1E8;color:#1F1F1F;font:600 15px Inter,system-ui,sans-serif;border-radius:2px;cursor:pointer}
+.gbtn:hover{background:#fff}
+.gbtn svg{flex:none}
+.ou{display:flex;align-items:center;gap:12px;color:var(--mut);font-size:12px;margin:16px 0 2px}
+.ou::before,.ou::after{content:"";flex:1;height:1px;background:var(--line)}
+.lousa a.n{color:inherit;text-decoration:none}
+.lousa a.n:hover{color:var(--ouro2)}
+.ext li span a.adv{color:inherit;text-decoration:none;border-bottom:1px solid var(--line2)}
 .troca button,.lnk{border:0;background:none;padding:0;color:var(--ouro2);font-weight:500;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(214,190,140,.4)}
 .lnk{align-self:flex-end;font-size:13px;margin-top:-6px}
 .seguro{display:flex;align-items:center;justify-content:center;gap:7px;font-size:11px;letter-spacing:.06em;color:var(--mut);margin:0}
@@ -410,6 +418,7 @@ footer ul a:hover,footer ul button:hover{color:var(--tx)}
   <div class="wrap" style="position:relative"><div class="menu" id="menu" role="menu" hidden>
     <div class="who"><b id="mNick">…</b><small id="mMail"></small></div>
     <button role="menuitem" type="button" data-cart>Carteira</button>
+    <a role="menuitem" id="mPerfil" href="perfil.html">Meu perfil</a>
     <button role="menuitem" type="button" data-conta>Minha conta</button>
     <button role="menuitem" type="button" data-ajuda>Falar com o bar</button>
     <a role="menuitem" href="como-funciona.html">Como funciona</a>
@@ -507,6 +516,10 @@ footer ul a:hover,footer ul button:hover{color:var(--tx)}
       <h4 id="aTit">Crie sua conta</h4>
       <p class="lead" id="aLead">Leva um minuto. Depois é só o CPF e o celular.</p>
       <div class="escolhida" id="aEsc" hidden></div>
+      <div id="gBox" hidden>
+        <button type="button" class="gbtn" id="gGo"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-5 2.3-8.2 2.3-6.2 0-11.5-4.1-13.4-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg><span id="gTx">Continuar com Google</span></button>
+        <div class="ou"><span>ou com e-mail</span></div>
+      </div>
 
       <div id="vUp">
         <div style="display:flex;flex-direction:column;gap:16px">
@@ -522,6 +535,7 @@ footer ul a:hover,footer ul button:hover{color:var(--tx)}
 
       <div id="vDados" hidden>
         <div style="display:flex;flex-direction:column;gap:16px">
+          <div class="campo" id="dApC" hidden><label for="dAp">Apelido na mesa</label><input id="dAp" autocomplete="nickname" maxlength="16" placeholder="Como vão te chamar no salão"><span class="dica">De 3 a 16 letras ou números. Aparece na mesa, no ranking e no seu perfil.</span></div>
           <div class="campo"><label for="dCpf">CPF</label><input id="dCpf" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00" maxlength="14"><span class="dica">Uma conta por CPF. É nele que o Pix entra e sai.</span></div>
           <div class="dois">
             <div class="campo"><label for="dNasc">Nascimento</label><input id="dNasc" inputmode="numeric" autocomplete="bday" placeholder="dd/mm/aaaa" maxlength="10"></div>
@@ -762,12 +776,21 @@ function setAm(m){
   $('aBig').textContent=t.big; $('aBigP').textContent=t.p; $('aTit').textContent=t.tit; $('aLead').textContent=t.lead; $('aGo').textContent=t.go; $('aTroca').innerHTML=t.troca; $('aTroca').hidden=!t.troca;
   $('aPasso').hidden=!t.passo; $('aPassoTx').textContent=t.passo+' DE 2'; $('aPasso2').classList.toggle('on',t.passo===2);
   $('vUp').hidden=m!=='up'; $('vDados').hidden=m!=='dados'; $('vIn').hidden=m!=='in'; $('vReset').hidden=m!=='reset';
+  $('gBox').hidden=!(GOOGLE_ON&&(m==='up'||m==='in')); $('gTx').textContent=m==='up'?'Criar conta com Google':'Entrar com Google';
+  $('dApC').hidden=!(m==='dados'&&precisaAp);
   document.querySelectorAll('[data-eye]').forEach(b=>mostra(b,false)); forca(); pintaEscolhida();
 }
 function pintaEscolhida(){ const e=$('aEsc');
   if(pend&&pend.tipo==='mesa'){ e.innerHTML=`Mesa escolhida: entrada de <b>${brl(pend.v)}</b>, quem vence leva <b>${brl(2*pend.v*(1-TAXA))}</b>.`; e.hidden=false; }
   else e.hidden=true; }
 function abreAuth(m){ setAm(m); abre('ovAuth'); }
+let GOOGLE_ON=false;
+fetch(SUPABASE_URL+'/auth/v1/settings',{headers:{apikey:SUPABASE_ANON_KEY}}).then(r=>r.ok?r.json():null).then(j=>{ GOOGLE_ON=!!(j&&j.external&&j.external.google); if(GOOGLE_ON&&!$('ovAuth').hidden) setAm(am); }).catch(()=>{});
+$('gGo').onclick=async()=>{ if(!sb) return say('Sem conexão com o salão. Recarregue a página.');
+  try{ if(pend) sessionStorage.setItem('sinuca-pend',JSON.stringify(pend)); }catch(e){}
+  $('gGo').disabled=true;
+  const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
+  if(error){ $('gGo').disabled=false; say(tr(error)); } };
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-am]'); if(b){ e.preventDefault(); setAm(b.dataset.am); const f=[...$('fAuth').querySelectorAll('input')].find(i=>i.offsetParent); if(f) f.focus(); } });
 document.querySelectorAll('[data-auth]').forEach(b=>b.onclick=()=>{ pend=null; abreAuth(b.dataset.auth); });
 $('esqueci').onclick=()=>{ setAm('reset'); $('rMail').value=$('iMail').value; $('rMail').focus(); };
@@ -825,6 +848,12 @@ $('fAuth').addEventListener('submit',async ev=>{
       $('iPass').value=''; user=data.user; await entrou();
       if(cad&&!cad.feito&&pend&&(pend.tipo==='mesa'||pend.tipo==='dep')) setAm('dados'); else { fecha(); seguePend(); }
     }else if(am==='dados'){
+      if(precisaAp){ const ap=$('dAp').value.trim();
+        if(!/^[\p{L}\p{N} _.-]{3,16}$/u.test(ap)){ go.disabled=false; return invalida('dAp','O apelido precisa de 3 a 16 letras ou números.'); }
+        const r=await sb.rpc('escolher_apelido',{nome:ap});
+        if(r.error){ go.disabled=false; const m=r.error.message||''; return invalida('dAp',/dono/.test(m)?'Esse apelido já tem dono. Tente outro.':/permitido|inválido/.test(m)?'Esse apelido não é permitido. Escolha outro.':tr(r.error)); }
+        precisaAp=false; nick=r.data||ap; $('mNick').textContent=nick; $('avBtn').textContent=nick.charAt(0); pintaPerfil();
+        if(cad&&cad.feito){ fecha(); seguePend(); go.disabled=false; return; } }
       const c=so($('dCpf').value), n=nascData($('dNasc').value), cel=so($('dCel').value);
       if(!cpfOk(c)){ go.disabled=false; return invalida('dCpf','Esse CPF não é válido. Confira os números.'); }
       if(!n||n.getFullYear()<1900){ go.disabled=false; return invalida('dNasc','Digite a data no formato dd/mm/aaaa.'); }
@@ -844,11 +873,19 @@ $('fAuth').addEventListener('submit',async ev=>{
 });
 
 /* ---------- depois de entrar ---------- */
+let precisaAp=false;
+function pintaPerfil(){ const a=$('mPerfil'); if(a) a.href='perfil.html?a='+encodeURIComponent(nick||''); }
 async function entrou(){
   $('actsOut').hidden=true; $('actsIn').hidden=false;
   try{ const {data}=await sb.from('perfis').select('apelido').eq('id',user.id).maybeSingle(); nick=(data&&data.apelido)||(user.user_metadata&&user.user_metadata.apelido)||''; }catch(e){}
   $('avBtn').textContent=(nick||user.email||'?').trim().charAt(0)||'?'; $('mNick').textContent=nick||'Jogador'; $('mMail').textContent=user.email||'';
   try{ const r=await sb.rpc('meu_cadastro'); cad=r.error?null:r.data; }catch(e){ cad=null; }
+  try{ const r=await sb.rpc('precisa_apelido'); precisaAp=!r.error&&r.data===true; }catch(e){ precisaAp=false; }
+  pintaPerfil();
+  let pp=null; try{ pp=sessionStorage.getItem('sinuca-pend'); if(pp){ sessionStorage.removeItem('sinuca-pend'); pp=JSON.parse(pp); } }catch(e){ pp=null; }
+  if(pp) pend=pp;
+  if(precisaAp){ abreAuth('dados'); say('Falta pouco: escolha seu apelido e complete seus dados.','ok'); }
+  else if(pp){ if(cad&&!cad.feito&&(pp.tipo==='mesa'||pp.tipo==='dep')) abreAuth('dados'); else seguePend(); }
   await carregaCart(); vigiaPartida();
   try{ const q=new URLSearchParams(location.search); const ab=q.get('abrir'); if(ab==='partidas'||ab==='limites'){ history.replaceState(null,'',location.pathname+location.hash); abreCart(ab); } }catch(e){}
   try{ const v=localStorage.getItem('sinuca-volta-jogo'); if(v){ localStorage.removeItem('sinuca-volta-jogo'); location.href='jogar.html'+v; return; } }catch(e){}
@@ -911,7 +948,7 @@ async function carregaPartidas(){
     else if(r.status==='cancelada'){ tag='Anulada'; k=''; val='Entrada devolvida'; cls='txt'; }
     else if(r.vencedor===eu){ tag='Venceu'; k='ok'; const liq=(r.premio_cent||0)-r.centavos; val='+ '+brl(liq/100); cls='mais'; }
     else { tag='Perdeu'; k='err'; val='− '+brl(r.centavos/100); cls='menos'; }
-    return `<li><span>x ${esc(adv||'?')}<span class="tag ${k}">${tag}</span></span><small>Mesa de ${mesa} · ${quando(r.terminada_em||r.iniciada_em)} · <a href="jogar.html?replay=${r.id}">Ver replay</a> · <button type="button" data-ajuda="${r.id}">Reclamar</button></small><b class="${cls}">${val}</b></li>`;
+    return `<li><span>x ${adv?`<a class="adv" href="perfil.html?a=${encodeURIComponent(adv)}">${esc(adv)}</a>`:'?'}<span class="tag ${k}">${tag}</span></span><small>Mesa de ${mesa} · ${quando(r.terminada_em||r.iniciada_em)} · <a href="jogar.html?replay=${r.id}">Ver replay</a> · <button type="button" data-ajuda="${r.id}">Reclamar</button></small><b class="${cls}">${val}</b></li>`;
   }).join('');
 }
 function cab(n){ if(n==='partidas') carregaPartidas(); document.querySelectorAll('[data-cab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.cab===n))); document.querySelectorAll('[data-pcab]').forEach(p=>p.hidden=p.dataset.pcab!==n); }
@@ -1069,7 +1106,7 @@ function relogio(){ const s=Math.max(0,Math.floor(proxSegunda()/1000)); const v=
   $('cx').innerHTML=v.map((n,i)=>`<div><b>${String(n).padStart(2,'0')}</b><span>${l[i]}</span></div>`).join(''); }
 relogio(); setInterval(relogio,1000);
 function pintaLousa(){ const t=vit.top||[], el=$('lousa');
-  el.innerHTML=t.length?t.map((r,i)=>`<div class="l"><span class="p">${i+1}º</span><span class="n">${esc(r.apelido)}</span><span class="m num">${esc(r.moral)}</span></div>`).join(''):'<div class="vz">A semana acabou de começar. O primeiro nome da lousa pode ser o seu.</div>'; }
+  el.innerHTML=t.length?t.map((r,i)=>`<div class="l"><span class="p">${i+1}º</span><a class="n" href="perfil.html?a=${encodeURIComponent(r.apelido)}">${esc(r.apelido)}</a><span class="m num">${esc(r.moral)}</span></div>`).join(''):'<div class="vz">A semana acabou de começar. O primeiro nome da lousa pode ser o seu.</div>'; }
 async function vitrine(){ try{ const r=await fetch(SUPABASE_URL+'/rest/v1/rpc/vitrine',{method:'POST',headers:{apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+SUPABASE_ANON_KEY,'Content-Type':'application/json'},body:'{}'}); if(!r.ok) throw 0; vit=await r.json(); pintaLousa(); const k=JSON.stringify(MESAS.map(v=>(vit.bares||{})['r'+v]||0)); if(k!==ultMesas){ ultMesas=k; pintaMesas(); } }
   catch(e){ if(/Carregando/.test($('lousa').textContent)) $('lousa').innerHTML='<div class="vz">Entre no salão para ver a lousa da semana.</div>'; } }
 

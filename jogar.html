@@ -944,7 +944,7 @@ function endGame(w,why,early){
   if(NET.on&&NET.cent){ wp.textContent=venci?`+ ${rs(NET.premio)} na sua carteira`:`Entrada de ${rs(NET.cent)} ficou na mesa`; wp.classList.toggle('ganho',venci); wp.hidden=false; } else wp.hidden=true;
   const rz=document.getElementById('winResumo');
   if(rz&&NET.on){ const min=Math.max(1,Math.round((performance.now()-NET.t0)/60000)), me=NET.me, op=1-me, pl=(n,a,b)=>n+' '+(n===1?a:b);
-    rz.innerHTML=`<span><small>Duração</small><b>${min} min</b></span><span><small>Você</small><b>${pl(gamePots[me],'bola','bolas')} · ${pl(gameFouls[me],'falta','faltas')}</b></span><span><small>${escH(names[op])}</small><b>${pl(gamePots[op],'bola','bolas')} · ${pl(gameFouls[op],'falta','faltas')}</b></span>`; rz.hidden=false; }
+    rz.innerHTML=`<span><small>Duração</small><b>${min} min</b></span><span><small>Você</small><b>${pl(gamePots[me],'bola','bolas')} · ${pl(gameFouls[me],'falta','faltas')}</b></span><span><small><a href="perfil.html?a=${encodeURIComponent(names[op])}" target="_blank" rel="noopener" style="color:inherit">${escH(names[op])}</a></small><b>${pl(gamePots[op],'bola','bolas')} · ${pl(gameFouls[op],'falta','faltas')}</b></span>`; rz.hidden=false; }
   else if(rz) rz.hidden=true;
   document.getElementById('over').hidden=false;
   setStatus(`Fim de jogo. <b>${names[w]}</b> venceu.`);
