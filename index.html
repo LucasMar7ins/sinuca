@@ -202,6 +202,19 @@ footer ul a:hover,footer ul button:hover{color:var(--tx)}
 .campo label{font-size:10px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--mut)}
 .campo input{width:100%;min-height:50px;border-radius:2px;border:1px solid var(--line2);background:#25231E;color:var(--tx);font:400 16px Inter,system-ui,sans-serif;padding:0 14px;outline:none}
 .campo input::placeholder{color:#7A7466}
+.campo select,.campo textarea{width:100%;border-radius:2px;border:1px solid var(--line2);background:#25231E;color:var(--tx);font:400 16px Inter,system-ui,sans-serif;padding:12px 14px;outline:none;box-sizing:border-box}
+.campo select{min-height:50px;padding-block:0}
+.campo textarea{min-height:120px;resize:vertical;line-height:1.45}
+.campo select:focus,.campo textarea:focus{border-color:var(--ouro);box-shadow:0 0 0 3px rgba(184,154,98,.14)}
+.cont{font-size:12px;color:var(--mut);align-self:flex-end;margin-top:-4px}
+.chs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.chs li{border:1px solid var(--line);padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.chs .cab{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--mut)}
+.chs .st{font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:10px;padding:3px 7px;border:1px solid var(--line2);color:var(--tx2);white-space:nowrap}
+.chs .st.resp{border-color:rgba(127,178,140,.5);color:var(--ok)}
+.chs p{margin:0;font-size:14px;color:var(--tx2);white-space:pre-wrap;overflow-wrap:anywhere}
+.chs .rsp{border-left:2px solid var(--ouro);padding-left:10px;color:var(--tx)}
+.ext li small a,.ext li small button[data-ajuda]{color:var(--ouro2);min-height:0;letter-spacing:0;text-transform:none;font-weight:400;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(214,190,140,.4);border:0;background:none;padding:0;font:inherit;cursor:pointer}
 .campo input:focus{border-color:var(--ouro);box-shadow:0 0 0 3px rgba(184,154,98,.14)}
 .campo input[aria-invalid="true"]{border-color:var(--err)}
 .campo .dica{font-size:12px;color:var(--mut)}
@@ -380,6 +393,7 @@ footer ul a:hover,footer ul button:hover{color:var(--tx)}
     <div class="who"><b id="mNick">…</b><small id="mMail"></small></div>
     <button role="menuitem" type="button" data-cart>Carteira</button>
     <button role="menuitem" type="button" data-conta>Minha conta</button>
+    <button role="menuitem" type="button" data-ajuda>Falar com o bar</button>
     <a role="menuitem" href="como-funciona.html">Como funciona</a>
     <button role="menuitem" type="button" class="sair" id="sair">Sair</button>
   </div></div>
@@ -425,7 +439,7 @@ footer ul a:hover,footer ul button:hover{color:var(--tx)}
         <p style="margin:16px 0 0;color:var(--tx2);max-width:30ch;font-size:14px">Sinuca bola 8 contra gente de verdade. Quem joga melhor leva.</p>
       </div>
       <div><h4>No salão</h4><ul><li><a href="#salao">Mesas abertas</a></li><li><a href="#ranking">Ranking</a></li><li><a href="como-funciona.html#regras">Regras da Bola 8</a></li></ul></div>
-      <div><h4>Sua conta</h4><ul><li><button type="button" data-cart>Carteira</button></li></ul></div>
+      <div><h4>Sua conta</h4><ul><li><button type="button" data-cart>Carteira</button></li><li><button type="button" data-ajuda>Falar com o bar</button></li></ul></div>
       <div><h4>Legal</h4><ul><li><a href="como-funciona.html">Como funciona</a></li><li><a href="privacidade.html#termos">Termos de uso</a></li><li><a href="privacidade.html#privacidade">Política de privacidade</a></li></ul></div>
       <div><h4>Aplicativo <span class="breve">EM BREVE</span></h4><div class="lojas">
         <div class="loja"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg><div><small>Baixar na</small><b>App Store</b></div></div>
@@ -593,6 +607,24 @@ footer ul a:hover,footer ul button:hover{color:var(--tx)}
         <button class="btnp" type="button" id="exGo">Excluir minha conta</button>
         <p class="msg" id="exMsg" role="status" aria-live="polite"></p>
       </div>
+    </div>
+  </div>
+</div>
+
+<div class="ov" id="ovAjuda" hidden>
+  <div class="mod peq" role="dialog" aria-modal="true" aria-labelledby="ajTit">
+    <button class="x" type="button" data-fecha aria-label="Fechar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="form">
+      <span class="k">Atendimento</span>
+      <h4 id="ajTit">Falar com o bar</h4>
+      <p style="margin:-6px 0 0;color:var(--tx2);font-size:14px">Conte o que aconteceu. A resposta aparece aqui mesmo, normalmente no mesmo dia.</p>
+      <div class="campo"><label for="ajAss">Assunto</label><select id="ajAss"><option value="partida">Uma partida</option><option value="deposito">Depósito</option><option value="saque">Saque</option><option value="conta">Minha conta</option><option value="outro">Outra coisa</option></select></div>
+      <div class="campo" id="ajPartC"><label for="ajPart">Qual partida</label><select id="ajPart"><option value="">Não sei / nenhuma</option></select></div>
+      <div class="campo"><label for="ajTx">Mensagem</label><textarea id="ajTx" maxlength="1000" placeholder="Ex.: a partida travou na minha vez e perdi por tempo."></textarea><span class="cont" id="ajCont">0/1000</span></div>
+      <button class="go" type="button" id="ajGo">Enviar mensagem</button>
+      <p class="msg" id="ajMsg" role="status" aria-live="polite"></p>
+      <span class="k" style="margin-top:8px">Suas mensagens</span>
+      <ul class="chs" id="ajLista"></ul>
     </div>
   </div>
 </div>
@@ -778,6 +810,7 @@ async function entrou(){
   $('avBtn').textContent=(nick||user.email||'?').trim().charAt(0)||'?'; $('mNick').textContent=nick||'Jogador'; $('mMail').textContent=user.email||'';
   try{ const r=await sb.rpc('meu_cadastro'); cad=r.error?null:r.data; }catch(e){ cad=null; }
   await carregaCart(); vigiaPartida();
+  try{ const q=new URLSearchParams(location.search); if(q.get('abrir')==='partidas'){ history.replaceState(null,'',location.pathname+location.hash); abreCart('partidas'); } }catch(e){}
   try{ const v=localStorage.getItem('sinuca-volta-jogo'); if(v){ localStorage.removeItem('sinuca-volta-jogo'); location.href='jogar.html'+v; return; } }catch(e){}
   try{ sb.rpc('sou_admin').then(({data})=>{ if(data===true&&!$('mPainel')){ const a=document.createElement('a'); a.id='mPainel'; a.setAttribute('role','menuitem'); a.href='painel.html'; a.textContent='Painel do dono'; $('menu').querySelector('.who').after(a); } },()=>{}); }catch(e){}
   try{ const ap=localStorage.getItem('sinuca-ap'); if(ap) sb.rpc('minha_origem',{aparelho:ap}).then(()=>{},()=>{}); }catch(e){}
@@ -821,6 +854,7 @@ function pintaCart(){
   $('axGo').disabled=!!l.autoexcluido; }
 
 /* minhas partidas: o banco só deixa cada um ler as próprias */
+let ultPart=[];
 async function carregaPartidas(){
   const el=$('cPart'); if(!sb||!user) return;
   if(!el.children.length) el.innerHTML='<li style="display:block"><span class="vz">Carregando…</span></li>';
@@ -829,14 +863,14 @@ async function carregaPartidas(){
       .in('status',['fim','cancelada','disputa']).order('terminada_em',{ascending:false}).limit(30); if(error) throw error; rows=(data||[]).filter(r=>r.j2&&r.centavos>0); }
   catch(e){ el.innerHTML='<li style="display:block"><span class="vz">Não consegui carregar suas partidas agora. Tente de novo em instantes.</span></li>'; return; }
   if(!rows.length){ el.innerHTML='<li style="display:block"><span class="vz">Nenhuma partida ainda. Quando você jogar, cada partida aparece aqui com o resultado e o valor.</span></li>'; return; }
-  el.innerHTML=rows.map(r=>{
+  ultPart=rows; el.innerHTML=rows.map(r=>{
     const eu=r.j1===user.id?0:1, adv=eu===0?r.apelido2:r.apelido1, mesa=brl(r.centavos/100).replace(',00','');
     let tag, k, val, cls;
     if(r.status==='disputa'){ tag='Em revisão'; k=''; val='Pote guardado'; cls='txt'; }
     else if(r.status==='cancelada'){ tag='Anulada'; k=''; val='Entrada devolvida'; cls='txt'; }
     else if(r.vencedor===eu){ tag='Venceu'; k='ok'; const liq=(r.premio_cent||0)-r.centavos; val='+ '+brl(liq/100); cls='mais'; }
     else { tag='Perdeu'; k='err'; val='− '+brl(r.centavos/100); cls='menos'; }
-    return `<li><span>x ${esc(adv||'?')}<span class="tag ${k}">${tag}</span></span><small>Mesa de ${mesa} · ${quando(r.terminada_em||r.iniciada_em)}</small><b class="${cls}">${val}</b></li>`;
+    return `<li><span>x ${esc(adv||'?')}<span class="tag ${k}">${tag}</span></span><small>Mesa de ${mesa} · ${quando(r.terminada_em||r.iniciada_em)} · <a href="jogar.html?replay=${r.id}">Ver replay</a> · <button type="button" data-ajuda="${r.id}">Reclamar</button></small><b class="${cls}">${val}</b></li>`;
   }).join('');
 }
 function cab(n){ if(n==='partidas') carregaPartidas(); document.querySelectorAll('[data-cab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.cab===n))); document.querySelectorAll('[data-pcab]').forEach(p=>p.hidden=p.dataset.pcab!==n); }
@@ -924,12 +958,15 @@ $('tr8').addEventListener('click',e=>{ const t=e.target.closest('button.mesa'); 
 
 /* ---------- partida em andamento: não deixar ninguém perder por abandono sem saber ---------- */
 let ejT=null, ejRow=null;
+let ejAuto=false;
 async function checaPartida(){
   if(!sb||!user) return;
   let r=null; try{ const x=await sb.rpc('minha_partida'); if(!x.error) r=x.data; }catch(e){}
   const el=$('emJogo');
   if(!r||!r.id||!/^r\d+$/.test(r.bar||'')||!['esperando','jogando'].includes(r.status)){ el.hidden=true; ejRow=null; return; }
   ejRow=r; const v=brl((r.centavos||0)/100), jog=r.status==='jogando';
+  let viva=0; try{ viva=+localStorage.getItem('sinuca-mesa-viva')||0; }catch(e){}
+  if(jog&&!ejAuto&&Date.now()-viva>25000){ ejAuto=true; location.href='jogar.html?mesa='+r.bar+'&v='+Date.now().toString(36); return; }
   $('ejTit').textContent=jog?`Sua partida na mesa de ${v} está rolando`:`Você está sentado na mesa de ${v}`;
   $('ejSub').textContent=jog?'Se você não voltar em 1 minuto, perde por abandono e a entrada fica com o adversário.':'Esperando adversário. Se não voltar, a mesa fecha sozinha e nada é cobrado.';
   el.classList.toggle('urg',jog); $('ejSai').hidden=jog;
@@ -938,6 +975,31 @@ async function checaPartida(){
 }
 $('ejSai').onclick=async()=>{ if(!ejRow) return; $('ejSai').disabled=true; try{ await sb.rpc('levantar',{pid:ejRow.id}); }catch(e){} $('ejSai').disabled=false; checaPartida(); carregaCart(); };
 function vigiaPartida(){ clearInterval(ejT); checaPartida(); ejT=setInterval(()=>{ if(!document.hidden) checaPartida(); },15000); }
+
+/* ---------- falar com o bar ---------- */
+const ASS={partida:'Partida',deposito:'Depósito',saque:'Saque',conta:'Conta',outro:'Outro'};
+async function abreAjuda(pid){ $('menu').hidden=true;
+  if(!user){ return abreAuth('in'); }
+  $('ajMsg').textContent=''; $('ajMsg').className='msg';
+  if(!ultPart.length){ try{ const {data}=await sb.from('partidas').select('id,j1,apelido1,apelido2,centavos,terminada_em,iniciada_em,status').in('status',['fim','cancelada','disputa']).order('terminada_em',{ascending:false}).limit(15); ultPart=(data||[]).filter(r=>r.centavos>0); }catch(e){} }
+  $('ajPart').innerHTML='<option value="">Não sei / nenhuma</option>'+ultPart.slice(0,15).map(r=>{ const adv=r.j1===user.id?r.apelido2:r.apelido1; return `<option value="${r.id}">x ${esc(adv||'?')} · ${brl(r.centavos/100).replace(',00','')} · ${quando(r.terminada_em||r.iniciada_em)}</option>`; }).join('');
+  if(pid){ $('ajAss').value='partida'; $('ajPart').value=pid; }
+  $('ajPartC').hidden=$('ajAss').value!=='partida';
+  abre('ovAjuda'); carregaChamados(); }
+async function carregaChamados(){ const el=$('ajLista');
+  try{ const {data,error}=await sb.rpc('meus_chamados'); if(error) throw error; const l=data||[];
+    el.innerHTML=l.length?l.map(c=>`<li><div class="cab"><span>${ASS[c.assunto]||''} · ${quando(c.criado)}</span><span class="st ${c.resposta?'resp':''}">${c.status==='aberto'?'Esperando':c.status==='respondido'?'Respondida':'Encerrada'}</span></div><p>${esc(c.texto)}</p>${c.resposta?`<p class="rsp">${esc(c.resposta)}</p>`:''}</li>`).join(''):'<li style="border-style:dashed"><p>Nenhuma mensagem ainda.</p></li>'; }
+  catch(e){ el.innerHTML='<li style="border-style:dashed"><p>Não consegui carregar suas mensagens agora.</p></li>'; } }
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-ajuda]'); if(b){ e.preventDefault(); abreAjuda(b.dataset.ajuda||null); } });
+$('ajAss').onchange=()=>{ $('ajPartC').hidden=$('ajAss').value!=='partida'; };
+$('ajTx').oninput=()=>{ $('ajCont').textContent=$('ajTx').value.length+'/1000'; };
+$('ajGo').onclick=async()=>{ const m=$('ajMsg'), b=$('ajGo'), t=$('ajTx').value.trim();
+  if(t.length<5){ m.className='msg err'; m.textContent='Conte um pouco mais do que aconteceu.'; return $('ajTx').focus(); }
+  b.disabled=true;
+  try{ const {error}=await sb.rpc('abrir_chamado',{assunto:$('ajAss').value,texto:t,partida:$('ajAss').value==='partida'&&$('ajPart').value?$('ajPart').value:null}); if(error) throw error;
+    m.className='msg ok'; m.textContent='Recebemos. A resposta aparece aqui embaixo.'; $('ajTx').value=''; $('ajCont').textContent='0/1000'; carregaChamados(); }
+  catch(e){ m.className='msg err'; const x=(e&&e.message)||''; m.textContent=/^[a-zà-ú]/i.test(x)&&x.length<90?x.charAt(0).toUpperCase()+x.slice(1)+'.':'Não deu para enviar agora. Tente de novo.'; }
+  b.disabled=false; };
 
 /* ---------- minha conta ---------- */
 function abreConta(){ $('menu').hidden=true; if(!user){ return abreAuth('in'); }
