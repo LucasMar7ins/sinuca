@@ -384,6 +384,20 @@ html.land .pav .pic{font-size:15px}
 .resumo b{font:600 13px var(--ui);color:var(--fg);font-variant-numeric:tabular-nums}
 .over .row2{display:flex;gap:10px;flex-wrap:wrap;width:100%}
 .over .row2 .btn{flex:1 1 140px}
+/* placar e informações da mesa */
+.mesainfo{display:none}
+@media (min-width:900px){
+  html:not(.land) header{display:flex;flex-direction:column;gap:14px}
+  html:not(.land) .mesainfo:not([hidden]){display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--line);padding-top:14px;order:-1;border-top:0;padding-top:0;padding-bottom:14px;border-bottom:1px solid var(--line)}
+  .mesainfo small{font:600 10px var(--ui);letter-spacing:.24em;text-transform:uppercase;color:var(--brass)}
+  .mesainfo b{font:600 30px/1.05 var(--display);color:var(--fg)}
+  .mesainfo span{font:500 14px var(--ui);color:#C9C1B2}
+  .mesainfo em{font-style:normal;font-weight:600;color:var(--chalk-hi);font-variant-numeric:tabular-nums}
+  html:not(.land) .status{border:1px solid var(--line);background:rgba(52,49,43,.55);padding:12px 14px;line-height:1.45}
+}
+.pcard{border-color:var(--line)}
+.minis i{box-shadow:inset 0 0 0 1px rgba(235,218,182,.10)}
+.table-wrap{background:radial-gradient(ellipse 75% 70% at 50% 50%,rgba(255,226,175,.07),transparent 70%)}
 
 </style>
 </head>
@@ -397,6 +411,7 @@ html.land .pav .pic{font-size:15px}
       <div class="pcard" id="p0"><div class="pav"><i class="ring"></i><span class="pic"></span></div><div class="pbody"><div class="prow"><div class="pname">Jogador 1</div><div class="pgroup"></div></div><div class="minis"></div></div></div>
       <div class="pcard" id="p1"><div class="pav"><i class="ring"></i><span class="pic"></span></div><div class="pbody"><div class="prow"><div class="pname">Jogador 2</div><div class="pgroup"></div></div><div class="minis"></div></div></div>
     </div>
+    <div class="mesainfo" id="mesaInfo" hidden></div>
   </header>
   <div class="status" id="status"></div>
   <div class="table-wrap" id="wrap">
@@ -1108,9 +1123,9 @@ function resize(){
   makeFloor();
 }
 function rr(x,y,w,h,r){ ctx.beginPath(); ctx.roundRect?ctx.roundRect(x,y,w,h,r):ctx.rect(x,y,w,h); }
-function chrome(x0,y0,x1,y1){
+function latao(x0,y0,x1,y1){
   const g=ctx.createLinearGradient(x0,y0,x1,y1);
-  g.addColorStop(0,'#f4f4f1'); g.addColorStop(.3,'#8f908d'); g.addColorStop(.52,'#e6e6e2'); g.addColorStop(.75,'#7b7c79'); g.addColorStop(1,'#c9c9c5');
+  g.addColorStop(0,'#f0dca8'); g.addColorStop(.3,'#9a7a45'); g.addColorStop(.52,'#e2c98f'); g.addColorStop(.75,'#6e5228'); g.addColorStop(1,'#c4a466');
   return g;
 }
 /* posição visual das caçapas (um pouco mais para fora que a física, para a boca ficar no lugar certo) */
@@ -1142,8 +1157,8 @@ function drawTable(){
   ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.drawImage(tableCv,0,0); ctx.restore();
   if(kitchenOnly&&ballInHand&&state==='aim'){
     ctx.beginPath(); ctx.moveTo(HEAD,TH/2-DR); ctx.arc(HEAD,TH/2,DR,-Math.PI/2,-Math.PI*1.5,true); ctx.closePath();
-    ctx.fillStyle='rgba(147,195,240,.10)'; ctx.fill();
-    ctx.strokeStyle='rgba(147,195,240,.8)'; ctx.lineWidth=2; ctx.setLineDash([7,6]);
+    ctx.fillStyle='rgba(216,192,142,.10)'; ctx.fill();
+    ctx.strokeStyle='rgba(216,192,142,.8)'; ctx.lineWidth=2; ctx.setLineDash([7,6]);
     ctx.beginPath(); ctx.arc(HEAD,TH/2,DR,-Math.PI/2,-Math.PI*1.5,true); ctx.stroke(); ctx.setLineDash([]);
   }
 }
@@ -1152,7 +1167,7 @@ function drawTableStatic(dOnArg){
   // madeira escura envernizada, com sombra no chão
   ctx.save(); ctx.shadowColor='rgba(0,0,0,.75)'; ctx.shadowBlur=36*dpr; ctx.shadowOffsetY=12*dpr;
   const wood=ctx.createLinearGradient(0,-RD,0,TH+RD);
-  wood.addColorStop(0,'#7c4020'); wood.addColorStop(.5,'#552a12'); wood.addColorStop(1,'#73391b');
+  wood.addColorStop(0,'#5c3419'); wood.addColorStop(.5,'#3b2010'); wood.addColorStop(1,'#53301a');
   rr(-RD,-RD,TW+2*RD,TH+2*RD,RD*.4); ctx.fillStyle=wood; ctx.fill(); ctx.restore();
   ctx.save(); rr(-RD,-RD,TW+2*RD,TH+2*RD,RD*.4); ctx.clip();
   ctx.strokeStyle='rgba(0,0,0,.14)'; ctx.lineWidth=1;
@@ -1164,17 +1179,17 @@ function drawTableStatic(dOnArg){
     ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l); ctx.stroke(); }
   ctx.restore();
   rr(-RD+2.5,-RD+2.5,TW+2*RD-5,TH+2*RD-5,RD*.36); ctx.strokeStyle='rgba(255,215,165,.18)'; ctx.lineWidth=1.4; ctx.stroke();
-  // aros cromados presos à madeira, recortados no contorno da mesa
+  // aros de latão presos à madeira, recortados no contorno da mesa
   ctx.save(); rr(-RD,-RD,TW+2*RD,TH+2*RD,RD*.4); ctx.clip();
   for(const p of POCKETS){
     const v=pocketVis(p), r=v.r+(v.mid?Math.min(9,RD-CB-8):Math.min(13,RD-CB-4));
     ctx.save(); ctx.shadowColor='rgba(0,0,0,.45)'; ctx.shadowBlur=5*dpr; ctx.shadowOffsetY=1.5*dpr;
-    ctx.fillStyle=chrome(v.x-r,v.y-r,v.x+r,v.y+r); ctx.beginPath(); ctx.arc(v.x,v.y,r,0,7); ctx.fill(); ctx.restore();
-    ctx.strokeStyle='rgba(255,255,255,.4)'; ctx.lineWidth=0.9; ctx.beginPath(); ctx.arc(v.x,v.y,r-0.7,0,7); ctx.stroke();
+    ctx.fillStyle=latao(v.x-r,v.y-r,v.x+r,v.y+r); ctx.beginPath(); ctx.arc(v.x,v.y,r,0,7); ctx.fill(); ctx.restore();
+    ctx.strokeStyle='rgba(255,240,205,.35)'; ctx.lineWidth=0.9; ctx.beginPath(); ctx.arc(v.x,v.y,r-0.7,0,7); ctx.stroke();
     const out=Math.atan2(v.y-TH/2,v.x-TW/2);
     for(const da of (v.mid?[-1.05,1.05]:[-0.8,0.8])){
       const a=out+da, sr=r-4, sx=v.x+Math.cos(a)*sr, sy=v.y+Math.sin(a)*sr;
-      ctx.fillStyle='#6d6e6a'; ctx.beginPath(); ctx.arc(sx,sy,1.7,0,7); ctx.fill();
+      ctx.fillStyle='#5a4321'; ctx.beginPath(); ctx.arc(sx,sy,1.7,0,7); ctx.fill();
       ctx.strokeStyle='rgba(0,0,0,.35)'; ctx.lineWidth=0.6; ctx.beginPath(); ctx.moveTo(sx-1.1,sy); ctx.lineTo(sx+1.1,sy); ctx.stroke();
     }
   }
@@ -1211,8 +1226,8 @@ function drawTableStatic(dOnArg){
   ctx.strokeStyle='rgba(255,255,255,.13)'; ctx.lineWidth=1.2;
   ctx.beginPath(); ctx.moveTo(HEAD,0); ctx.lineTo(HEAD,TH); ctx.stroke();
   ctx.beginPath(); ctx.moveTo(HEAD,TH/2-DR); ctx.arc(HEAD,TH/2,DR,-Math.PI/2,-Math.PI*1.5,true); ctx.closePath();
-  if(dOn){ ctx.fillStyle='rgba(147,195,240,.10)'; ctx.fill(); }
-  ctx.strokeStyle=dOn?'rgba(147,195,240,.8)':'rgba(255,255,255,.2)'; ctx.lineWidth=dOn?2:1.4; ctx.setLineDash(dOn?[7,6]:[]);
+  if(dOn){ ctx.fillStyle='rgba(216,192,142,.10)'; ctx.fill(); }
+  ctx.strokeStyle=dOn?'rgba(216,192,142,.8)':'rgba(255,255,255,.2)'; ctx.lineWidth=dOn?2:1.4; ctx.setLineDash(dOn?[7,6]:[]);
   ctx.beginPath(); ctx.arc(HEAD,TH/2,DR,-Math.PI/2,-Math.PI*1.5,true); ctx.stroke(); ctx.setLineDash([]);
   ctx.fillStyle='rgba(255,255,255,.22)'; ctx.beginPath(); ctx.arc(HEAD,TH/2,2.2,0,7); ctx.fill();
   ctx.fillStyle='rgba(255,255,255,.2)'; ctx.beginPath(); ctx.arc(750,TH/2,2.6,0,7); ctx.fill();
@@ -1223,7 +1238,7 @@ function drawTableStatic(dOnArg){
     ctx.closePath(); ctx.stroke(); }
   // marcadores de madrepérola
   ctx.fillStyle='#ece3cc';
-  const dot=(x,y)=>{ctx.beginPath();ctx.arc(x,y,2.6,0,7);ctx.fill()};
+  const dot=(x,y)=>{ctx.beginPath();ctx.moveTo(x,y-3.6);ctx.lineTo(x+2.3,y);ctx.lineTo(x,y+3.6);ctx.lineTo(x-2.3,y);ctx.closePath();ctx.fill()};
   for(let k=1;k<8;k++){ if(k===4) continue; dot(k*125,rm); dot(k*125,TH-rm); }
   for(let k=1;k<4;k++){ if(k!==2) dot(rm,k*125); dot(TW-rm,k*125); }
   drawChalk(160,rm,rw);
@@ -1309,7 +1324,7 @@ function drawAim(){
   if(hit){
     let nx=hit.x-gx, ny=hit.y-gy; const d=Math.hypot(nx,ny)||1; nx/=d; ny/=d;
     const bad=groups[cur]&&!isBreak&&typeOf(hit.n)!==(remaining(groups[cur])===0?'oito':groups[cur]) || (!groups[cur]&&!isBreak&&hit.n===8);
-    ctx.strokeStyle=bad?'rgba(224,102,79,.9)':'rgba(147,195,240,.95)'; ctx.lineWidth=2.2;
+    ctx.strokeStyle=bad?'rgba(224,102,79,.9)':'rgba(216,192,142,.95)'; ctx.lineWidth=2.2;
     let ox=nx, oy=ny;
     {
       const v=(power>0.02?power:0.45)*MAXV, imp0=0.98*v*(dx*nx+dy*ny), slip=v*(dx*(-ny)+dy*nx)-spinX*v*0.5, jt=throwJt(slip,imp0);
@@ -1356,7 +1371,7 @@ function draw(now){
   for(const b of balls) if(!b.in) drawBall(b);
   if(aiming&&ballInHand){
     const p=.5+.5*Math.sin(now/260);
-    ctx.strokeStyle=`rgba(147,195,240,${.35+.4*p})`; ctx.lineWidth=2; ctx.setLineDash([4,5]);
+    ctx.strokeStyle=`rgba(216,192,142,${.35+.4*p})`; ctx.lineWidth=2; ctx.setLineDash([4,5]);
     ctx.beginPath(); ctx.arc(cue.x,cue.y,R*2.3,0,7); ctx.stroke(); ctx.setLineDash([]);
   }
   if(aiming) drawStick();
@@ -1674,6 +1689,8 @@ function startOnline(o){
   [0,1].forEach(i=>{ const el=document.querySelector('#p'+i+' .pic'); if(el) el.textContent=(names[i]||'?')[0]; });
   document.querySelector('#p0 .pname').textContent=names[0]+(o.me===0?' (você)':'');
   document.querySelector('#p1 .pname').textContent=names[1]+(o.me===1?' (você)':'');
+  { const mi=document.getElementById('mesaInfo'), rs=c=>(c/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+    if(mi){ mi.innerHTML=`<small>Bola 8 a dinheiro</small><b>Mesa de ${rs(NET.cent).replace(',00','')}</b><span>Quem vence leva <em>${rs(NET.premio)}</em></span>`; mi.hidden=!NET.cent; } }
   makeFelt(); layoutMode();
   starter=1; newGame(); NET.t0=performance.now();
   NET.wait=!o.fresh||o.me!==0;
