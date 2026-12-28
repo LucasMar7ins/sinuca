@@ -379,6 +379,16 @@ footer ul a:hover,footer ul button:hover{color:var(--tx)}
 .lousa .p{font-size:16px}
 @media (max-width:480px){ #actsIn .btn[data-dep]{display:none} .saldo small{display:block!important;font-size:9px} .saldo b{border-bottom:1px solid rgba(214,190,140,.35)} }
 @media (max-width:560px){ .mesa .v b{font-size:26px} .mesa .v b i{font-size:14px} .mesa .d b{font-size:17px} .saldo b{font-size:16px} }
+.mus{width:42px;height:42px;flex:none;display:grid;place-items:center;border:1px solid var(--line2);background:transparent;color:var(--tx2);border-radius:2px;cursor:pointer;position:relative}
+.mus:hover{color:var(--tx);border-color:var(--ouro)}
+.mus.on{color:var(--ouro2);border-color:rgba(184,154,98,.6)}
+.mus .eq{position:absolute;right:5px;bottom:5px;display:none;gap:2px;align-items:flex-end;height:9px}
+.mus.on .eq{display:flex}
+.mus.on svg{transform:translate(-3px,-2px) scale(.9)}
+.mus .eq i{width:2px;background:currentColor;height:3px;animation:eq 1.1s ease-in-out infinite}
+.mus .eq i:nth-child(2){animation-delay:-.4s}.mus .eq i:nth-child(3){animation-delay:-.8s}
+@keyframes eq{0%,100%{height:3px}50%{height:9px}}
+@media (prefers-reduced-motion:reduce){.mus .eq i{animation:none;height:6px}}
 </style>
 </head>
 <body>
@@ -406,10 +416,12 @@ footer ul a:hover,footer ul button:hover{color:var(--tx)}
       <a href="justo.html">Por que é justo</a>
     </nav>
     <div class="acts" id="actsOut">
+      <button class="mus" type="button" data-musica aria-pressed="false" aria-label="Ligar a música" title="Ligar a música"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
       <button class="btn entrar" type="button" data-auth="in">Entrar</button>
       <button class="btn ouro" type="button" data-auth="up">Criar conta</button>
     </div>
     <div class="acts" id="actsIn" hidden>
+      <button class="mus" type="button" data-musica aria-pressed="false" aria-label="Ligar a música" title="Ligar a música"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
       <button class="saldo" type="button" data-cart aria-label="Abrir carteira"><small>Saldo</small><b class="num" id="saldo">R$ 0,00</b></button>
       <button class="btn ouro" type="button" data-dep>Depositar</button>
       <button class="avatar" type="button" id="avBtn" aria-haspopup="menu" aria-expanded="false" aria-label="Sua conta">?</button>
@@ -1127,5 +1139,6 @@ document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&user){ c
 if('serviceWorker' in navigator&&location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
 </script>
+<script src="musica.js" defer></script>
 </body>
 </html>
