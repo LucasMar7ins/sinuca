@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#17191D;--bg2:#1E2126;--bg3:#262A30;--line:rgba(235,218,182,.16);--line2:rgba(235,218,182,.30);--tx:#F5F1E8;--tx2:#C9C1B2;--mut:#9C9586;--ouro:#B89A62;--ouro2:#D8C08E;--ok:#8DB89A;--err:#E0857A;--serif:"Playfair Display",Georgia,"Times New Roman",serif;color-scheme:dark}
+:root{--bg:#17191D;--bg2:#1E2126;--bg3:#262A30;--line:rgba(235,218,182,.16);--line2:rgba(235,218,182,.30);--tx:#F5F1E8;--tx2:#C9C1B2;--mut:#9C9586;--ouro:#C9AE78;--ouro2:#E4CFA0;--ok:#8DB89A;--err:#E0857A;--serif:"Playfair Display",Georgia,"Times New Roman",serif;color-scheme:dark}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100vh;font-variant-numeric:lining-nums;background:var(--bg);color:var(--tx);font:400 15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
@@ -51,8 +51,8 @@ img,svg{max-width:100%}
 /* botões */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;border:1px solid var(--line2);color:var(--tx);background:transparent;border-radius:2px;padding:0 18px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
 .btn:hover{border-color:rgba(214,190,140,.45)}
-.btn.ouro{border-color:#CDB27A;color:#15110A;background:linear-gradient(180deg,#CDB27A,#A88B54)}
-.btn.ouro:hover{background:linear-gradient(180deg,#D8BE88,#B3955D)}
+.btn.ouro{border-color:#E2CC9A;color:#15110A;background:linear-gradient(180deg,#E2CC9A,#C3A773)}
+.btn.ouro:hover{background:linear-gradient(180deg,#EAD8AC,#CDB27E)}
 
 /* topo */
 header{position:sticky;top:0;z-index:40;padding-top:env(safe-area-inset-top,0px);background:rgba(23,25,29,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
@@ -79,7 +79,7 @@ header{position:sticky;top:0;z-index:40;padding-top:env(safe-area-inset-top,0px)
 .menu .sair{color:var(--err)}
 
 /* faixa: online e filtros */
-.emjogo{margin-top:22px;display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;border:1px solid var(--ouro);background:linear-gradient(90deg,rgba(184,154,98,.16),rgba(184,154,98,.04));padding:16px 20px}
+.emjogo{margin-top:22px;display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;border:1px solid var(--ouro);background:linear-gradient(90deg,rgba(201,174,120,.16),rgba(201,174,120,.04));padding:16px 20px}
 .emjogo.urg{border-color:var(--err);background:linear-gradient(90deg,rgba(224,133,122,.16),rgba(224,133,122,.04))}
 .ej-tx{display:flex;flex-direction:column;gap:2px;min-width:0}
 .ej-tx b{font:600 20px/1.2 var(--serif);color:var(--tx)}
@@ -139,7 +139,7 @@ header{position:sticky;top:0;z-index:40;padding-top:env(safe-area-inset-top,0px)
 .rank{padding-block:60px 70px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:50px;align-items:start}
 .rank h2{margin:10px 0 14px;font:600 clamp(40px,5.4vw,60px)/.98 var(--serif);text-wrap:balance}
 .rank p{margin:0;color:var(--tx2);max-width:44ch}
-.treino{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:22px;margin-top:6px;padding:22px 24px;border:1px solid var(--line2);background:linear-gradient(90deg,rgba(184,154,98,.10),transparent 70%)}
+.treino{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:22px;margin-top:6px;padding:22px 24px;border:1px solid var(--line2);background:linear-gradient(90deg,rgba(201,174,120,.10),transparent 70%)}
 .treino .bola{width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff 0 8%,#F2ECDD 9% 55%,#CFC6B2 100%);box-shadow:0 6px 14px rgba(0,0,0,.35)}
 .treino h3{margin:0 0 4px;font:600 24px/1.1 var(--serif)}
 .treino p{margin:0;color:var(--tx2);font-size:14px;max-width:60ch}
@@ -222,7 +222,7 @@ footer ul a:hover,footer ul button:hover{color:var(--tx)}
 .campo select,.campo textarea{width:100%;border-radius:2px;border:1px solid var(--line2);background:#131518;color:var(--tx);font:400 16px Inter,system-ui,sans-serif;padding:12px 14px;outline:none;box-sizing:border-box}
 .campo select{min-height:50px;padding-block:0}
 .campo textarea{min-height:120px;resize:vertical;line-height:1.45}
-.campo select:focus,.campo textarea:focus{border-color:var(--ouro);box-shadow:0 0 0 3px rgba(184,154,98,.14)}
+.campo select:focus,.campo textarea:focus{border-color:var(--ouro);box-shadow:0 0 0 3px rgba(201,174,120,.14)}
 .cont{font-size:12px;color:var(--mut);align-self:flex-end;margin-top:-4px}
 .chs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
 .chs li{border:1px solid var(--line);padding:12px 14px;display:flex;flex-direction:column;gap:6px}
@@ -232,7 +232,7 @@ footer ul a:hover,footer ul button:hover{color:var(--tx)}
 .chs p{margin:0;font-size:14px;color:var(--tx2);white-space:pre-wrap;overflow-wrap:anywhere}
 .chs .rsp{border-left:2px solid var(--ouro);padding-left:10px;color:var(--tx)}
 .ext li small a,.ext li small button[data-ajuda]{color:var(--ouro2);min-height:0;letter-spacing:0;text-transform:none;font-weight:400;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(214,190,140,.4);border:0;background:none;padding:0;font:inherit;cursor:pointer}
-.campo input:focus{border-color:var(--ouro);box-shadow:0 0 0 3px rgba(184,154,98,.14)}
+.campo input:focus{border-color:var(--ouro);box-shadow:0 0 0 3px rgba(201,174,120,.14)}
 .campo input[aria-invalid="true"]{border-color:var(--err)}
 .campo .dica{font-size:12px;color:var(--mut)}
 .dois{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -260,8 +260,8 @@ footer ul a:hover,footer ul button:hover{color:var(--tx)}
 .aceite{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--tx2)}
 .aceite input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--ouro)}
 .aceite a{color:var(--ouro2)}
-.go{min-height:52px;border:1px solid #CDB27A;border-radius:2px;background:linear-gradient(180deg,#CDB27A,#A88B54);color:#15110A;font-weight:600;font-size:13px;letter-spacing:.2em;text-transform:uppercase}
-.go:hover{background:linear-gradient(180deg,#D8BE88,#B3955D)}
+.go{min-height:52px;border:1px solid #E2CC9A;border-radius:2px;background:linear-gradient(180deg,#E2CC9A,#C3A773);color:#15110A;font-weight:600;font-size:13px;letter-spacing:.2em;text-transform:uppercase}
+.go:hover{background:linear-gradient(180deg,#EAD8AC,#CDB27E)}
 .go:disabled{opacity:.6;cursor:wait}
 .msg{min-height:20px;margin:-4px 0;font-size:13px}
 .msg.err{color:var(--err)}
@@ -283,8 +283,8 @@ footer ul a:hover,footer ul button:hover{color:var(--tx)}
 .mod.peq .form{padding:32px}
 .valores{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .valores button{min-height:48px;border:1px solid var(--line2);border-radius:2px;background:#131518;font:600 20px var(--serif);color:var(--tx2)}
-.valores button[aria-pressed="true"]{border-color:var(--ouro);color:var(--ouro2);background:rgba(184,154,98,.08)}
-.aviso{border:1px solid rgba(201,162,79,.35);background:rgba(201,162,79,.06);padding:12px 14px;font-size:13px;color:#D8C08E}
+.valores button[aria-pressed="true"]{border-color:var(--ouro);color:var(--ouro2);background:rgba(201,174,120,.08)}
+.aviso{border:1px solid rgba(201,162,79,.35);background:rgba(201,162,79,.06);padding:12px 14px;font-size:13px;color:#E4CFA0}
 .lista-p{margin:0;padding-left:18px;color:var(--tx2);font-size:14px;display:flex;flex-direction:column;gap:6px}
 
 /* carteira */
@@ -381,7 +381,7 @@ footer ul a:hover,footer ul button:hover{color:var(--tx)}
 @media (max-width:560px){ .mesa .v b{font-size:26px} .mesa .v b i{font-size:14px} .mesa .d b{font-size:17px} .saldo b{font-size:16px} }
 .mus{width:42px;height:42px;flex:none;display:grid;place-items:center;border:1px solid var(--line2);background:transparent;color:var(--tx2);border-radius:2px;cursor:pointer;position:relative}
 .mus:hover{color:var(--tx);border-color:var(--ouro)}
-.mus.on{color:var(--ouro2);border-color:rgba(184,154,98,.6)}
+.mus.on{color:var(--ouro2);border-color:rgba(201,174,120,.6)}
 .mus .eq{position:absolute;right:5px;bottom:5px;display:none;gap:2px;align-items:flex-end;height:9px}
 .mus.on .eq{display:flex}
 .mus.on svg{transform:translate(-3px,-2px) scale(.9)}
@@ -406,7 +406,7 @@ footer ul a:hover,footer ul button:hover{color:var(--tx)}
 <header>
   <div class="wrap top">
     <a class="marca" href="./" aria-label="Sinuca de Bar, salão">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="none" stroke="#B89A62" stroke-width="1"/><circle cx="20" cy="20" r="15.5" fill="#0F1013" stroke="#B89A62" stroke-width=".6"/><circle cx="20" cy="20" r="7" fill="#E9E3D6"/><text x="20" y="24.6" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-weight="700" font-size="13" fill="#0F1013">8</text></svg>
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="none" stroke="#C9AE78" stroke-width="1"/><circle cx="20" cy="20" r="15.5" fill="#0F1013" stroke="#C9AE78" stroke-width=".6"/><circle cx="20" cy="20" r="7" fill="#E9E3D6"/><text x="20" y="24.6" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-weight="700" font-size="13" fill="#0F1013">8</text></svg>
       <span><b>Sinuca de Bar</b><small>Salão de sinuca</small></span>
     </a>
     <nav class="nav" aria-label="Principal">
@@ -496,7 +496,7 @@ footer ul a:hover,footer ul button:hover{color:var(--tx)}
   <div class="wrap">
     <div class="fg">
       <div>
-        <a class="marca" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="none" stroke="#B89A62" stroke-width="1"/><circle cx="20" cy="20" r="15.5" fill="#0F1013" stroke="#B89A62" stroke-width=".6"/><circle cx="20" cy="20" r="7" fill="#E9E3D6"/><text x="20" y="24.6" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-weight="700" font-size="13" fill="#0F1013">8</text></svg><span><b>Sinuca de Bar</b><small>Salão de sinuca</small></span></a>
+        <a class="marca" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="none" stroke="#C9AE78" stroke-width="1"/><circle cx="20" cy="20" r="15.5" fill="#0F1013" stroke="#C9AE78" stroke-width=".6"/><circle cx="20" cy="20" r="7" fill="#E9E3D6"/><text x="20" y="24.6" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-weight="700" font-size="13" fill="#0F1013">8</text></svg><span><b>Sinuca de Bar</b><small>Salão de sinuca</small></span></a>
         <p style="margin:16px 0 0;color:var(--tx2);max-width:30ch;font-size:14px">Sinuca bola 8 contra gente de verdade. Quem joga melhor leva.</p>
       </div>
       <div><h4>No salão</h4><ul><li><a href="#salao">Mesas abertas</a></li><li><a href="jogar.html?treino=1">Mesa de treino</a></li><li><a href="#ranking">Ranking</a></li><li><a href="como-funciona.html#regras">Regras da Bola 8</a></li></ul></div>
@@ -716,7 +716,7 @@ const VEIO_CONFIRMAR=/type=(signup|email|invite)/.test(location.hash||'');
 /* ---------- desenho da mesa ---------- */
 const PANOS={verde:['#2C5E45','#1C4231','#0E2419'],petroleo:['#2A4E5E','#1B3540','#0D1C23'],vinho:['#5E2830','#421B21','#230C10'],grafite:['#4A524D','#333A36','#1A1F1C']};
 const panoDe=v=>v>=50?'vinho':v>=10?'petroleo':'verde';
-const LUM=`<svg viewBox="0 0 150 96" aria-hidden="true"><line x1="75" y1="4" x2="75" y2="38" stroke="#2a2621" stroke-width="1.4"/><rect x="71" y="34" width="8" height="8" rx="1" fill="#3a332a"/><path d="M40 70 Q44 44 75 42 Q106 44 110 70 Z" fill="url(#cupula)"/><path d="M40 70 Q44 44 75 42 Q106 44 110 70" fill="none" stroke="#B89A62" stroke-opacity=".5" stroke-width=".8"/><rect x="38" y="69" width="74" height="3" rx="1" fill="#B89A62" fill-opacity=".55"/><ellipse cx="75" cy="72" rx="30" ry="3.2" fill="#FFE4B5" opacity=".85"/></svg>`;
+const LUM=`<svg viewBox="0 0 150 96" aria-hidden="true"><line x1="75" y1="4" x2="75" y2="38" stroke="#2a2621" stroke-width="1.4"/><rect x="71" y="34" width="8" height="8" rx="1" fill="#3a332a"/><path d="M40 70 Q44 44 75 42 Q106 44 110 70 Z" fill="url(#cupula)"/><path d="M40 70 Q44 44 75 42 Q106 44 110 70" fill="none" stroke="#C9AE78" stroke-opacity=".5" stroke-width=".8"/><rect x="38" y="69" width="74" height="3" rx="1" fill="#C9AE78" fill-opacity=".55"/><ellipse cx="75" cy="72" rx="30" ry="3.2" fill="#FFE4B5" opacity=".85"/></svg>`;
 let mesaN=0;
 function mesaSVG(pano,{bolas=true}={}){
   const id='m'+(mesaN++), [c1,c2,c3]=PANOS[pano];
@@ -736,7 +736,7 @@ function mesaSVG(pano,{bolas=true}={}){
   <rect x="34" y="${H}" width="22" height="${SA+34}" fill="#120904"/><rect x="${W-56}" y="${H}" width="22" height="${SA+34}" fill="#120904"/>
   <rect x="6" y="${H-10}" width="${W-12}" height="${SA+10}" rx="4" fill="url(#saia)"/>
   <rect x="6" y="${H-10}" width="${W-12}" height="${SA+10}" rx="4" fill="#2a160a" filter="url(#grao)" opacity=".7"/>
-  <line x1="12" y1="${H+SA-2}" x2="${W-12}" y2="${H+SA-2}" stroke="#B89A62" stroke-opacity=".25"/>
+  <line x1="12" y1="${H+SA-2}" x2="${W-12}" y2="${H+SA-2}" stroke="#C9AE78" stroke-opacity=".25"/>
   <rect x="0" y="0" width="${W}" height="${H}" rx="${R}" fill="url(#nogueira)"/>
   <rect x="0" y="0" width="${W}" height="${H}" rx="${R}" fill="#3b1f0f" filter="url(#grao)"/>
   <rect x="0" y="0" width="${W}" height="${H}" rx="${R}" fill="url(#brilho)"/>
