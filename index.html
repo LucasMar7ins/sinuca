@@ -30,14 +30,12 @@
 /* link de trocar senha (ou link vencido) vai para a página de senha nova */
 (function(){ try{ var h=location.hash||''; if(/type=recovery/.test(h)||/error_code=|error_description=/.test(h)) location.replace('senha.html'+location.search+h); }catch(e){} })();
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fontes/fontes.css">
 <style>
-:root{--bg:#17191D;--bg2:#1E2126;--bg3:#262A30;--line:rgba(235,218,182,.16);--line2:rgba(235,218,182,.30);--tx:#F5F1E8;--tx2:#C9C1B2;--mut:#9C9586;--ouro:#C9AE78;--ouro2:#E4CFA0;--ok:#8DB89A;--err:#E0857A;--serif:"Playfair Display",Georgia,"Times New Roman",serif;color-scheme:dark}
+:root{--bg:#17191D;--bg2:#1E2126;--bg3:#262A30;--line:rgba(235,218,182,.16);--line2:rgba(235,218,182,.30);--tx:#F5F1E8;--tx2:#C9C1B2;--mut:#9C9586;--ouro:#C9AE78;--ouro2:#E4CFA0;--ok:#8DB89A;--err:#E0857A;--serif:"Big Shoulders","Arial Narrow",sans-serif;color-scheme:dark}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;min-height:100vh;font-variant-numeric:lining-nums;background:var(--bg);color:var(--tx);font:400 15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;min-height:100vh;font-variant-numeric:lining-nums;background:var(--bg);color:var(--tx);font:400 15px/1.55 Barlow,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 80% 55% at 50% 0%,rgba(214,180,120,.10),transparent 70%),radial-gradient(ellipse 120% 90% at 50% 120%,rgba(0,0,0,.45),transparent 60%)}
 a{color:inherit}
 button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -45,11 +43,11 @@ img,svg{max-width:100%}
 :focus-visible{outline:2px solid var(--ouro2);outline-offset:3px}
 [hidden]{display:none!important}
 .wrap{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
-.k{font-size:11px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--ouro)}
+.k{font-size:13px;font-weight:500;letter-spacing:.01em;text-transform:none;color:var(--ouro)}
 .num{font-variant-numeric:lining-nums tabular-nums}
 
 /* botões */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;border:1px solid var(--line2);color:var(--tx);background:transparent;border-radius:2px;padding:0 18px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;border:1px solid var(--line2);color:var(--tx);background:transparent;border-radius:2px;padding:0 18px;font-size:14px;font-weight:600;letter-spacing:.01em;text-transform:none;text-decoration:none;white-space:nowrap}
 .btn:hover{border-color:rgba(214,190,140,.45)}
 .btn.ouro{border-color:#E2CC9A;color:#15110A;background:linear-gradient(180deg,#E2CC9A,#C3A773)}
 .btn.ouro:hover{background:linear-gradient(180deg,#EAD8AC,#CDB27E)}
@@ -59,17 +57,17 @@ header{position:sticky;top:0;z-index:40;padding-top:env(safe-area-inset-top,0px)
 .top{display:flex;align-items:center;gap:34px;height:76px}
 .marca{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
 .marca svg{width:40px;height:40px;flex:none}
-.marca b{display:block;font:600 14px/1.1 Inter,sans-serif;letter-spacing:.32em;text-transform:uppercase;white-space:nowrap}
-.marca small{display:block;font:500 10px Inter,sans-serif;letter-spacing:.42em;color:var(--ouro);margin-top:4px;text-transform:uppercase}
-.nav{display:flex;gap:28px;font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--tx2)}
+.marca b{display:block;font:800 23px/1 "Big Shoulders","Arial Narrow",sans-serif;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.marca small{display:none!important;display:block;font:500 12px Barlow,sans-serif;letter-spacing:.01em;color:var(--ouro);margin-top:4px;text-transform:none}
+.nav{display:flex;gap:28px;font-size:14px;font-weight:500;letter-spacing:.01em;text-transform:none;color:var(--tx2)}
 .nav a{text-decoration:none;padding:6px 0;border-bottom:1px solid transparent;white-space:nowrap}
 .nav a:hover{color:var(--tx)}
 .nav a[aria-current]{color:var(--tx);border-color:var(--ouro)}
 .acts{display:flex;align-items:center;gap:12px;margin-left:auto}
 .saldo{text-align:right;line-height:1.1;border:0;background:none;color:inherit;padding:4px 2px;cursor:pointer}
-.saldo small{display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.saldo small{display:block;font-size:12px;letter-spacing:.01em;text-transform:none;color:var(--mut)}
 .saldo b{font:600 22px var(--serif);white-space:nowrap}
-.avatar{width:42px;height:42px;border-radius:50%;border:1px solid var(--line2);background:transparent;display:grid;place-items:center;font:600 19px var(--serif);color:var(--ouro2);text-transform:uppercase}
+.avatar{width:42px;height:42px;border-radius:50%;border:1px solid var(--line2);background:transparent;display:grid;place-items:center;font:600 19px var(--serif);color:var(--ouro2);text-transform:none}
 .menu{position:absolute;right:max(20px,env(safe-area-inset-right,0px));top:calc(100% + 8px);min-width:250px;background:var(--bg3);border:1px solid var(--line2);border-radius:2px;padding:6px;box-shadow:0 24px 50px rgba(0,0,0,.6);display:flex;flex-direction:column}
 .menu .who{padding:12px 12px 14px;border-bottom:1px solid var(--line);margin-bottom:4px}
 .menu .who b{display:block;font:600 20px var(--serif)}
@@ -91,11 +89,11 @@ header{position:sticky;top:0;z-index:40;padding-top:env(safe-area-inset-top,0px)
 .online{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--tx2);letter-spacing:.04em}
 .online i{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px rgba(141,184,154,.7)}
 .online b{color:var(--tx);font-weight:600}
-.comof{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--tx2);text-decoration:none;border-bottom:1px solid var(--line2);padding-bottom:2px}
+.comof{font-size:14px;letter-spacing:.01em;text-transform:none;color:var(--tx2);text-decoration:none;border-bottom:1px solid var(--line2);padding-bottom:2px}
 .comof:hover{color:var(--tx)}
 .filtros{display:flex;gap:30px;margin-top:18px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
 .filtros::-webkit-scrollbar{display:none}
-.filtros button{flex:none;border:0;background:none;padding:12px 0;font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);border-bottom:1px solid transparent;margin-bottom:-1px}
+.filtros button{flex:none;border:0;background:none;padding:12px 0;font-size:14px;font-weight:500;letter-spacing:.01em;text-transform:none;color:var(--mut);border-bottom:1px solid transparent;margin-bottom:-1px}
 .filtros button[aria-pressed="true"]{color:var(--tx);border-color:var(--ouro)}
 
 /* seções de mesas */
@@ -104,7 +102,7 @@ header{position:sticky;top:0;z-index:40;padding-top:env(safe-area-inset-top,0px)
 .sh h2{margin:6px 0 0;font:600 46px/1 var(--serif);letter-spacing:.005em}
 .sh p{margin:8px 0 0;color:var(--tx2);max-width:60ch}
 .modo{display:flex;gap:26px}
-.modo button{border:0;background:none;padding:0 0 6px;font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);border-bottom:1px solid transparent}
+.modo button{border:0;background:none;padding:0 0 6px;font-size:14px;font-weight:500;letter-spacing:.01em;text-transform:none;color:var(--mut);border-bottom:1px solid transparent}
 .modo button[aria-pressed="true"]{color:var(--tx);border-color:var(--ouro)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px 34px;padding:8px 0 30px}
 
@@ -120,14 +118,14 @@ header{position:sticky;top:0;z-index:40;padding-top:env(safe-area-inset-top,0px)
 .mesa .tampo svg{display:block;width:100%;height:auto}
 .mesa .sombra{height:20px;margin:-16px 6% 0;background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(0,0,0,.85),transparent 72%)}
 .mesa .info{display:grid;grid-template-columns:1fr auto;align-items:end;gap:6px 16px;margin-top:12px;padding-top:14px;border-top:1px solid var(--line)}
-.mesa .info small{display:block;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--mut);margin-bottom:3px}
+.mesa .info small{display:block;font-size:12px;letter-spacing:.01em;text-transform:none;color:var(--mut);margin-bottom:3px}
 .mesa .v b{font:600 40px/1 var(--serif)}
 .mesa .v b i{font-style:normal;font-size:22px;color:var(--tx2)}
 .mesa .d{text-align:right}
 .mesa .d b{font:600 24px/1 var(--serif);color:var(--ouro2)}
 .mesa .st{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;color:var(--tx2);letter-spacing:.03em}
 .mesa .st em{font-style:normal;color:var(--ok)}
-.mesa .st .sentar{font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ouro2);opacity:.75}
+.mesa .st .sentar{font-size:13px;font-weight:600;letter-spacing:.01em;text-transform:none;color:var(--ouro2);opacity:.75}
 .mesa:hover .sentar{opacity:1}
 .lugares{display:flex;gap:4px;align-items:center}
 .lugares i{width:9px;height:9px;border-radius:50%;border:1px solid rgba(214,190,140,.45)}
@@ -162,7 +160,7 @@ header{position:sticky;top:0;z-index:40;padding-top:env(safe-area-inset-top,0px)
 .relogio .cx{display:flex;gap:14px}
 .relogio .cx div{display:flex;flex-direction:column;align-items:center}
 .relogio .cx b{font:600 30px/1 var(--serif);color:var(--ouro2)}
-.relogio .cx span{font-size:9px;letter-spacing:.2em;color:var(--mut);margin-top:4px}
+.relogio .cx span{font-size:12px;letter-spacing:.01em;color:var(--mut);margin-top:4px;}
 .lousa{border:1px solid var(--line);background:var(--bg2)}
 .lousa .l{display:flex;align-items:center;gap:16px;padding:14px 20px;border-top:1px solid var(--line)}
 .lousa .l:first-child{border-top:0}
@@ -175,7 +173,7 @@ header{position:sticky;top:0;z-index:40;padding-top:env(safe-area-inset-top,0px)
 /* rodapé */
 footer{position:relative;z-index:1;border-top:1px solid var(--line);padding-block:44px max(28px,env(safe-area-inset-bottom,0px))}
 .fg{display:grid;grid-template-columns:1.4fr repeat(3,1fr) 1.2fr;gap:30px}
-footer h4{margin:0 0 14px;font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--ouro);display:flex;align-items:center;gap:8px}
+footer h4{margin:0 0 14px;font-size:13px;font-weight:600;letter-spacing:.01em;text-transform:none;color:var(--ouro);display:flex;align-items:center;gap:8px}
 footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
 footer ul a,footer ul button{color:var(--tx2);text-decoration:none;border:0;background:none;padding:0;text-align:left;font-size:14px}
 footer ul a:hover,footer ul button:hover{color:var(--tx)}
@@ -186,7 +184,7 @@ footer ul a:hover,footer ul button:hover{color:var(--tx)}
 .breve{font-size:9px;letter-spacing:.14em;border:1px solid var(--line2);padding:2px 6px;color:var(--mut)}
 .base{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:36px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
 .mais18{display:flex;align-items:center;gap:10px;color:var(--tx2)}
-.mais18 i{width:34px;height:34px;border-radius:50%;border:1px solid var(--ouro);color:var(--ouro2);display:grid;place-items:center;font:700 13px Inter,sans-serif;font-style:normal;flex:none}
+.mais18 i{width:34px;height:34px;border-radius:50%;border:1px solid var(--ouro);color:var(--ouro2);display:grid;place-items:center;font:700 13px Barlow,sans-serif;font-style:normal;flex:none}
 
 /* janelas */
 .ov{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.78);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));overflow-y:auto}
@@ -216,10 +214,10 @@ footer ul a:hover,footer ul button:hover{color:var(--tx)}
 .escolhida{border:1px solid var(--line);background:rgba(214,190,140,.04);padding:12px 14px;font-size:14px;color:var(--tx2)}
 .escolhida b{color:var(--ouro2);font-weight:600}
 .campo{display:flex;flex-direction:column;gap:7px}
-.campo label{font-size:10px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--mut)}
-.campo input{width:100%;min-height:50px;border-radius:2px;border:1px solid var(--line2);background:#131518;color:var(--tx);font:400 16px Inter,system-ui,sans-serif;padding:0 14px;outline:none}
+.campo label{font-size:12px;font-weight:600;letter-spacing:.01em;text-transform:none;color:var(--mut)}
+.campo input{width:100%;min-height:50px;border-radius:2px;border:1px solid var(--line2);background:#131518;color:var(--tx);font:400 16px Barlow,system-ui,sans-serif;padding:0 14px;outline:none}
 .campo input::placeholder{color:#7A7466}
-.campo select,.campo textarea{width:100%;border-radius:2px;border:1px solid var(--line2);background:#131518;color:var(--tx);font:400 16px Inter,system-ui,sans-serif;padding:12px 14px;outline:none;box-sizing:border-box}
+.campo select,.campo textarea{width:100%;border-radius:2px;border:1px solid var(--line2);background:#131518;color:var(--tx);font:400 16px Barlow,system-ui,sans-serif;padding:12px 14px;outline:none;box-sizing:border-box}
 .campo select{min-height:50px;padding-block:0}
 .campo textarea{min-height:120px;resize:vertical;line-height:1.45}
 .campo select:focus,.campo textarea:focus{border-color:var(--ouro);box-shadow:0 0 0 3px rgba(201,174,120,.14)}
@@ -227,7 +225,7 @@ footer ul a:hover,footer ul button:hover{color:var(--tx)}
 .chs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
 .chs li{border:1px solid var(--line);padding:12px 14px;display:flex;flex-direction:column;gap:6px}
 .chs .cab{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--mut)}
-.chs .st{font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:10px;padding:3px 7px;border:1px solid var(--line2);color:var(--tx2);white-space:nowrap}
+.chs .st{font-weight:600;letter-spacing:.01em;text-transform:none;font-size:12px;padding:3px 7px;border:1px solid var(--line2);color:var(--tx2);white-space:nowrap}
 .chs .st.resp{border-color:rgba(127,178,140,.5);color:var(--ok)}
 .chs p{margin:0;font-size:14px;color:var(--tx2);white-space:pre-wrap;overflow-wrap:anywhere}
 .chs .rsp{border-left:2px solid var(--ouro);padding-left:10px;color:var(--tx)}
@@ -260,14 +258,14 @@ footer ul a:hover,footer ul button:hover{color:var(--tx)}
 .aceite{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--tx2)}
 .aceite input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--ouro)}
 .aceite a{color:var(--ouro2)}
-.go{min-height:52px;border:1px solid #E2CC9A;border-radius:2px;background:linear-gradient(180deg,#E2CC9A,#C3A773);color:#15110A;font-weight:600;font-size:13px;letter-spacing:.2em;text-transform:uppercase}
+.go{min-height:52px;border:1px solid #E2CC9A;border-radius:2px;background:linear-gradient(180deg,#E2CC9A,#C3A773);color:#15110A;font-weight:600;font-size:15px;letter-spacing:.01em;text-transform:none}
 .go:hover{background:linear-gradient(180deg,#EAD8AC,#CDB27E)}
 .go:disabled{opacity:.6;cursor:wait}
 .msg{min-height:20px;margin:-4px 0;font-size:13px}
 .msg.err{color:var(--err)}
 .msg.ok{color:var(--ok)}
 .troca{text-align:center;color:var(--tx2);font-size:14px;margin:0}
-.gbtn{width:100%;min-height:50px;display:flex;align-items:center;justify-content:center;gap:12px;border:1px solid var(--line2);background:#F5F1E8;color:#1F1F1F;font:600 15px Inter,system-ui,sans-serif;border-radius:2px;cursor:pointer}
+.gbtn{width:100%;min-height:50px;display:flex;align-items:center;justify-content:center;gap:12px;border:1px solid var(--line2);background:#F5F1E8;color:#1F1F1F;font:600 15px Barlow,system-ui,sans-serif;border-radius:2px;cursor:pointer}
 .gbtn:hover{background:#fff}
 .gbtn svg{flex:none}
 .ou{display:flex;align-items:center;gap:12px;color:var(--mut);font-size:12px;margin:16px 0 2px}
@@ -290,29 +288,29 @@ footer ul a:hover,footer ul button:hover{color:var(--tx)}
 /* carteira */
 .mod.cart{width:min(540px,100%)}
 .cabas{display:flex;gap:22px;border-bottom:1px solid var(--line);margin-top:-4px}
-.cabas button{border:0;background:none;padding:10px 0;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);border-bottom:1px solid transparent;margin-bottom:-1px}
+.cabas button{border:0;background:none;padding:10px 0;font-size:13px;font-weight:600;letter-spacing:.01em;text-transform:none;color:var(--mut);border-bottom:1px solid transparent;margin-bottom:-1px}
 .cabas button[aria-selected="true"]{color:var(--tx);border-color:var(--ouro)}
 .cnum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line)}
 .cnum div{padding:14px 14px 12px;display:flex;flex-direction:column;gap:6px;min-width:0}
 .cnum div+div{border-left:1px solid var(--line)}
-.cnum small{font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
-.cnum b{font:600 22px/1 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--tx)}
+.cnum small{font-size:12px;font-weight:600;letter-spacing:.01em;text-transform:none;color:var(--mut)}
+.cnum b{font:600 22px/1 Barlow,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--tx)}
 .cnum div:first-child b{color:var(--ouro2)}
 .cbts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.sec2{min-height:52px;border:1px solid var(--line2);border-radius:2px;background:transparent;color:var(--tx);font-weight:600;font-size:13px;letter-spacing:.2em;text-transform:uppercase}
+.sec2{min-height:52px;border:1px solid var(--line2);border-radius:2px;background:transparent;color:var(--tx);font-weight:600;font-size:15px;letter-spacing:.01em;text-transform:none}
 .sec2:hover{border-color:var(--ouro)}
 .ext{list-style:none;margin:0;padding:0;max-height:300px;overflow:auto;border-top:1px solid var(--line)}
 .ext li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:11px 0;border-bottom:1px solid var(--line)}
 .ext li span{color:var(--tx);font-size:14px}
 .ext li small{grid-column:1;color:var(--mut);font-size:12px}
-.ext li b{grid-row:1/3;grid-column:2;align-self:center;font:600 15px Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.ext li b{grid-row:1/3;grid-column:2;align-self:center;font:600 15px Barlow,system-ui,sans-serif;font-variant-numeric:tabular-nums}
 .ext li b.mais{color:var(--ok)}
 .ext li b.menos{color:var(--tx2)}
 .ext .vz{color:var(--mut);font-size:14px;padding:18px 0;display:block}
-.ext li .tag,.tag{display:inline-block;font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;padding:3px 7px;border:1px solid var(--line2);color:var(--tx2);margin-left:6px;vertical-align:1px}
+.ext li .tag,.tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.01em;text-transform:none;padding:3px 7px;border:1px solid var(--line2);color:var(--tx2);margin-left:6px;vertical-align:1px}
 .tag.ok,.ext li .tag.ok{border-color:rgba(141,184,154,.5);color:var(--ok)}
 .tag.err,.ext li .tag.err{border-color:rgba(224,133,122,.5);color:var(--err)}
-.ext li b.txt{font:500 13px Inter,system-ui,sans-serif;color:var(--mut);text-align:right;max-width:120px}
+.ext li b.txt{font:500 13px Barlow,system-ui,sans-serif;color:var(--mut);text-align:right;max-width:120px}
 @media (max-width:480px){ .cabas{gap:14px} .cabas button{letter-spacing:.12em;font-size:10.5px} }
 .qr{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center}
 .qr img{width:150px;height:150px;background:#fff;padding:8px;border-radius:2px}
@@ -320,7 +318,7 @@ footer ul a:hover,footer ul button:hover{color:var(--tx)}
 .pausas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .perigo{border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:12px}
 .perigo p{margin:0;color:var(--tx2);font-size:14px}
-.btnp{min-height:48px;border:1px solid rgba(224,133,122,.5);border-radius:2px;background:transparent;color:var(--err);font-weight:600;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+.btnp{min-height:48px;border:1px solid rgba(224,133,122,.5);border-radius:2px;background:transparent;color:var(--err);font-weight:600;font-size:14px;letter-spacing:.01em;text-transform:none}
 .confirma{border:1px solid var(--line2);background:#131518;padding:14px;display:flex;flex-direction:column;gap:12px}
 .confirma p{margin:0;font-size:14px;color:var(--tx)}
 .confirma .cbts button{min-height:44px}
@@ -341,8 +339,8 @@ footer ul a:hover,footer ul button:hover{color:var(--tx)}
 @media (max-width:560px){
   .top{gap:10px;height:64px}
   .marca svg{width:30px;height:30px}
-  .marca b{font-size:11px;letter-spacing:.2em}
-  .marca small{display:none}
+  .marca b{font-size:20px;letter-spacing:.03em}
+  .marca small{display:none!important;display:none}
   .saldo small{display:none}
   .saldo b{font-size:19px}
   .btn{min-height:38px;padding:0 12px;font-size:11px;letter-spacing:.12em}
@@ -368,17 +366,17 @@ footer ul a:hover,footer ul button:hover{color:var(--tx)}
 }
 
 /* valores em reais: sem serifa, números firmes e alinhados */
-.saldo b,.mesa .v b,.mesa .d b,.valores button,.relogio .cx b,.lousa .m,.lousa .p{font-family:Inter,system-ui,sans-serif!important;font-weight:600;letter-spacing:-.02em;font-feature-settings:"tnum" 1,"lnum" 1}
-.mesa .v b{font-size:34px;white-space:nowrap}
-.mesa .v b i{font-size:18px;font-weight:500;letter-spacing:0}
-.mesa .d b{font-size:21px;white-space:nowrap}
-.saldo b{font-size:19px}
-.valores button{font-size:17px}
-.relogio .cx b{font-size:26px}
-.lousa .m{font-size:17px}
-.lousa .p{font-size:16px}
+.saldo b,.mesa .v b,.mesa .d b,.valores button,.relogio .cx b,.lousa .m,.lousa .p{font-family:"Big Shoulders","Arial Narrow",sans-serif!important;font-weight:800;letter-spacing:.01em;font-feature-settings:"tnum" 1,"lnum" 1}
+.mesa .v b{font-size:42px;white-space:nowrap}
+.mesa .v b i{font-size:22px;font-weight:700;letter-spacing:0}
+.mesa .d b{font-size:26px;white-space:nowrap}
+.saldo b{font-size:24px}
+.valores button{font-size:21px}
+.relogio .cx b{font-size:32px}
+.lousa .m{font-size:21px}
+.lousa .p{font-size:20px}
 @media (max-width:480px){ #actsIn .btn[data-dep]{display:none} .saldo small{display:block!important;font-size:9px} .saldo b{border-bottom:1px solid rgba(214,190,140,.35)} }
-@media (max-width:560px){ .mesa .v b{font-size:26px} .mesa .v b i{font-size:14px} .mesa .d b{font-size:17px} .saldo b{font-size:16px} }
+@media (max-width:560px){ .mesa .v b{font-size:32px} .mesa .v b i{font-size:17px} .mesa .d b{font-size:21px} .saldo b{font-size:20px} }
 .mus{width:42px;height:42px;flex:none;display:grid;place-items:center;border:1px solid var(--line2);background:transparent;color:var(--tx2);border-radius:2px;cursor:pointer;position:relative}
 .mus:hover{color:var(--tx);border-color:var(--ouro)}
 .mus.on{color:var(--ouro2);border-color:rgba(201,174,120,.6)}
@@ -406,7 +404,7 @@ footer ul a:hover,footer ul button:hover{color:var(--tx)}
 <header>
   <div class="wrap top">
     <a class="marca" href="./" aria-label="Sinuca de Bar, salão">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="none" stroke="#C9AE78" stroke-width="1"/><circle cx="20" cy="20" r="15.5" fill="#0F1013" stroke="#C9AE78" stroke-width=".6"/><circle cx="20" cy="20" r="7" fill="#E9E3D6"/><text x="20" y="24.6" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-weight="700" font-size="13" fill="#0F1013">8</text></svg>
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="none" stroke="#C9AE78" stroke-width="1"/><circle cx="20" cy="20" r="15.5" fill="#0F1013" stroke="#C9AE78" stroke-width=".6"/><circle cx="20" cy="20" r="7" fill="#E9E3D6"/><text x="20" y="24.6" text-anchor="middle" font-family="Big Shoulders,Arial Narrow,sans-serif" font-weight="700" font-size="13" fill="#0F1013">8</text></svg>
       <span><b>Sinuca de Bar</b><small>Salão de sinuca</small></span>
     </a>
     <nav class="nav" aria-label="Principal">
@@ -452,24 +450,23 @@ footer ul a:hover,footer ul button:hover{color:var(--tx)}
 
   <section class="wrap sec" data-sec="bola8" aria-labelledby="t8">
     <div class="sh">
-      <div><span class="k">Bola 8</span><h2 id="t8">Mesas abertas</h2><p id="sub8">Um contra um. Os dois pagam a entrada, quem mata a oito leva o pote.</p></div>
+      <div><h2 id="t8">Mesas abertas</h2><p id="sub8">Cada um paga a entrada. Quem matar a 8 leva o pote, tirando os 10% da casa.</p></div>
     </div>
     <div class="grid" id="tr8"></div>
     <div class="treino">
       <i class="bola" aria-hidden="true"></i>
-      <div><h3>Nunca jogou aqui? Treine de graça.</h3><p>Mesa de verdade, com a mesma física das partidas, sem adversário e sem dinheiro. Não precisa de conta.</p></div>
-      <a class="go" href="jogar.html?treino=1">Abrir mesa de treino</a>
+      <div><h3>Quer esquentar o braço antes?</h3><p>A mesa de treino é de graça e não precisa de conta. A física é a mesma das partidas valendo.</p></div>
+      <a class="go" href="jogar.html?treino=1">Ir para o treino</a>
     </div>
   </section>
 
   <section id="ranking" class="wrap rank" aria-labelledby="tr">
     <div>
-      <span class="k">Ranking da semana</span>
-      <h2 id="tr">Quem manda no salão</h2>
-      <p>Cada vitória sobe sua moral e cada derrota desce. O ranking zera toda segunda, então toda semana dá para chegar ao topo.</p>
+      <h2 id="tr">A lousa da semana</h2>
+      <p>Ganhou, sobe. Perdeu, desce. Toda segunda a lousa é apagada e a disputa começa de novo.</p>
     </div>
     <div>
-      <div class="relogio"><div><b>Encerra em</b><small>Segunda, 00:00</small></div><div class="cx num" id="cx"></div></div>
+      <div class="relogio"><div><b>Apaga em</b><small>Segunda, 00:00</small></div><div class="cx num" id="cx"></div></div>
       <div class="lousa" id="lousa"><div class="vz">Carregando a lousa…</div></div>
     </div>
   </section>
@@ -477,10 +474,9 @@ footer ul a:hover,footer ul button:hover{color:var(--tx)}
   <section class="wrap resp" id="responsavel" aria-labelledby="t-resp">
     <div class="resp-in">
       <div>
-        <span class="k">Jogo responsável</span>
-        <h2 id="t-resp">Quem decide o limite é você</h2>
-        <p>Sinuca é diversão. Quando deixa de ser, o salão te ajuda a parar. Proibido para menores de 18 anos.</p>
-        <div class="resp-bts"><button class="go" type="button" data-limites>Definir meus limites</button><a class="sec2" href="justo.html">Por que é justo</a></div>
+        <h2 id="t-resp">Jogue com limite</h2>
+        <p>Sinuca é para ser diversão. Se começar a pesar, você mesmo trava a sua conta por aqui. Só para maiores de 18.</p>
+        <div class="resp-bts"><button class="go" type="button" data-limites>Meus limites</button><a class="sec2" href="justo.html">Por que é justo</a></div>
       </div>
       <ul class="resp-l">
         <li><b>Limites</b><span>Quanto depositar por dia e por mês, e a mesa mais cara em que você senta.</span></li>
@@ -496,8 +492,8 @@ footer ul a:hover,footer ul button:hover{color:var(--tx)}
   <div class="wrap">
     <div class="fg">
       <div>
-        <a class="marca" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="none" stroke="#C9AE78" stroke-width="1"/><circle cx="20" cy="20" r="15.5" fill="#0F1013" stroke="#C9AE78" stroke-width=".6"/><circle cx="20" cy="20" r="7" fill="#E9E3D6"/><text x="20" y="24.6" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-weight="700" font-size="13" fill="#0F1013">8</text></svg><span><b>Sinuca de Bar</b><small>Salão de sinuca</small></span></a>
-        <p style="margin:16px 0 0;color:var(--tx2);max-width:30ch;font-size:14px">Sinuca bola 8 contra gente de verdade. Quem joga melhor leva.</p>
+        <a class="marca" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="none" stroke="#C9AE78" stroke-width="1"/><circle cx="20" cy="20" r="15.5" fill="#0F1013" stroke="#C9AE78" stroke-width=".6"/><circle cx="20" cy="20" r="7" fill="#E9E3D6"/><text x="20" y="24.6" text-anchor="middle" font-family="Big Shoulders,Arial Narrow,sans-serif" font-weight="700" font-size="13" fill="#0F1013">8</text></svg><span><b>Sinuca de Bar</b><small>Salão de sinuca</small></span></a>
+        <p style="margin:16px 0 0;color:var(--tx2);max-width:30ch;font-size:15px">Sinuca bola 8 a dinheiro, contra gente de verdade, no celular ou no computador.</p>
       </div>
       <div><h4>No salão</h4><ul><li><a href="#salao">Mesas abertas</a></li><li><a href="jogar.html?treino=1">Mesa de treino</a></li><li><a href="#ranking">Ranking</a></li><li><a href="como-funciona.html#regras">Regras da Bola 8</a></li></ul></div>
       <div><h4>Sua conta</h4><ul><li><button type="button" data-cart>Carteira</button></li><li><button type="button" data-ajuda>Falar com o bar</button></li></ul></div>
@@ -517,14 +513,13 @@ footer ul a:hover,footer ul button:hover{color:var(--tx)}
     <button class="x" type="button" data-fecha aria-label="Fechar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     <div class="lado">
       <div class="tx">
-        <span class="k">Dinheiro real · 18+</span>
         <h3 id="aBig">A mesa está posta.</h3>
-        <p id="aBigP">Sinuca bola 8 contra gente de verdade, valendo dinheiro.</p>
+        <p id="aBigP">Aqui as partidas valem dinheiro, por isso só entra quem tem mais de 18.</p>
       </div>
       <div class="cenario" aria-hidden="true"><div class="lum" id="lumAuth"></div><div class="cena"><div class="tampo" id="mesaAuth"></div></div></div>
     </div>
     <form class="form" id="fAuth" novalidate>
-      <div class="passo" id="aPasso"><small id="aPassoTx">1 DE 2</small><div class="bar"><i class="on"></i><i id="aPasso2"></i></div></div>
+      <div class="passo" id="aPasso"><small id="aPassoTx">Passo 1 de 2</small><div class="bar"><i class="on"></i><i id="aPasso2"></i></div></div>
       <h4 id="aTit">Crie sua conta</h4>
       <p class="lead" id="aLead">Leva um minuto. Depois é só o CPF e o celular.</p>
       <div class="escolhida" id="aEsc" hidden></div>
@@ -582,7 +577,6 @@ footer ul a:hover,footer ul button:hover{color:var(--tx)}
   <div class="mod peq" role="dialog" aria-modal="true" aria-labelledby="dTit">
     <button class="x" type="button" data-fecha aria-label="Fechar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     <div class="form">
-      <span class="k">Carteira</span>
       <h4 id="dTit">Depositar com Pix</h4>
       <p class="lead" id="dLead">O saldo cai na hora. Só aceitamos Pix de conta no seu CPF.</p>
       <div class="campo"><label>Escolha o valor</label><div class="valores" id="valores"><button type="button" data-v="20" aria-pressed="false">R$ 20</button><button type="button" data-v="50" aria-pressed="true">R$ 50</button><button type="button" data-v="100" aria-pressed="false">R$ 100</button><button type="button" data-v="200" aria-pressed="false">R$ 200</button></div></div>
@@ -599,7 +593,6 @@ footer ul a:hover,footer ul button:hover{color:var(--tx)}
   <div class="mod peq cart" role="dialog" aria-modal="true" aria-labelledby="cTit">
     <button class="x" type="button" data-fecha aria-label="Fechar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     <div class="form">
-      <span class="k">Sua conta</span>
       <h4 id="cTit">Carteira</h4>
       <div class="aviso" id="cTeste" hidden>Modo de teste. O saldo aqui é de mentira e nenhum Pix de verdade entra ou sai.</div>
       <div class="cabas" role="tablist" aria-label="Carteira">
@@ -660,7 +653,6 @@ footer ul a:hover,footer ul button:hover{color:var(--tx)}
   <div class="mod peq" role="dialog" aria-modal="true" aria-labelledby="ctTit">
     <button class="x" type="button" data-fecha aria-label="Fechar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     <div class="form">
-      <span class="k">Sua conta</span>
       <h4 id="ctTit">Minha conta</h4>
       <div class="cnum" style="grid-template-columns:1fr"><div><small>Apelido no salão</small><b id="ctNick" style="font-family:var(--serif)">…</b></div><div style="border-left:0;border-top:1px solid var(--line)"><small>E-mail</small><b id="ctMail" style="font-size:16px;font-weight:500;word-break:break-all">…</b></div></div>
       <button class="sec2" type="button" id="ctSenha">Trocar a senha</button>
@@ -681,7 +673,6 @@ footer ul a:hover,footer ul button:hover{color:var(--tx)}
   <div class="mod peq" role="dialog" aria-modal="true" aria-labelledby="ajTit">
     <button class="x" type="button" data-fecha aria-label="Fechar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     <div class="form">
-      <span class="k">Atendimento</span>
       <h4 id="ajTit">Falar com o bar</h4>
       <p style="margin:-6px 0 0;color:var(--tx2);font-size:14px">Conte o que aconteceu. A resposta aparece aqui mesmo, normalmente no mesmo dia.</p>
       <div class="campo"><label for="ajAss">Assunto</label><select id="ajAss"><option value="partida">Uma partida</option><option value="deposito">Depósito</option><option value="saque">Saque</option><option value="conta">Minha conta</option><option value="outro">Outra coisa</option></select></div>
@@ -760,7 +751,7 @@ function pintaMesas(){
   $('tr8').innerHTML=MESAS.map(v=>{
     const svg=mesaSVG(panoDe(v));
     const leva=2*v*(1-TAXA);
-    return casca(svg,`data-mesa="${v}" aria-label="Mesa de ${brl(v)}. Quem vence leva ${brl(leva)}."`)+`<span class="info" style="display:grid"><span class="v"><small>Entrada</small><b>R$ ${v}<i>,00</i></b></span><span class="d"><small>Quem vence leva</small><b>${brl(leva)}</b></span><span class="st"><span>${stMesa('r'+v)}</span><span class="sentar">Sentar</span></span></span></button>`;
+    return casca(svg,`data-mesa="${v}" aria-label="Mesa de ${brl(v)}. Quem vence leva ${brl(leva)}."`)+`<span class="info" style="display:grid"><span class="v"><small>Entrada</small><b>R$ ${v}<i>,00</i></b></span><span class="d"><small>Prêmio</small><b>${brl(leva)}</b></span><span class="st"><span>${stMesa('r'+v)}</span><span class="sentar">Sentar</span></span></span></button>`;
   }).join('');
 }
 document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{ document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
@@ -777,16 +768,16 @@ document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ fecha(); $('menu'
 /* ---------- entrar / criar conta ---------- */
 let am='up';
 const T={
-  up:{big:'A mesa está posta.',p:'Sinuca bola 8 contra gente de verdade, valendo dinheiro.',tit:'Crie sua conta',lead:'Leva um minuto. Depois é só o CPF e o celular.',go:'Criar minha conta',troca:'Já tem conta? <button type="button" data-am="in">Entrar</button>',passo:1},
+  up:{big:'A mesa está posta.',p:'Aqui as partidas valem dinheiro, por isso só entra quem tem mais de 18.',tit:'Crie sua conta',lead:'Leva um minuto. Depois é só o CPF e o celular.',go:'Criar minha conta',troca:'Já tem conta? <button type="button" data-am="in">Entrar</button>',passo:1},
   dados:{big:'Falta pouco.',p:'Esses dados garantem que só maior de idade joga valendo e que o dinheiro sai no nome certo.',tit:'Seus dados',lead:'Pedimos uma vez só. O CPF fica guardado com segurança e ninguém no salão vê.',go:'Concluir cadastro',troca:'',passo:2},
-  in:{big:'De volta à mesa.',p:'Suas mesas, seu saldo e seu histórico te esperam.',tit:'Entrar',lead:'Entre para sentar numa mesa.',go:'Entrar',troca:'Ainda não tem conta? <button type="button" data-am="up">Criar conta</button>',passo:0},
+  in:{big:'De volta à mesa.',p:'Seu saldo e suas partidas continuam aqui.',tit:'Entrar',lead:'Entre para sentar numa mesa.',go:'Entrar',troca:'Ainda não tem conta? <button type="button" data-am="up">Criar conta</button>',passo:0},
   reset:{big:'Acontece.',p:'Mandamos um link seguro para você criar uma senha nova.',tit:'Trocar a senha',lead:'Digite o e-mail da sua conta.',go:'Mandar link',troca:'Lembrou? <button type="button" data-am="in">Voltar para entrar</button>',passo:0},
 };
 const say=(t,k='err')=>{ const m=$('aMsg'); m.textContent=t; m.className='msg '+(t?k:''); };
 function setAm(m){
   am=m; const t=T[m]; say('');
   $('aBig').textContent=t.big; $('aBigP').textContent=t.p; $('aTit').textContent=t.tit; $('aLead').textContent=t.lead; $('aGo').textContent=t.go; $('aTroca').innerHTML=t.troca; $('aTroca').hidden=!t.troca;
-  $('aPasso').hidden=!t.passo; $('aPassoTx').textContent=t.passo+' DE 2'; $('aPasso2').classList.toggle('on',t.passo===2);
+  $('aPasso').hidden=!t.passo; $('aPassoTx').textContent='Passo '+t.passo+' de 2'; $('aPasso2').classList.toggle('on',t.passo===2);
   $('vUp').hidden=m!=='up'; $('vDados').hidden=m!=='dados'; $('vIn').hidden=m!=='in'; $('vReset').hidden=m!=='reset';
   $('gBox').hidden=!(GOOGLE_ON&&(m==='up'||m==='in')); $('gTx').textContent=m==='up'?'Criar conta com Google':'Entrar com Google';
   $('dApC').hidden=!(m==='dados'&&precisaAp);
@@ -935,7 +926,7 @@ function pintaCart(){
   $('cSaldo').textContent=brl(c.saldo/100); $('cDisp').textContent=brl(c.disponivel/100); $('cEmSaque').textContent=brl((c.em_saque||0)/100);
   $('cDica').textContent=c.em_revisao?'Uma partida sua está em revisão. Saques ficam segurados até a revisão terminar.':'Depósito por Pix pode ser sacado 24 h depois de entrar. Prêmios de mesa saem na hora.';
   $('cExt').innerHTML=(c.extrato||[]).length?c.extrato.map(x=>`<li><span>${esc(TIPOS[x.tipo]||x.tipo)}</span><small>${quando(x.criado)}</small><b class="${x.valor>0?'mais':'menos'}">${x.valor>0?'+ ':'− '}${brl(Math.abs(x.valor)/100)}</b></li>`).join(''):'<li style="display:block"><span class="vz">Nada por aqui ainda. Depósitos, mesas e saques aparecem nesta lista.</span></li>';
-  $('cSaques').innerHTML=(c.saques||[]).length?'<span class="k">Seus saques</span><ul class="ext" style="margin-top:10px">'+c.saques.map(x=>{ const [t,k]=STSAQ[x.status]||[x.status,'']; return `<li><span>Saque de ${brl(x.valor/100)}<span class="tag ${k}">${esc(t)}</span></span><small>${quando(x.criado)}${x.motivo?' · '+esc(x.motivo):''}</small><b class="menos">${brl(x.valor/100)}</b></li>`; }).join('')+'</ul>':'';
+  $('cSaques').innerHTML=(c.saques||[]).length?'<span class="k">Seus saques</span><ul class="ext" style="margin-top:10px">'+c.saques.map(x=>{ const [t,k]=STSAQ[x.status]||[x.status,'']; return `<li><span>Saque de ${brl(x.valor/100)}<span class="tag ${k}">${esc(t)}</span></span><small>${quando(x.criado)}${x.motivo?', '+esc(x.motivo):''}</small><b class="menos">${brl(x.valor/100)}</b></li>`; }).join('')+'</ul>':'';
   const l=c.limites||{}, f=v=>v?String(v/100).replace('.',','):'';
   $('lDia').value=f(l.dep_dia); $('lMes').value=f(l.dep_mes); $('lMesa').value=f(l.mesa_max);
   $('lPend').textContent=l.pendente&&l.pendente_em?'Mudança pedida, vale a partir de '+quando(l.pendente_em)+'.':'';
@@ -960,7 +951,7 @@ async function carregaPartidas(){
     else if(r.status==='cancelada'){ tag='Anulada'; k=''; val='Entrada devolvida'; cls='txt'; }
     else if(r.vencedor===eu){ tag='Venceu'; k='ok'; const liq=(r.premio_cent||0)-r.centavos; val='+ '+brl(liq/100); cls='mais'; }
     else { tag='Perdeu'; k='err'; val='− '+brl(r.centavos/100); cls='menos'; }
-    return `<li><span>x ${adv?`<a class="adv" href="perfil.html?a=${encodeURIComponent(adv)}">${esc(adv)}</a>`:'?'}<span class="tag ${k}">${tag}</span></span><small>Mesa de ${mesa} · ${quando(r.terminada_em||r.iniciada_em)} · <a href="jogar.html?replay=${r.id}">Ver replay</a> · <button type="button" data-ajuda="${r.id}">Reclamar</button></small><b class="${cls}">${val}</b></li>`;
+    return `<li><span>x ${adv?`<a class="adv" href="perfil.html?a=${encodeURIComponent(adv)}">${esc(adv)}</a>`:'?'}<span class="tag ${k}">${tag}</span></span><small>Mesa de ${mesa}, ${quando(r.terminada_em||r.iniciada_em)}. <a href="jogar.html?replay=${r.id}">Ver replay</a> <button type="button" data-ajuda="${r.id}">Reclamar</button></small><b class="${cls}">${val}</b></li>`;
   }).join('');
 }
 function cab(n){ if(n==='partidas') carregaPartidas(); document.querySelectorAll('[data-cab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.cab===n))); document.querySelectorAll('[data-pcab]').forEach(p=>p.hidden=p.dataset.pcab!==n); }
@@ -1072,13 +1063,13 @@ async function abreAjuda(pid){ $('menu').hidden=true;
   if(!user){ return abreAuth('in'); }
   $('ajMsg').textContent=''; $('ajMsg').className='msg';
   if(!ultPart.length){ try{ const {data}=await sb.from('partidas').select('id,j1,apelido1,apelido2,centavos,terminada_em,iniciada_em,status').in('status',['fim','cancelada','disputa']).order('terminada_em',{ascending:false}).limit(15); ultPart=(data||[]).filter(r=>r.centavos>0); }catch(e){} }
-  $('ajPart').innerHTML='<option value="">Não sei / nenhuma</option>'+ultPart.slice(0,15).map(r=>{ const adv=r.j1===user.id?r.apelido2:r.apelido1; return `<option value="${r.id}">x ${esc(adv||'?')} · ${brl(r.centavos/100).replace(',00','')} · ${quando(r.terminada_em||r.iniciada_em)}</option>`; }).join('');
+  $('ajPart').innerHTML='<option value="">Não sei / nenhuma</option>'+ultPart.slice(0,15).map(r=>{ const adv=r.j1===user.id?r.apelido2:r.apelido1; return `<option value="${r.id}">Contra ${esc(adv||'?')}, mesa de ${brl(r.centavos/100).replace(',00','')}, ${quando(r.terminada_em||r.iniciada_em)}</option>`; }).join('');
   if(pid){ $('ajAss').value='partida'; $('ajPart').value=pid; }
   $('ajPartC').hidden=$('ajAss').value!=='partida';
   abre('ovAjuda'); carregaChamados(); }
 async function carregaChamados(){ const el=$('ajLista');
   try{ const {data,error}=await sb.rpc('meus_chamados'); if(error) throw error; const l=data||[];
-    el.innerHTML=l.length?l.map(c=>`<li><div class="cab"><span>${ASS[c.assunto]||''} · ${quando(c.criado)}</span><span class="st ${c.resposta?'resp':''}">${c.status==='aberto'?'Esperando':c.status==='respondido'?'Respondida':'Encerrada'}</span></div><p>${esc(c.texto)}</p>${c.resposta?`<p class="rsp">${esc(c.resposta)}</p>`:''}</li>`).join(''):'<li style="border-style:dashed"><p>Nenhuma mensagem ainda.</p></li>'; }
+    el.innerHTML=l.length?l.map(c=>`<li><div class="cab"><span>${ASS[c.assunto]||''}, ${quando(c.criado)}</span><span class="st ${c.resposta?'resp':''}">${c.status==='aberto'?'Esperando':c.status==='respondido'?'Respondida':'Encerrada'}</span></div><p>${esc(c.texto)}</p>${c.resposta?`<p class="rsp">${esc(c.resposta)}</p>`:''}</li>`).join(''):'<li style="border-style:dashed"><p>Nenhuma mensagem ainda.</p></li>'; }
   catch(e){ el.innerHTML='<li style="border-style:dashed"><p>Não consegui carregar suas mensagens agora.</p></li>'; } }
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-ajuda]'); if(b){ e.preventDefault(); abreAjuda(b.dataset.ajuda||null); } });
 $('ajAss').onchange=()=>{ $('ajPartC').hidden=$('ajAss').value!=='partida'; };
@@ -1114,7 +1105,7 @@ $('sair').onclick=async()=>{ try{ await Promise.race([sb.auth.signOut({scope:'lo
 
 /* ---------- ranking e relógio ---------- */
 function proxSegunda(){ const sp=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Sao_Paulo'})), d=new Date(sp); d.setHours(0,0,0,0); d.setDate(d.getDate()+((8-d.getDay())%7||7)); return d-sp; }
-function relogio(){ const s=Math.max(0,Math.floor(proxSegunda()/1000)); const v=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60], l=['DIAS','HORAS','MIN','SEG'];
+function relogio(){ const s=Math.max(0,Math.floor(proxSegunda()/1000)); const v=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60], l=['dias','horas','min','seg'];
   $('cx').innerHTML=v.map((n,i)=>`<div><b>${String(n).padStart(2,'0')}</b><span>${l[i]}</span></div>`).join(''); }
 relogio(); setInterval(relogio,1000);
 function pintaLousa(){ const t=vit.top||[], el=$('lousa');
